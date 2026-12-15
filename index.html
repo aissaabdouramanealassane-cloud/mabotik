@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<!--
+  MABOTIK — site vitrine 0.61 (statique, sans pistage, sans cookie).
+  À SAVOIR :
+    - Le fichier MABOTIK.apk (version 0.61.1) reste à côté de ce fichier index.html.
+    - Contact WhatsApp : +227 91 65 31 31 (2 liens wa.me, message pré-rempli).
+-->
+<html lang="fr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MABOTIK — Votre commerce, bien tenu. Application Android sans internet</title>
+<meta name="description" content="MABOTIK, l'application Android des commerçantes et entrepreneures du Niger : ventes, dépenses, caisse du jour, carnet des client(es), reçus WhatsApp, adashe. Sans internet, avec un code secret.">
+<meta name="theme-color" content="#082F2B">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Thème choisi (gardé seulement sur ce téléphone, aucun cookie).
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.add("js");
+    try { t = localStorage.getItem("mabotik-theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    d.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<!-- ============ EN-TÊTE ============ -->
+<header class="entete" id="entete">
+  <div class="entete-in">
+    <a class="entete-logo" href="#accueil" aria-label="MABOTIK, retour en haut">
+      <img src="img/logo-clair.svg" alt="MABOTIK" width="131" height="49">
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#fonctions">Fonctions</a>
+      <a href="#recus">Reçus</a>
+      <a href="#hors-ligne">Sans internet</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="entete-actions">
+      <button class="theme" id="theme" type="button" aria-label="Changer le thème (clair ou sombre)">
+        <svg class="i-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="i-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-or btn-petit" href="#installer">Télécharger</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ============ HÉROS ============ -->
+<section class="heros" id="accueil">
+  <div class="heros-fond" aria-hidden="true">
+    <div class="aurore a1"></div><div class="aurore a2"></div><div class="aurore a3"></div>
+    <div class="grille"></div>
+  </div>
+  <div class="heros-in">
+    <div class="heros-texte">
+      <p class="sur-titre revele"><span class="niger" aria-hidden="true"><i></i><i></i><i></i></span>Pensée au Niger, pour les entrepreneures du Niger</p>
+      <h1 class="heros-titre">
+        <span class="ligne"><span>Votre commerce,</span></span>
+        <span class="ligne"><span class="or">bien tenu.</span></span>
+      </h1>
+      <p class="heros-sous revele" style="--d:.5s">Ventes, dépenses, client(es), crédits, reçus, adashe&nbsp;: tout est noté dans votre téléphone. <strong>Même sans internet.</strong></p>
+      <div class="heros-cta revele" style="--d:.65s">
+        <a class="btn btn-or btn-grand" href="MABOTIK.apk" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+          Télécharger l'application (Android)
+        </a>
+        <a class="btn btn-verre" href="#fonctions">Découvrir</a>
+      </div>
+      <p class="version revele" style="--d:.72s">Version 0.61.1 · 13 Mo · Android</p>
+      <ul class="heros-gages revele" style="--d:.8s" aria-label="Points clés">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M9.5 5.3A15 15 0 0 1 22 8.8M5 12.6a10 10 0 0 1 3.3-2M12.6 10a10 10 0 0 1 6.4 2.6M8.5 16.3a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></svg>Sans internet</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Code secret</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Données sur votre téléphone</li>
+      </ul>
+    </div>
+
+    <div class="heros-scene" id="scene" aria-hidden="false">
+      <div class="halo-tel" aria-hidden="true"></div>
+      <div class="tel tel-heros" id="tel-heros">
+        <div class="tel-ecran"><img src="img/ecran-accueil.webp" width="720" height="1480" alt="Écran d'accueil de MABOTIK : en caisse aujourd'hui, ventes, dépenses, bénéfice, boutons « J'ai vendu » et « J'ai dépensé », et la liste « À faire aujourd'hui »." fetchpriority="high"></div>
+      </div>
+      <div class="flotte f1" aria-hidden="true">
+        <span class="pastille-ico vert"><svg viewBox="0 0 24 24"><path d="M17 7 7 17m0 0h8m-8 0V9"/></svg></span>
+        <span><b>J'ai vendu</b><small>+ 15 000 F · Robe en wax</small></span>
+      </div>
+      <div class="flotte f2" aria-hidden="true">
+        <span class="pastille-ico wa"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20Z"/></svg></span>
+        <span><b>Reçu prêt</b><small>À partager sur WhatsApp</small></span>
+      </div>
+      <div class="flotte f3" aria-hidden="true">
+        <span class="pastille-ico or"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.3a5 5 0 0 1 7 0M12 20h.01M5 12.6a10 10 0 0 1 3.3-2"/></svg></span>
+        <span><b>Hors ligne</b><small>Tout fonctionne</small></span>
+      </div>
+    </div>
+  </div>
+  <a class="defiler" href="#metiers" aria-label="Faire défiler vers la suite"><span></span></a>
+</section>
+
+<!-- ============ MÉTIERS (bandeau) ============ -->
+<section class="metiers" id="metiers" aria-label="Pour quels métiers">
+  <p class="metiers-titre">Pour celles qui font avancer le Niger</p>
+  <div class="bandeau" aria-hidden="true">
+    <div class="bandeau-piste">
+      <span>Boutique</span><i></i><span>Beauté &amp; coiffure</span><i></i><span>Couture</span><i></i><span>Cuisine &amp; traiteur</span><i></i><span>Événements</span><i></i><span>Services</span><i></i><span>Commerce au marché</span><i></i>
+      <span>Boutique</span><i></i><span>Beauté &amp; coiffure</span><i></i><span>Couture</span><i></i><span>Cuisine &amp; traiteur</span><i></i><span>Événements</span><i></i><span>Services</span><i></i><span>Commerce au marché</span><i></i>
+    </div>
+  </div>
+  <p class="visuellement-cache">MABOTIK convient aux boutiques, à la beauté et la coiffure, à la couture, à la cuisine et au traiteur, aux événements, aux services et au commerce au marché.</p>
+</section>
+
+<!-- ============ UN GESTE (démo caisse) ============ -->
+<section class="section clair" id="geste">
+  <div class="conteneur geste">
+    <div class="geste-texte">
+      <p class="sur-titre fonce revele"><span class="losange" aria-hidden="true"></span>En un geste</p>
+      <h2 class="titre revele">J'ai vendu.<br>J'ai dépensé.<br><span class="vert">C'est noté.</span></h2>
+      <p class="chapo revele">Un appui, le montant, et c'est fini. MABOTIK fait les calculs à votre place&nbsp;: ce qui est entré, ce qui est sorti, et ce qu'il vous reste vraiment.</p>
+      <p class="petit-gris revele">Essayez ici&nbsp;: appuyez sur les deux boutons.</p>
+    </div>
+
+    <div class="demo revele" id="demo">
+      <div class="caisse">
+        <div class="caisse-haut">
+          <span>En caisse aujourd'hui</span>
+          <span class="etiquette-exemple">Exemple</span>
+        </div>
+        <p class="caisse-montant"><span class="compteur" id="c-caisse" data-valeur="35500">0</span><sup>F</sup></p>
+        <div class="caisse-trait"><span id="c-barre"></span></div>
+        <dl class="caisse-trois">
+          <div><dt>Ventes</dt><dd class="v-vert">+ <span class="compteur" id="c-ventes" data-valeur="42500">0</span></dd></div>
+          <div><dt>Dépenses</dt><dd class="v-terre">− <span class="compteur" id="c-depenses" data-valeur="7000">0</span></dd></div>
+          <div><dt>Bénéfice</dt><dd class="v-or"><span class="compteur" id="c-benef" data-valeur="35500">0</span></dd></div>
+        </dl>
+      </div>
+      <div class="demo-boutons">
+        <button class="gros-bouton vendu" type="button" id="b-vendu">
+          <span class="gb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7 7 17m0 0h8m-8 0V9"/></svg></span>
+          <span><b>J'ai vendu</b><small>+ 5 000 F</small></span>
+        </button>
+        <button class="gros-bouton depense" type="button" id="b-depense">
+          <span class="gb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8"/></svg></span>
+          <span><b>J'ai dépensé</b><small>− 1 500 F</small></span>
+        </button>
+      </div>
+      <ol class="journal" id="journal" aria-live="polite" aria-label="Opérations notées dans la démonstration"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FONCTIONS : téléphone 3D au fil de la lecture ============ -->
+<section class="section nuit recit" id="fonctions">
+  <div class="conteneur">
+    <div class="entete-section">
+      <p class="sur-titre revele"><span class="losange" aria-hidden="true"></span>Tout votre commerce</p>
+      <h2 class="titre revele">Six choses que votre cahier ne savait pas faire.</h2>
+    </div>
+    <div class="recit-grille">
+      <div class="recit-etapes">
+        <article class="etape" data-ecran="0">
+          <span class="etape-num">01</span>
+          <h3>La caisse du jour, d'un coup d'œil.</h3>
+          <p>Ventes, dépenses, bénéfice&nbsp;: MABOTIK additionne tout seul. Vous savez ce qui est vraiment dans la caisse, et même ce que vous devez rendre à des client(es).</p>
+          <figure class="etape-tel"><div class="tel tel-petit"><div class="tel-ecran"><img src="img/ecran-accueil.webp" loading="lazy" width="720" height="1480" alt="Écran d'accueil : en caisse aujourd'hui, ventes, dépenses et bénéfice."></div></div></figure>
+        </article>
+        <article class="etape" data-ecran="1">
+          <span class="etape-num">02</span>
+          <h3>Noter, sans réfléchir.</h3>
+          <p>Le bouton <b>+</b>, «&nbsp;Vente&nbsp;» ou «&nbsp;Dépense&nbsp;», le montant. C'est noté. Les gros boutons sont faits pour les doigts pressés, entre deux client(es).</p>
+          <figure class="etape-tel"><div class="tel tel-petit"><div class="tel-ecran"><img src="img/ecran-geste.webp" loading="lazy" width="720" height="1480" alt="Écran de présentation : un bouton plus, puis Vente ou Dépense."></div></div></figure>
+        </article>
+        <article class="etape" data-ecran="2">
+          <span class="etape-num">03</span>
+          <h3>Le carnet des client(es) et des crédits.</h3>
+          <p>Qui vous doit, combien, depuis quand. Un filtre «&nbsp;Me doivent&nbsp;» et la liste apparaît. Plus de dettes oubliées au fond d'un cahier.</p>
+          <figure class="etape-tel"><div class="tel tel-petit"><div class="tel-ecran"><img src="img/ecran-carnet.webp" loading="lazy" width="720" height="1480" alt="Carnet des client(es) : trois client(es) doivent de l'argent, avec le montant pour chacun."></div></div></figure>
+        </article>
+        <article class="etape" data-ecran="3">
+          <span class="etape-num">04</span>
+          <h3>L'adashe, enfin clair.</h3>
+          <p>Versements reçus, cagnotte de chaque tour, qui a versé, qui doit encore. Un carnet à part&nbsp;: l'argent de l'adashe ne se mélange pas avec votre caisse.</p>
+          <figure class="etape-tel"><div class="tel tel-petit"><div class="tel-ecran"><img src="img/ecran-adashe.webp" loading="lazy" width="720" height="1480" alt="Écran de l'adashe : cagnotte du tour, versements reçus et argent des membres."></div></div></figure>
+        </article>
+        <article class="etape" data-ecran="4">
+          <span class="etape-num">05</span>
+          <h3>Espèces, MyNITA, Amana Ta, crédit.</h3>
+          <p>Pour chaque vente, vous notez comment on vous a payé. MABOTIK n'est relié à aucun compte&nbsp;: rien n'est prélevé, rien n'est envoyé. Vous gardez la main.</p>
+          <figure class="etape-tel"><div class="tel tel-petit"><div class="tel-ecran"><img src="img/ecran-telephone.webp" loading="lazy" width="720" height="1480" alt="Écran « Tout reste sur votre téléphone » avec les moyens de paiement Espèces, MyNITA, Amana Ta et Crédit."></div></div></figure>
+        </article>
+        <article class="etape" data-ecran="5">
+          <span class="etape-num">06</span>
+          <h3>Une sauvegarde, au cas où.</h3>
+          <p>En un appui, MABOTIK fait un fichier de sauvegarde. Gardez-le dans vos Téléchargements, un dossier ou sur WhatsApp, et retrouvez vos données plus tard.</p>
+          <figure class="etape-tel"><div class="tel tel-petit"><div class="tel-ecran"><img src="img/ecran-sauvegarde.webp" loading="lazy" width="720" height="1480" alt="Écran de sauvegarde avec le bouton « Faire une sauvegarde »."></div></div></figure>
+        </article>
+      </div>
+
+      <div class="recit-scene" aria-hidden="true">
+        <div class="recit-collant">
+          <div class="halo-tel petit"></div>
+          <div class="tel tel-3d" id="tel-3d">
+            <div class="tel-ecran">
+              <img class="on" src="img/ecran-accueil.webp" width="720" height="1480" alt="">
+              <img src="img/ecran-geste.webp" loading="lazy" width="720" height="1480" alt="">
+              <img src="img/ecran-carnet.webp" loading="lazy" width="720" height="1480" alt="">
+              <img src="img/ecran-adashe.webp" loading="lazy" width="720" height="1480" alt="">
+              <img src="img/ecran-telephone.webp" loading="lazy" width="720" height="1480" alt="">
+              <img src="img/ecran-sauvegarde.webp" loading="lazy" width="720" height="1480" alt="">
+            </div>
+            <div class="tel-reflet"></div>
+          </div>
+          <ol class="recit-points" id="recit-points"><li class="on"></li><li></li><li></li><li></li><li></li><li></li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUJOURD'HUI ============ -->
+<section class="section clair" id="aujourdhui">
+  <div class="conteneur aujourdhui">
+    <div class="aujourdhui-texte">
+      <p class="sur-titre fonce revele"><span class="losange" aria-hidden="true"></span>Chaque matin</p>
+      <h2 class="titre revele">Savoir quoi faire <span class="vert">aujourd'hui.</span></h2>
+      <p class="chapo revele">Les commandes à livrer, les client(es) à relancer. MABOTIK vous les montre dès l'ouverture, et prépare le message WhatsApp. Vous relisez, vous envoyez.</p>
+      <ul class="liste-coches revele">
+        <li>Les commandes en retard passent en premier</li>
+        <li>Le montant exact de chaque impayé</li>
+        <li>Un message poli, déjà écrit pour vous</li>
+      </ul>
+    </div>
+    <div class="afaire revele" id="afaire">
+      <div class="carte-afaire">
+        <p class="carte-titre">À faire aujourd'hui</p>
+        <div class="tache">
+          <span class="tache-ico vert-clair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg></span>
+          <span class="tache-txt"><b>Livrer Mariama Issoufou</b><small class="terre">En retard de 2 jours</small></span>
+        </div>
+        <div class="tache tache-active">
+          <span class="tache-ico or-clair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span>
+          <span class="tache-txt"><b>Relancer Hadiza Abdou</b><small>Doit 33 500 F</small></span>
+          <span class="tache-bouton">Message</span>
+        </div>
+      </div>
+      <div class="bulle-wa" id="bulle-wa">
+        <div class="wa-entete"><span class="wa-avatar">HA</span><span><b>Hadiza Abdou</b><small>Message préparé par MABOTIK · exemple</small></span></div>
+        <p class="wa-texte">Bonjour Hadiza, j'espère que vous allez bien. Petit rappel&nbsp;: il reste <b>33&nbsp;500&nbsp;F</b> à régler pour votre commande. Merci pour votre confiance&nbsp;!</p>
+        <span class="wa-envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-7-8-1Z"/></svg>Envoyer avec WhatsApp</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REÇUS ============ -->
+<section class="section emeraude" id="recus">
+  <div class="conteneur recus">
+    <div class="recus-texte">
+      <p class="sur-titre revele"><span class="losange" aria-hidden="true"></span>Reçus professionnels</p>
+      <h2 class="titre revele">Un vrai reçu.<br><span class="or">En quelques secondes.</span></h2>
+      <p class="chapo revele">Votre logo, vos articles, le total, l'avance et le reste à payer. Tout est calculé, tout est propre. Vous le partagez directement sur WhatsApp.</p>
+      <ul class="recus-points revele">
+        <li><b>Votre logo</b> en haut du reçu</li>
+        <li><b>Total, Avance, Reste à payer</b> calculés pour vous</li>
+        <li><b>Espèces, MyNITA ou Amana Ta</b> : le moyen de paiement est écrit</li>
+        <li><b>Partage WhatsApp</b> en un appui</li>
+      </ul>
+    </div>
+    <div class="recu-scene">
+      <div class="recu-cadre">
+      <article class="recu" id="recu" aria-label="Exemple de reçu fait avec MABOTIK">
+        <header class="recu-tete l">
+          <span class="recu-logo" aria-hidden="true">FC</span>
+          <div class="recu-boutique"><b>Fati Couture</b><small>Couture sur mesure et prêt-à-porter</small><small>Tél. 96 00 00 00</small></div>
+          <div class="recu-num"><b>REÇU</b><small>Paiement partiel</small><small>N° 2026-00012</small></div>
+        </header>
+        <div class="recu-client l"><small>CLIENT(E)</small><b>Aïcha Moussa</b></div>
+        <div class="recu-table">
+          <div class="rl rl-tete l"><span>Désignation</span><span>Qté</span><span>Montant</span></div>
+          <div class="rl l"><span>Robe en wax, coupe sirène</span><span>2</span><span>15 000 F</span></div>
+          <div class="rl l"><span>Foulard assorti</span><span>1</span><span>3 000 F</span></div>
+          <div class="rl l"><span>Retouches et ourlets</span><span>3</span><span>3 000 F</span></div>
+          <div class="rl l"><span>Frais de livraison</span><span></span><span>1 500 F</span></div>
+        </div>
+        <div class="recu-totaux">
+          <div class="rt rt-total l"><span>Total</span><span><span class="compteur-recu" data-valeur="22500">22 500</span> F</span></div>
+          <div class="rt l"><span>Avance · Amana Ta</span><span>10 000 F</span></div>
+          <div class="rt rt-reste l"><span>Reste à payer</span><span><span class="compteur-recu" data-valeur="12500">12 500</span> F</span></div>
+        </div>
+        <footer class="recu-pied l">Merci pour votre confiance&nbsp;!<small>Fait avec MABOTIK</small></footer>
+        <div class="recu-tampon" aria-hidden="true">Partagé</div>
+      </article>
+      <div class="recu-partage" aria-hidden="true">
+        <span class="pastille-ico wa"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20Z"/></svg></span>
+        <span><b>Partager sur WhatsApp</b><small>Reçu N° 2026-00012</small></span>
+      </div>
+      </div>
+      <p class="recu-note">Reproduction d'un reçu fait avec MABOTIK. Boutique et client(e) fictives.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SANS INTERNET ============ -->
+<section class="section noir hors-ligne" id="hors-ligne">
+  <div class="hl-fond" aria-hidden="true"><div class="hl-onde"></div><div class="hl-onde o2"></div><div class="hl-onde o3"></div></div>
+  <div class="conteneur">
+    <div class="hl-tete">
+      <p class="sur-titre revele"><span class="losange" aria-hidden="true"></span>Sans internet</p>
+      <h2 class="hl-titre">
+        <span class="ligne"><span>Plus de réseau&nbsp;?</span></span>
+        <span class="ligne"><span class="or">Rien ne s'arrête.</span></span>
+      </h2>
+      <p class="chapo centre revele">Pas de crédit internet, pas de compte à créer, pas de serveur au bout du monde. MABOTIK vit dans votre téléphone. Au marché, à la maison, en coupure&nbsp;: il est toujours là.</p>
+    </div>
+
+    <div class="hl-demo revele" id="hl-demo">
+      <div class="barre-etat">
+        <span class="be-heure">10:24</span>
+        <span class="be-icones">
+          <svg class="be-signal" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h2v-3H3zM8 20h2v-6H8zM13 20h2V10h-2zM18 20h2V5h-2z"/></svg>
+          <svg class="be-wifi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.3a5 5 0 0 1 7 0M12 20h.01"/></svg>
+          <svg class="be-avion" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5a1.5 1.5 0 0 1 3 0V9l7 4v2l-7-2v4.5l2 1.5v1.5l-3.5-1-3.5 1V19l2-1.5V13l-7 2v-2l7-4Z"/></svg>
+        </span>
+      </div>
+      <div class="hl-carte">
+        <span class="hl-etat" id="hl-etat">Connecté</span>
+        <p class="hl-lib">En caisse aujourd'hui</p>
+        <p class="hl-montant">35 500<sup>F</sup></p>
+        <p class="hl-msg" id="hl-msg">Vos chiffres sont dans le téléphone.</p>
+      </div>
+      <button class="hl-bouton" id="hl-bouton" type="button" aria-pressed="false">
+        <span class="interrupteur" aria-hidden="true"><span></span></span>
+        <span>Couper internet</span>
+      </button>
+    </div>
+
+    <div class="piliers">
+      <div class="pilier revele">
+        <span class="pilier-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M8.5 16.3a5 5 0 0 1 7 0M12 20h.01M5 12.6a10 10 0 0 1 3.3-2M12.6 10a10 10 0 0 1 6.4 2.6M2 8.8a15 15 0 0 1 4.2-2.6M9.5 5.3A15 15 0 0 1 22 8.8"/></svg></span>
+        <h3>Zéro internet</h3>
+        <p>Noter, calculer, faire un reçu&nbsp;: tout marche sans connexion. Internet sert seulement si vous choisissez de partager.</p>
+      </div>
+      <div class="pilier revele" style="--d:.1s">
+        <span class="pilier-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg></span>
+        <h3>Un code secret</h3>
+        <p>Votre téléphone passe de main en main&nbsp;? Vos chiffres restent à vous. MABOTIK s'ouvre avec votre code.</p>
+      </div>
+      <div class="pilier revele" style="--d:.2s">
+        <span class="pilier-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+        <h3>Rien en ligne</h3>
+        <p>Pas de compte, pas de mot de passe à retenir. Vos données restent sur votre téléphone, nulle part ailleurs.</p>
+      </div>
+      <div class="pilier revele" style="--d:.3s">
+        <span class="pilier-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13v8m0-8-3 3m3-3 3 3M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4 4 0 0 1 .5 7.97"/></svg></span>
+        <h3>Une sauvegarde</h3>
+        <p>Un fichier que vous gardez où vous voulez. <span class="bientot">Sauvegarde en ligne&nbsp;: bientôt.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTALLER ============ -->
+<section class="section clair" id="installer">
+  <div class="conteneur installer">
+    <div class="installer-tete">
+      <p class="sur-titre fonce revele"><span class="losange" aria-hidden="true"></span>Comment installer</p>
+      <h2 class="titre revele">Prête en quelques minutes.</h2>
+      <p class="chapo revele">MABOTIK s'installe directement depuis ce site, sans passer par une boutique d'applications. Votre téléphone vous demandera donc une autorisation&nbsp;: c'est normal.</p>
+      <a class="btn btn-nuit btn-grand revele" href="MABOTIK.apk" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+        Télécharger l'application (Android)
+      </a>
+      <p class="petit-gris revele">Version 0.61.1 · 13 Mo · pour téléphone Android</p>
+    </div>
+    <ol class="etapes-install">
+      <li class="revele">
+        <span class="ei-num">1</span>
+        <div><h3>Téléchargez</h3><p>Appuyez sur le bouton. Le fichier <b>MABOTIK.apk</b> arrive dans vos Téléchargements.</p></div>
+      </li>
+      <li class="revele" style="--d:.08s">
+        <span class="ei-num">2</span>
+        <div><h3>Ouvrez le fichier</h3><p>Touchez la notification ou ouvrez <b>Fichiers › Téléchargements</b>, puis <b>MABOTIK.apk</b>.</p></div>
+      </li>
+      <li class="revele" style="--d:.16s">
+        <span class="ei-num">3</span>
+        <div><h3>Autorisez l'installation</h3><p>Si le téléphone affiche un message, touchez <b>Paramètres</b>, puis activez <b>Autoriser depuis cette source</b> (on dit aussi «&nbsp;sources inconnues&nbsp;»). Revenez en arrière.</p></div>
+      </li>
+      <li class="revele" style="--d:.24s">
+        <span class="ei-num">4</span>
+        <div><h3>Installez et ouvrez</h3><p>Touchez <b>Installer</b>, puis <b>Ouvrir</b>. MABOTIK vous guide pour démarrer.</p></div>
+      </li>
+    </ol>
+    <p class="conseil revele"><b>Conseil&nbsp;:</b> après l'installation, vous pouvez désactiver à nouveau «&nbsp;Autoriser depuis cette source&nbsp;». Téléchargez MABOTIK seulement depuis ce site ou une personne de confiance.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section clair2" id="faq">
+  <div class="conteneur faq">
+    <div class="faq-tete">
+      <p class="sur-titre fonce revele"><span class="losange" aria-hidden="true"></span>Questions fréquentes</p>
+      <h2 class="titre revele">Vos questions, nos réponses.</h2>
+      <p class="chapo revele">Une autre question&nbsp;? Écrivez-nous sur WhatsApp, on vous répond avec plaisir.</p>
+      <a class="btn btn-wa revele" href="https://wa.me/22791653131?text=Bonjour%20MABOTIK%2C%20j%E2%80%99aimerais%20avoir%20des%20informations%20sur%20l%E2%80%99application.%20Merci%20beaucoup%20!" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20Z"/></svg>
+        Nous écrire sur WhatsApp
+      </a>
+    </div>
+    <div class="faq-liste">
+      <details class="revele">
+        <summary>Faut-il internet pour utiliser MABOTIK&nbsp;?</summary>
+        <p>Non. Tout fonctionne sans connexion&nbsp;: noter une vente, voir la caisse, faire un reçu. Internet sert seulement quand vous choisissez de partager quelque chose, par exemple un reçu sur WhatsApp.</p>
+      </details>
+      <details class="revele">
+        <summary>Où sont gardées mes données&nbsp;?</summary>
+        <p>Sur votre téléphone, et nulle part ailleurs. Il n'y a pas de compte à créer et rien n'est envoyé sur internet.</p>
+      </details>
+      <details class="revele">
+        <summary>Et si je perds ou change de téléphone&nbsp;?</summary>
+        <p>Faites régulièrement une sauvegarde&nbsp;: MABOTIK crée un fichier que vous gardez dans vos Téléchargements, un dossier choisi ou sur WhatsApp. Avec ce fichier, vous retrouvez vos données. Une sauvegarde en ligne est prévue plus tard.</p>
+      </details>
+      <details class="revele">
+        <summary>MABOTIK est-il relié à MyNITA ou à Amana Ta&nbsp;?</summary>
+        <p>Non. Vous notez vous-même comment on vous a payé&nbsp;: espèces, MyNITA, Amana Ta ou crédit. MABOTIK ne touche à aucun compte, ne prélève rien et n'envoie pas d'argent.</p>
+      </details>
+      <details class="revele">
+        <summary>Quelqu'un d'autre peut-il voir mes chiffres&nbsp;?</summary>
+        <p>MABOTIK se protège avec un code secret. Sans ce code, on ne voit pas vos ventes, vos dépenses ni vos client(es).</p>
+      </details>
+      <details class="revele">
+        <summary>Comment envoyer un reçu à une cliente ou un client&nbsp;?</summary>
+        <p>Après une vente, ouvrez le reçu et touchez «&nbsp;Partager&nbsp;». Choisissez WhatsApp et la personne. Le reçu affiche votre logo, le total, l'avance et le reste à payer.</p>
+      </details>
+      <details class="revele">
+        <summary>L'adashe se mélange-t-il avec ma caisse&nbsp;?</summary>
+        <p>Non. L'adashe a son propre carnet&nbsp;: les versements et les cagnottes ne changent ni vos ventes, ni votre bénéfice, ni votre caisse.</p>
+      </details>
+      <details class="revele">
+        <summary>Pourquoi mon téléphone affiche un avertissement&nbsp;?</summary>
+        <p>Parce que MABOTIK s'installe depuis ce site et non depuis une boutique d'applications. Android demande alors votre accord. Suivez le guide «&nbsp;Comment installer&nbsp;» plus haut.</p>
+      </details>
+      <details class="revele">
+        <summary>Sur quels téléphones marche MABOTIK&nbsp;?</summary>
+        <p>MABOTIK est une application pour téléphone Android.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPEL FINAL ============ -->
+<section class="final" id="final">
+  <div class="final-fond" aria-hidden="true"><div class="aurore a1"></div><div class="aurore a2"></div></div>
+  <div class="conteneur final-in">
+    <img class="final-symbole revele" src="img/icone.svg" alt="" width="88" height="88">
+    <h2 class="final-titre revele">Votre commerce mérite<br class="br-large"> <span class="or">d'être bien tenu.</span></h2>
+    <p class="chapo centre revele">Installez MABOTIK aujourd'hui. Demain matin, vous saurez exactement où vous en êtes.</p>
+    <div class="final-cta revele">
+      <a class="btn btn-or btn-grand" href="MABOTIK.apk" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+        Télécharger l'application (Android)
+      </a>
+      <a class="btn btn-verre" href="#installer">Comment installer</a>
+    </div>
+    <p class="version revele">Version 0.61.1 · 13 Mo · Android</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="conteneur pied-in">
+    <div class="pied-marque">
+      <img src="img/logo-clair.svg" alt="MABOTIK" width="150" height="56" loading="lazy">
+      <p>L'application des commerçantes et des entrepreneures du Niger.</p>
+      <p class="pied-fierte"><span class="niger" aria-hidden="true"><i></i><i></i><i></i></span>Pensée et conçue au Niger</p>
+    </div>
+    <div class="pied-col">
+      <p class="pied-titre">Application</p>
+      <a href="#fonctions">Fonctions</a>
+      <a href="#recus">Reçus</a>
+      <a href="#hors-ligne">Sans internet</a>
+      <a href="#installer">Installer</a>
+    </div>
+    <div class="pied-col">
+      <p class="pied-titre">Contact</p>
+      <a href="https://wa.me/22791653131?text=Bonjour%20MABOTIK%2C%20j%E2%80%99aimerais%20avoir%20des%20informations%20sur%20l%E2%80%99application.%20Merci%20beaucoup%20!" target="_blank" rel="noopener">WhatsApp&nbsp;: +227 91 65 31 31</a>
+      <a href="#faq">Questions fréquentes</a>
+    </div>
+  </div>
+  <div class="conteneur pied-bas">
+    <p>© 2026 MABOTIK · Niger</p>
+    <p>Ce site n'utilise ni cookie ni outil de mesure d'audience. Écrans réels de l'application, avec des données d'exemple.</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
