@@ -216,6 +216,16 @@ footer nav{display:flex;gap:26px;flex-wrap:wrap}
 footer a:hover{color:var(--or2)}
 .fin{margin-top:30px;font-size:12.5px;color:#5f594e;text-align:center;width:100%}
 
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:50px}
+.vs ul{list-style:none;margin-top:18px;display:grid;gap:14px;font-size:16.5px}
+.vs li{display:flex;gap:12px;align-items:flex-start}
+.vs li::before{content:"✕";color:#b4541f;font-weight:800}
+.vs .oui li::before{content:"✓";color:var(--or2)}
+.defi{margin-top:20px;background:var(--noir);color:#efe9dc;border-radius:var(--rayon);padding:40px;display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.defi h3{font-size:clamp(26px,3vw,36px);line-height:1.15;margin:10px 0;color:#f6efdf;max-width:640px}
+.defi p{color:#a39c8d;max-width:600px}
+.essai{margin-top:22px;color:var(--or2);font-size:15px;max-width:520px}
+@media(max-width:900px){.vs{grid-template-columns:1fr}}
 /* Apparition */
 .revele{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .revele.vu{opacity:1;transform:none}
@@ -242,15 +252,16 @@ footer a:hover{color:var(--or2)}
 <section class="hero sombre">
   <div class="conteneur">
     <div>
-      <span class="badge revele"><i></i>Nouvelle version 0.63 · Espaces séparés &amp; nouveau design</span>
+      <span class="badge revele"><i></i>Nouveau · Une caisse par activité, un design d’exception</span>
       <h1 class="revele">Votre commerce,<br><em>tenu comme une grande maison.</em></h1>
-      <p class="lead revele">Ventes, dépenses, client(es), stock, reçus et adashe. MABOTIK range tout dans votre téléphone, calcule à votre place et fonctionne même sans internet.</p>
+      <p class="lead revele">Fini le cahier qui se perd et les calculs du soir. MABOTIK note chaque vente, calcule votre vrai bénéfice et envoie des reçus dignes des grandes marques. Même sans internet.</p>
       <div class="actions revele">
         <a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-telecharger>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
           Télécharger pour Android</a>
         <a class="btn btn-ligne" href="#ecrans">Voir l'application</a>
       </div>
+      <p class="essai revele">Essayez-la ce soir sur une seule journée de ventes. Demain, vous ne voudrez plus revenir au cahier.</p>
       <div class="meta revele">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5 10 17 19 7"/></svg>Fonctionne sans internet</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5 10 17 19 7"/></svg>Compte en ligne facultatif</span>
@@ -271,12 +282,30 @@ footer a:hover{color:var(--or2)}
   <span>Boutique</span><span>Beauté &amp; coiffure</span><span>Couture</span><span>Pâtisserie</span><span>Traiteur</span><span>Événements</span><span>Services</span><span>Commerce au marché</span>
 </div></div>
 
+<!-- AVANT / APRÈS -->
+<section style="padding-bottom:0">
+  <div class="conteneur">
+    <span class="surtitre revele">Le déclic</span>
+    <h2 class="revele">Hier, un cahier.<br>Aujourd’hui, une vraie gestion.</h2>
+    <div class="vs">
+      <div class="carte revele"><span class="surtitre" style="color:#9a9184">Sans MABOTIK</span>
+        <ul><li>Un cahier qui se mouille, se perd ou se déchire</li><li>Des dettes de client(es) oubliées</li><li>L’argent perso mélangé avec la caisse</li><li>Des calculs à la main, tard le soir</li><li>Un reçu écrit sur un bout de papier</li></ul></div>
+      <div class="carte vert revele"><span class="surtitre" style="color:var(--or2)">Avec MABOTIK</span>
+        <ul class="oui"><li>Tout est dans votre téléphone, protégé par un code</li><li>Chaque dette visible, avec un rappel prêt à envoyer</li><li>Une caisse par activité, et votre argent perso à part</li><li>Le bénéfice calculé tout seul, à chaque vente</li><li>Un reçu professionnel avec votre logo, sur WhatsApp</li></ul></div>
+    </div>
+    <div class="defi revele">
+      <div><span class="surtitre">Le défi 7 jours</span><h3 class="serif">Notez tout pendant 7 jours. Regardez votre vrai bénéfice.</h3><p>Ce jour-là, vous saurez enfin où part votre argent. Et vous, combien gagnez-vous vraiment ?</p></div>
+      <a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-telecharger>Je relève le défi</a>
+    </div>
+  </div>
+</section>
+
 <!-- FONCTIONS -->
 <section id="fonctions">
   <div class="conteneur">
     <span class="surtitre revele">Tout votre commerce</span>
     <h2 class="revele">Ce que votre cahier<br>ne savait pas faire.</h2>
-    <p class="chapo revele">Un geste pour noter, zéro calcul à faire. MABOTIK vous montre ce qui entre, ce qui sort et ce qui vous reste vraiment.</p>
+    <p class="chapo revele">Chaque soir, sachez enfin combien vous avez vraiment gagné. Un geste pour noter, zéro calcul à faire.</p>
 
     <div class="faits revele">
       <div><b>1 geste</b><span>pour noter une vente ou une dépense</span></div>
@@ -354,8 +383,8 @@ footer a:hover{color:var(--or2)}
   <div class="conteneur duo">
     <div>
       <span class="surtitre revele">Reçus professionnels</span>
-      <h2 class="revele">Un vrai reçu.<br>En quelques secondes.</h2>
-      <p class="chapo revele">Votre logo, vos articles, le total, l'avance et le reste à payer. Tout est calculé, tout est propre, et part sur WhatsApp en un appui.</p>
+      <h2 class="revele">Des reçus qui<br>inspirent confiance.</h2>
+      <p class="chapo revele">Vos client(es) jugent votre sérieux à vos papiers. Avec MABOTIK, chaque reçu porte votre logo, se calcule seul et part sur WhatsApp en un appui.</p>
       <ul class="liste revele">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><div><b>À votre image</b><span>Votre logo et votre nom en haut du reçu.</span></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><div><b>Calculé pour vous</b><span>Total, avance et reste à payer, sans erreur.</span></div></li>
@@ -452,8 +481,8 @@ footer a:hover{color:var(--or2)}
 <section class="final sombre">
   <div class="conteneur">
     <span class="surtitre revele">Pensée au Niger, pour celles qui le font avancer</span>
-    <h2 class="revele">Prenez la tête<br>de votre commerce.</h2>
-    <p class="chapo revele">Installez MABOTIK et notez votre première vente aujourd'hui.</p>
+    <h2 class="revele">Votre commerce mérite<br>mieux qu’un cahier.</h2>
+    <p class="chapo revele">Installez MABOTIK aujourd’hui. Ce soir, vous saurez exactement ce que vous avez gagné.</p>
     <div class="actions revele">
       <a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-telecharger>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
