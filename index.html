@@ -226,6 +226,53 @@ footer a:hover{color:var(--or2)}
 .defi p{color:#a39c8d;max-width:600px}
 .essai{margin-top:22px;color:var(--or2);font-size:15px;max-width:520px}
 @media(max-width:900px){.vs{grid-template-columns:1fr}}
+
+/* ===== Animations « waouh » ===== */
+.hero h1 em .mot{background:linear-gradient(120deg,var(--or2),var(--or) 45%,#f6e6b8 55%,var(--or) 70%,var(--or2));background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brille 7s linear infinite}
+.progres{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--or3),var(--or2),var(--menthe));z-index:60}
+.hero h1 .mot{display:inline-block;opacity:0;transform:translateY(40px) rotate(2deg);filter:blur(10px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}
+.hero.parti h1 .mot{opacity:1;transform:none;filter:none}
+.hero h1 em{background-size:200% auto;animation:brille 6s linear infinite}
+@keyframes brille{to{background-position:200% center}}
+.lumiere{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(201,164,92,.18),transparent 65%);transform:translate(-50%,-50%);left:60%;top:40%;transition:left .6s ease-out,top .6s ease-out;z-index:0}
+.scene{perspective:1400px}
+.flotte{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .4s ease-out}
+.tel.a{animation:levite 7s ease-in-out infinite}
+.tel.b{animation:levite2 8s ease-in-out infinite}
+@keyframes levite{0%,100%{translate:0 0}50%{translate:0 -18px}}
+@keyframes levite2{0%,100%{translate:0 0}50%{translate:0 14px}}
+.tel{opacity:0;transition:opacity 1.2s .5s}
+.hero.parti .tel{opacity:1}
+.hero.parti .tel.b{transition-delay:.8s}
+.pastille{opacity:0;transform:translateY(20px) scale(.9);transition:opacity .8s,transform .8s cubic-bezier(.2,1.4,.4,1)}
+.hero.parti .pastille.p1{opacity:1;transform:none;transition-delay:1.4s}
+.hero.parti .pastille.p2{opacity:1;transform:none;transition-delay:1.9s}
+.pastille.p1{animation:levite 6s 2s ease-in-out infinite}
+.btn-or{position:relative;overflow:hidden}
+.btn-or::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:eclat 4.5s ease-in-out infinite}
+@keyframes eclat{0%,60%{left:-60%}100%{left:130%}}
+.carte{--mx:50%;--my:50%}
+.carte::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(400px circle at var(--mx) var(--my),rgba(201,164,92,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.carte:hover::before{opacity:1}
+.revele.d1{transition-delay:.08s}.revele.d2{transition-delay:.16s}.revele.d3{transition-delay:.24s}.revele.d4{transition-delay:.32s}.revele.d5{transition-delay:.4s}
+.revele{filter:blur(6px)}
+.revele.vu{filter:none}
+.ecran{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ecran:hover{transform:translateY(-14px) scale(1.03)}
+.recu-zone{perspective:1200px}
+.recu{transform-origin:50% 0;transform:rotateX(-75deg) translateY(-30px);opacity:0;transition:transform 1.4s cubic-bezier(.2,.9,.2,1),opacity 1s}
+.recu-zone.vu .recu{transform:none;opacity:1}
+.recu .tag{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(201,164,92,0)}0%,100%{box-shadow:0 0 0 0 rgba(201,164,92,.5)}}
+.compte{font-variant-numeric:tabular-nums}
+.vs .carte li{opacity:0;transform:translateX(-16px);transition:opacity .6s,transform .6s}
+.vs .carte.vu li{opacity:1;transform:none}
+.vs .carte.vu li:nth-child(1){transition-delay:0.15s}
+.vs .carte.vu li:nth-child(2){transition-delay:0.3s}
+.vs .carte.vu li:nth-child(3){transition-delay:0.44999999999999996s}
+.vs .carte.vu li:nth-child(4){transition-delay:0.6s}
+.vs .carte.vu li:nth-child(5){transition-delay:0.75s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .mot,.tel,.pastille,.recu,.vs .carte li{opacity:1!important;transform:none!important;filter:none!important}}
 /* Apparition */
 .revele{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .revele.vu{opacity:1;transform:none}
@@ -233,6 +280,7 @@ footer a:hover{color:var(--or2)}
 </style>
 </head>
 <body>
+<div class="progres" id="progres"></div>
 
 <header class="entete" id="entete">
   <div class="conteneur">
@@ -249,11 +297,11 @@ footer a:hover{color:var(--or2)}
 </header>
 
 <!-- HERO -->
-<section class="hero sombre">
+<section class="hero sombre" id="hero"><div class="lumiere" id="lumiere"></div>
   <div class="conteneur">
     <div>
       <span class="badge revele"><i></i>Nouveau · Une caisse par activité, un design d’exception</span>
-      <h1 class="revele">Votre commerce,<br><em>tenu comme une grande maison.</em></h1>
+      <h1><span class="mot" style="transition-delay:0.00s">Votre</span> <span class="mot" style="transition-delay:0.12s">commerce,</span><br><em><span class="mot" style="transition-delay:0.24s">tenu</span> <span class="mot" style="transition-delay:0.36s">comme</span> <span class="mot" style="transition-delay:0.48s">une</span> <span class="mot" style="transition-delay:0.60s">grande</span> <span class="mot" style="transition-delay:0.72s">maison.</span></em></h1>
       <p class="lead revele">Fini le cahier qui se perd et les calculs du soir. MABOTIK note chaque vente, calcule votre vrai bénéfice et envoie des reçus dignes des grandes marques. Même sans internet.</p>
       <div class="actions revele">
         <a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-telecharger>
@@ -268,12 +316,12 @@ footer a:hover{color:var(--or2)}
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5 10 17 19 7"/></svg>Version 0.63.0 · 15 Mo</span>
       </div>
     </div>
-    <div class="scene">
+    <div class="scene" id="scene"><div class="flotte" id="flotte">
       <div class="tel b"><img src="assets/c-01-accueil-activite.png" alt="Accueil MABOTIK en mode clair"></div>
       <div class="tel a"><img src="assets/s-01-accueil-activite.png" alt="Accueil MABOTIK en mode sombre"></div>
-      <div class="pastille p1 revele"><small>Vente notée</small><b class="v">+ 15 000 FCFA</b></div>
-      <div class="pastille p2 revele"><small>Reçu prêt</small><b>Envoyé sur WhatsApp</b></div>
-    </div>
+      <div class="pastille p1"><small>Vente notée</small><b class="v">+ <span class="compte" data-cible="15000">0</span> FCFA</b></div>
+      <div class="pastille p2"><small>Reçu prêt</small><b>Envoyé sur WhatsApp</b></div>
+    </div></div>
   </div>
 </section>
 
@@ -288,9 +336,9 @@ footer a:hover{color:var(--or2)}
     <span class="surtitre revele">Le déclic</span>
     <h2 class="revele">Hier, un cahier.<br>Aujourd’hui, une vraie gestion.</h2>
     <div class="vs">
-      <div class="carte revele"><span class="surtitre" style="color:#9a9184">Sans MABOTIK</span>
+      <div class="carte revele d1"><span class="surtitre" style="color:#9a9184">Sans MABOTIK</span>
         <ul><li>Un cahier qui se mouille, se perd ou se déchire</li><li>Des dettes de client(es) oubliées</li><li>L’argent perso mélangé avec la caisse</li><li>Des calculs à la main, tard le soir</li><li>Un reçu écrit sur un bout de papier</li></ul></div>
-      <div class="carte vert revele"><span class="surtitre" style="color:var(--or2)">Avec MABOTIK</span>
+      <div class="carte vert revele d2"><span class="surtitre" style="color:var(--or2)">Avec MABOTIK</span>
         <ul class="oui"><li>Tout est dans votre téléphone, protégé par un code</li><li>Chaque dette visible, avec un rappel prêt à envoyer</li><li>Une caisse par activité, et votre argent perso à part</li><li>Le bénéfice calculé tout seul, à chaque vente</li><li>Un reçu professionnel avec votre logo, sur WhatsApp</li></ul></div>
     </div>
     <div class="defi revele">
@@ -315,7 +363,7 @@ footer a:hover{color:var(--or2)}
     </div>
 
     <div class="bento">
-      <div class="carte large c4 vert revele">
+      <div class="carte large c4 vert revele d3">
         <div class="texte">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg></div>
           <h3>La caisse du jour, d'un coup d'œil.</h3>
@@ -323,32 +371,32 @@ footer a:hover{color:var(--or2)}
         </div>
         <img class="capture" src="assets/c-01-accueil-activite.png" alt="Caisse du jour">
       </div>
-      <div class="carte c2 revele">
+      <div class="carte c2 revele d4">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
         <h3>Noter sans réfléchir.</h3>
         <p>Le bouton +, « Vente » ou « Dépense », le montant. C'est noté. Fait pour les doigts pressés, entre deux client(es).</p>
       </div>
-      <div class="carte c2 noire revele">
+      <div class="carte c2 noire revele d5">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="8" height="8" rx="2"/><rect x="13" y="4" width="8" height="8" rx="2"/><rect x="3" y="14" width="8" height="6" rx="2"/><rect x="13" y="14" width="8" height="6" rx="2"/></svg></div>
         <h3>Un espace par activité.</h3>
         <p>Votre boutique, votre salon, votre atelier : chaque activité a sa caisse. Vos client(es) restent partagé(es).</p>
       </div>
-      <div class="carte c2 revele">
+      <div class="carte c2 revele d1">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
         <h3>Mon argent perso, à part.</h3>
         <p>Avec « Je me paie », l'argent personnel ne se mélange plus jamais avec celui du commerce. Budget du mois inclus.</p>
       </div>
-      <div class="carte c2 revele">
+      <div class="carte c2 revele d2">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10a2 2 0 0 1 2 2v14l-3-2-2 2-2-2-2 2-2-2-3 2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 13h4"/></svg></div>
         <h3>Client(es) &amp; crédits.</h3>
         <p>Qui vous doit, combien, depuis quand. Un message de rappel poli est prêt : vous relisez, vous envoyez.</p>
       </div>
-      <div class="carte c3 revele">
+      <div class="carte c3 revele d3">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
         <h3>L'adashe, enfin clair.</h3>
         <p>Versements, cagnotte de chaque tour, qui a versé, qui doit encore. Un carnet à part : l'adashe ne se mélange pas avec votre caisse.</p>
       </div>
-      <div class="carte c3 revele">
+      <div class="carte c3 revele d4">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
         <h3>Tous vos moyens de paiement.</h3>
         <p>Pour chaque vente, vous notez comment on vous a payé. MABOTIK n'est relié à aucun compte : rien n'est prélevé, aucun argent n'est envoyé.</p>
@@ -366,14 +414,14 @@ footer a:hover{color:var(--or2)}
     <p class="chapo revele">Ivoire Prestige le jour, Noir &amp; Or le soir. De grands boutons, des chiffres lisibles, rien d'inutile.</p>
   </div>
   <div class="ecrans">
-    <div class="ecran revele"><div class="cadre"><img src="assets/c-01-accueil-activite.png" alt=""></div><p><b>Accueil</b>La caisse de l'activité</p></div>
-    <div class="ecran revele"><div class="cadre"><img src="assets/c-02-selecteur-espaces.png" alt=""></div><p><b>Mes espaces</b>Une caisse par activité</p></div>
-    <div class="ecran revele"><div class="cadre"><img src="assets/s-03-mon-argent-perso.png" alt=""></div><p><b>Mon argent perso</b>Budget du mois</p></div>
-    <div class="ecran revele"><div class="cadre"><img src="assets/c-07-plus-depense.png" alt=""></div><p><b>Le bouton +</b>Vente, dépense, commande</p></div>
-    <div class="ecran revele"><div class="cadre"><img src="assets/c-09-je-me-paie.png" alt=""></div><p><b>Je me paie</b>De la caisse vers vous</p></div>
-    <div class="ecran revele"><div class="cadre"><img src="assets/s-10-journal.png" alt=""></div><p><b>Journal</b>Tout ce qui entre et sort</p></div>
-    <div class="ecran revele"><div class="cadre"><img src="assets/c-11-carnet.png" alt=""></div><p><b>Carnet</b>Client(es) et fournisseurs</p></div>
-    <div class="ecran revele"><div class="cadre"><img src="assets/c-12-plus.png" alt=""></div><p><b>Plus</b>Tout à deux touches</p></div>
+    <div class="ecran revele d5"><div class="cadre"><img src="assets/c-01-accueil-activite.png" alt=""></div><p><b>Accueil</b>La caisse de l'activité</p></div>
+    <div class="ecran revele d1"><div class="cadre"><img src="assets/c-02-selecteur-espaces.png" alt=""></div><p><b>Mes espaces</b>Une caisse par activité</p></div>
+    <div class="ecran revele d2"><div class="cadre"><img src="assets/s-03-mon-argent-perso.png" alt=""></div><p><b>Mon argent perso</b>Budget du mois</p></div>
+    <div class="ecran revele d3"><div class="cadre"><img src="assets/c-07-plus-depense.png" alt=""></div><p><b>Le bouton +</b>Vente, dépense, commande</p></div>
+    <div class="ecran revele d4"><div class="cadre"><img src="assets/c-09-je-me-paie.png" alt=""></div><p><b>Je me paie</b>De la caisse vers vous</p></div>
+    <div class="ecran revele d5"><div class="cadre"><img src="assets/s-10-journal.png" alt=""></div><p><b>Journal</b>Tout ce qui entre et sort</p></div>
+    <div class="ecran revele d1"><div class="cadre"><img src="assets/c-11-carnet.png" alt=""></div><p><b>Carnet</b>Client(es) et fournisseurs</p></div>
+    <div class="ecran revele d2"><div class="cadre"><img src="assets/c-12-plus.png" alt=""></div><p><b>Plus</b>Tout à deux touches</p></div>
   </div>
   <div class="conteneur"><p style="font-size:12.5px;color:#6f685b;margin-top:6px">Écrans réels de l'application. Noms et montants d'exemple.</p></div>
 </section>
@@ -391,7 +439,7 @@ footer a:hover{color:var(--or2)}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><div><b>PDF ou image</b><span>Format téléphone, A5 ou A4, à partager ou imprimer.</span></div></li>
       </ul>
     </div>
-    <div class="revele">
+    <div class="revele recu-zone">
       <div class="recu">
         <span class="tag">EXEMPLE</span>
         <div class="h"><div><div class="mono">FC</div><div class="ent">Fati Couture<small>Couture sur mesure</small></div></div><div class="num"><b>Reçu</b>N° 0012<br>21 déc. 2026</div></div>
@@ -423,17 +471,17 @@ footer a:hover{color:var(--or2)}
     <h2 class="revele">Pas de réseau ?<br>Rien ne s'arrête.</h2>
     <p class="chapo revele">MABOTIK vit dans votre téléphone. Au marché, à la maison, pendant une coupure : il est toujours là.</p>
     <div class="confiance">
-      <div class="carte revele">
+      <div class="carte revele d3">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8.5a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 15.5a6 6 0 0 1 7 0"/><path d="M3 3l18 18"/></svg></div>
         <h3>Zéro internet</h3>
         <p>Noter, calculer, faire un reçu : tout marche sans connexion. Internet sert seulement à ce que vous choisissez.</p>
       </div>
-      <div class="carte revele">
+      <div class="carte revele d4">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
         <h3>Code secret &amp; empreinte</h3>
         <p>Votre téléphone passe de main en main ? MABOTIK s'ouvre avec votre code. Vous pouvez aussi cacher les montants.</p>
       </div>
-      <div class="carte revele">
+      <div class="carte revele d5">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="m9 13 2 2 4-4"/></svg></div>
         <h3>Sauvegarde, si vous voulez</h3>
         <p>Un fichier que vous gardez où vous voulez, ou une copie automatique avec le compte en ligne facultatif.</p>
@@ -449,10 +497,10 @@ footer a:hover{color:var(--or2)}
     <h2 class="revele">Prête en quelques minutes.</h2>
     <p class="chapo revele">MABOTIK s'installe directement depuis ce site. Votre téléphone vous demandera une autorisation : c'est normal.</p>
     <div class="etapes">
-      <div class="etape revele"><b>Téléchargez</b><span>Appuyez sur « Télécharger ». Le fichier MABOTIK.apk arrive dans vos Téléchargements.</span></div>
-      <div class="etape revele"><b>Ouvrez le fichier</b><span>Touchez la notification, ou Fichiers › Téléchargements › MABOTIK.apk.</span></div>
-      <div class="etape revele"><b>Autorisez</b><span>Si un message s'affiche : Paramètres, puis « Autoriser depuis cette source ».</span></div>
-      <div class="etape revele"><b>Installez</b><span>Touchez Installer, puis Ouvrir. MABOTIK vous guide pour démarrer.</span></div>
+      <div class="etape revele d1"><b>Téléchargez</b><span>Appuyez sur « Télécharger ». Le fichier MABOTIK.apk arrive dans vos Téléchargements.</span></div>
+      <div class="etape revele d2"><b>Ouvrez le fichier</b><span>Touchez la notification, ou Fichiers › Téléchargements › MABOTIK.apk.</span></div>
+      <div class="etape revele d3"><b>Autorisez</b><span>Si un message s'affiche : Paramètres, puis « Autoriser depuis cette source ».</span></div>
+      <div class="etape revele d4"><b>Installez</b><span>Touchez Installer, puis Ouvrir. MABOTIK vous guide pour démarrer.</span></div>
     </div>
     <p class="note revele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Téléchargez MABOTIK seulement depuis ce site ou une personne de confiance. Après l'installation, vous pouvez désactiver à nouveau « Autoriser depuis cette source ».</p>
   </div>
@@ -508,16 +556,34 @@ footer a:hover{color:var(--or2)}
 
 <script>
 (function(){
-  var e=document.getElementById('entete');
-  function f(){e.classList.toggle('colle',window.scrollY>30)}
+  var reduit=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var e=document.getElementById('entete'),pr=document.getElementById('progres');
+  function f(){var y=window.scrollY;e.classList.toggle('colle',y>30);var h=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(h>0?y/h:0)+')';}
   f();window.addEventListener('scroll',f,{passive:true});
+  var hero=document.getElementById('hero');requestAnimationFrame(function(){setTimeout(function(){hero.classList.add('parti')},80)});
+  // compteur
+  function compter(el){var c=+el.dataset.cible,t0=null;function pas(t){t0=t0||t;var k=Math.min((t-t0)/1600,1);k=1-Math.pow(1-k,3);el.textContent=Math.round(c*k).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');if(k<1)requestAnimationFrame(pas)}requestAnimationFrame(pas)}
+  setTimeout(function(){document.querySelectorAll('.compte').forEach(compter)},reduit?0:1500);
+  // apparitions
   var els=document.querySelectorAll('.revele');
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.12});
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
     els.forEach(function(el){io.observe(el)});
   } else els.forEach(function(el){el.classList.add('vu')});
-  document.querySelectorAll('[data-telecharger]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','telechargement',{version:'0.63.0'})}catch(x){}})});
+  if(reduit)return;
+  // téléphones 3D + lumière qui suit la souris
+  var fl=document.getElementById('flotte'),lu=document.getElementById('lumiere');
+  hero.addEventListener('mousemove',function(ev){var r=hero.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+    fl.style.transform='rotateY('+((x-.5)*14)+'deg) rotateX('+((.5-y)*10)+'deg)';lu.style.left=(x*100)+'%';lu.style.top=(y*100)+'%';});
+  hero.addEventListener('mouseleave',function(){fl.style.transform='';});
+  // parallaxe au défilement
+  window.addEventListener('scroll',function(){var y=window.scrollY;if(y<innerHeight)fl.style.translate='0 '+(y*.18)+'px';},{passive:true});
+  // halo doré sur les cartes
+  document.querySelectorAll('.carte').forEach(function(c){c.addEventListener('mousemove',function(ev){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px');});});
+  // boutons magnétiques
+  document.querySelectorAll('.btn-or').forEach(function(b){b.addEventListener('mousemove',function(ev){var r=b.getBoundingClientRect();b.style.transform='translate('+((ev.clientX-r.left-r.width/2)*.15)+'px,'+((ev.clientY-r.top-r.height/2)*.25)+'px)';});b.addEventListener('mouseleave',function(){b.style.transform='';});});
 })();
+document.querySelectorAll('[data-telecharger]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','telechargement',{version:'0.63.0'})}catch(x){}})});
 </script>
 </body>
 </html>
