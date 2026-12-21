@@ -6,4 +6,4 @@ export const CONFIG = { apiKey: essai ? "essai" : "AIzaSyCIxHakQnvhxyrnzwHyonmJ2
 export const VERSION_WEB = "web 1.0.0";
 export const WHATSAPP_AIDE = "22791653131";
 /** Bouton Google : à passer à true quand le site est ajouté aux « domaines autorisés » dans la console Firebase. */
-export const GOOGLE = false;
+export const GOOGLE = true;
