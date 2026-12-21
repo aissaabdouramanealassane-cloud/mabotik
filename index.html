@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MABOTIK — La gestion de commerce, en toute élégance</title>
-<meta name="description" content="MABOTIK : ventes, dépenses, client(es), stock, reçus et adashe dans votre téléphone Android. Fonctionne sans internet. Pensée au Niger.">
-<meta property="og:title" content="MABOTIK — Votre commerce, bien tenu.">
-<meta property="og:description" content="Ventes, dépenses, client(es), reçus professionnels. Fonctionne sans internet.">
+<title>MABOTIK — Votre commerce, tenu comme une grande maison</title>
+<meta name="description" content="MABOTIK : ventes, dépenses, client(es), stock, reçus professionnels et adashe dans votre téléphone Android. Fonctionne sans internet. Pensée au Niger.">
+<meta property="og:title" content="MABOTIK — Votre commerce, tenu comme une grande maison.">
+<meta property="og:description" content="Notez vos ventes en un geste, connaissez votre vrai bénéfice, envoyez des reçus dignes des grandes marques. Même sans internet.">
 <meta property="og:image" content="assets/c-01-accueil-activite.png">
-<meta name="theme-color" content="#0b0d0c">
+<meta name="theme-color" content="#070807">
 <link rel="icon" href="assets/icone-192.png">
 <link rel="apple-touch-icon" href="assets/icone-apple-180.png">
 <!-- Google Analytics 4 -->
@@ -21,569 +21,516 @@
 </script>
 <style>
 @font-face{font-family:Manrope;src:url(assets/manrope.ttf);font-weight:200 800;font-display:swap}
-@font-face{font-family:Serif;src:url(assets/dm_serif_display.ttf);font-display:swap}
-:root{
-  --noir:#0b0d0c;--noir2:#141716;--noir3:#1d2120;
-  --ivoire:#f6f1e7;--ivoire2:#efe7d6;--blanc:#fffdf8;
-  --vert:#0b4a40;--vert2:#0e5c50;--menthe:#7fd1b9;
-  --or:#c9a45c;--or2:#e6cd94;--or3:#a8853f;
-  --texte:#1b2321;--gris:#5f6a66;--ligne:rgba(27,35,33,.10);
-  --rayon:28px;--ombre:0 30px 80px -20px rgba(11,13,12,.35);
-}
+@font-face{font-family:MaboSerif;src:url(assets/dm_serif_display.ttf);font-display:swap}
+:root{--n0:#050605;--n1:#0a0c0b;--n2:#111413;--iv:#f6f1e7;--vert:#0b4a40;--menthe:#7fd1b9;--or:#c9a45c;--or2:#ead29a;--or3:#9c7b38;--t:#efe9dc;--t2:#a8a091;--t3:#6d675c;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-html,body{overflow-x:hidden}
-.hero .conteneur>*{min-width:0}
-.badge{flex-wrap:wrap;line-height:1.4}
-@media(max-width:600px){.tel.b{display:none}.tel.a{right:50%;transform:translateX(50%) rotate(3deg)}.faits b{font-size:32px}.entete .btn{display:none}.tel{width:240px}.tel.b{width:210px}.scene{height:470px}.pastille{font-size:12px;padding:10px 14px}.pastille.p1{left:0}}
-body{font-family:Manrope,system-ui,sans-serif;color:var(--texte);background:var(--ivoire);-webkit-font-smoothing:antialiased;line-height:1.55}
-img{max-width:100%;display:block}
+html{overflow-x:clip}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--n0);color:var(--t);-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.serif{font-family:Serif,Georgia,serif;font-weight:400;letter-spacing:-.01em}
-.conteneur{width:min(1180px,92vw);margin:0 auto}
-.surtitre{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or3)}
-.sombre .surtitre{color:var(--or)}
-h2{font-family:Serif,Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,58px);line-height:1.05;margin:14px 0 18px;letter-spacing:-.015em}
-.chapo{font-size:clamp(16px,1.5vw,19px);color:var(--gris);max-width:620px}
-.sombre .chapo{color:#a9a294}
-section{padding:clamp(80px,11vw,140px) 0;position:relative}
-.sombre{background:var(--noir);color:#efe9dc}
-
-/* Boutons */
-.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 28px;border-radius:999px;font-weight:700;font-size:15.5px;transition:transform .25s,box-shadow .25s,background .25s}
-.btn:hover{transform:translateY(-2px)}
-.btn-or{background:linear-gradient(135deg,var(--or2),var(--or) 55%,var(--or3));color:#1a1408;box-shadow:0 14px 40px -12px rgba(201,164,92,.7)}
-.btn-or:hover{box-shadow:0 20px 50px -12px rgba(201,164,92,.85)}
-.btn-ligne{border:1px solid rgba(239,233,220,.25);color:#efe9dc}
-.btn-ligne:hover{background:rgba(239,233,220,.06)}
-.btn-vert{background:var(--vert);color:#fff}
-.btn svg{width:20px;height:20px}
-
-/* En-tête */
-.entete{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
-.entete.colle{background:rgba(11,13,12,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:rgba(201,164,92,.15)}
-.entete .conteneur{display:flex;align-items:center;justify-content:space-between;height:78px}
-.entete img{height:34px;width:auto}
-.nav{display:flex;gap:34px;font-size:14.5px;color:#cfc8b8}
-.nav a:hover{color:var(--or2)}
-.entete .btn{padding:11px 20px;font-size:14px}
-@media(max-width:900px){.nav{display:none}}
-
-/* Hero */
-.hero{min-height:min(100vh,940px);padding-top:150px;padding-bottom:90px;overflow:hidden;background:
- radial-gradient(1000px 600px at 78% 30%,rgba(14,92,80,.55),transparent 60%),
- radial-gradient(700px 500px at 10% 90%,rgba(201,164,92,.16),transparent 60%),var(--noir)}
-.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 70%);pointer-events:none}
-.hero .conteneur{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:1}
-.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,164,92,.35);background:rgba(201,164,92,.08);color:var(--or2);padding:8px 16px 8px 10px;border-radius:999px;font-size:13px;font-weight:600}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--menthe);box-shadow:0 0 0 4px rgba(127,209,185,.18)}
-.hero h1{font-family:Serif,Georgia,serif;font-weight:400;font-size:clamp(48px,7vw,96px);line-height:.98;letter-spacing:-.025em;margin:26px 0 24px;color:#f6efdf}
-.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--or2),var(--or) 50%,#f3dfae);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#b9b2a3;max-width:540px}
-.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
-.meta{margin-top:22px;font-size:13px;color:#857e70;display:flex;gap:18px;flex-wrap:wrap}
-.meta span{display:inline-flex;align-items:center;gap:7px}
-.meta svg{width:15px;height:15px;color:var(--or)}
-.scene{position:relative;height:640px}
-.tel{position:absolute;width:300px;border-radius:46px;padding:11px;background:linear-gradient(160deg,#2b2f2d,#0d0f0e);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 50px 100px -30px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.6)}
-.tel img{border-radius:36px;width:100%}
-.tel::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:80px;height:22px;border-radius:20px;background:#000;z-index:2}
-.tel.a{right:20px;top:0;transform:rotate(4deg);z-index:2}
-.tel.b{right:250px;top:80px;width:260px;transform:rotate(-7deg);opacity:.9}
-.pastille{position:absolute;z-index:3;background:rgba(20,23,22,.82);backdrop-filter:blur(14px);border:1px solid rgba(201,164,92,.25);border-radius:18px;padding:14px 18px;color:#efe9dc;font-size:13px;box-shadow:0 20px 50px -15px rgba(0,0,0,.6)}
-.pastille b{display:block;font-size:17px;color:#fff}
-.pastille small{color:#958d7d}
-.pastille.p1{left:-10px;bottom:120px}
-.pastille.p2{right:-20px;bottom:40px}
-.pastille .v{color:var(--menthe)}
-@media(max-width:980px){.hero .conteneur{grid-template-columns:1fr}.scene{height:560px;margin-top:30px}.tel.a{right:50%;transform:translateX(60%) rotate(4deg)}.tel.b{right:50%;transform:translateX(-25%) rotate(-7deg)}.pastille.p2{right:0}}
-
-/* Bande métiers */
-.bande{background:var(--noir2);border-top:1px solid rgba(201,164,92,.14);border-bottom:1px solid rgba(201,164,92,.14);padding:26px 0;overflow:hidden}
-.defile{display:flex;gap:56px;white-space:nowrap;animation:defile 40s linear infinite;width:max-content}
-.defile span{font-family:Serif,Georgia,serif;font-size:26px;color:#6f685b}
-.defile span::after{content:"✦";font-family:Manrope;font-size:12px;color:var(--or);margin-left:56px;vertical-align:middle}
-@keyframes defile{to{transform:translateX(-50%)}}
-
-/* Chiffres clés (faits, pas des statistiques) */
-.faits{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;border-top:1px solid var(--ligne)}
-.faits div{padding:30px 26px 0 0}
-.faits b{font-family:Serif,Georgia,serif;font-weight:400;font-size:44px;display:block;color:var(--vert);line-height:1}
-.faits span{font-size:14px;color:var(--gris);display:block;margin-top:10px}
-@media(max-width:800px){.faits{grid-template-columns:1fr 1fr}}
-
-/* Bento */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:60px}
-.carte{background:var(--blanc);border:1px solid var(--ligne);border-radius:var(--rayon);padding:34px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
-.carte:hover{transform:translateY(-4px);box-shadow:var(--ombre)}
-.carte h3{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:18px 0 10px}
-.carte p{color:var(--gris);font-size:15.5px}
-.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--ivoire2);color:var(--vert)}
-.ico svg{width:24px;height:24px}
-.c3{grid-column:span 3}.c2{grid-column:span 2}.c4{grid-column:span 4}
-.carte.vert{background:linear-gradient(160deg,var(--vert2),var(--vert) 60%,#083a32);color:#eaf3ef;border:none}
-.carte.vert p{color:#b6d3ca}.carte.vert .ico{background:rgba(255,255,255,.08);color:var(--or2)}
-.carte.noire{background:var(--noir);color:#efe9dc;border:none}
-.carte.noire p{color:#a39c8d}.carte.noire .ico{background:rgba(201,164,92,.12);color:var(--or)}
-.carte .capture{margin:26px -34px -34px auto;width:78%;border-radius:22px 0 0 0;box-shadow:0 -10px 40px -10px rgba(0,0,0,.25)}
-.carte.large{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;padding-bottom:0}
-.carte.large .capture{margin:0 0 0 auto;width:92%;border-radius:22px 22px 0 0}
-.carte.large .texte{padding-bottom:34px}
-.paiements{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.paiements span{font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--ivoire2);color:var(--vert)}
-@media(max-width:900px){.bento{grid-template-columns:1fr}.c3,.c2,.c4{grid-column:auto}.carte.large{grid-template-columns:1fr}}
-
-/* Section écrans */
-.ecrans{display:flex;gap:26px;margin-top:64px;overflow-x:auto;padding:10px 4vw 40px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.ecrans::-webkit-scrollbar{display:none}
-.ecran{flex:0 0 250px;scroll-snap-align:center;text-align:center}
-.ecran .cadre{border-radius:38px;padding:9px;background:linear-gradient(160deg,#2b2f2d,#0d0f0e);box-shadow:0 30px 60px -25px rgba(0,0,0,.8)}
-.ecran img{border-radius:30px}
-.ecran p{margin-top:18px;font-size:14px;color:#a9a294}
-.ecran p b{display:block;color:#efe9dc;font-size:16px;margin-bottom:2px}
-
-/* Deux colonnes */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.liste{list-style:none;margin-top:30px;display:grid;gap:18px}
-.liste li{display:flex;gap:16px;align-items:flex-start;font-size:16px}
-.liste li svg{flex:0 0 26px;height:26px;color:var(--vert);margin-top:1px}
-.sombre .liste li svg{color:var(--or)}
-.liste li b{display:block}
-.liste li span{color:var(--gris);font-size:15px}
-.sombre .liste li span{color:#a39c8d}
-@media(max-width:900px){.duo{grid-template-columns:1fr;gap:50px}}
-
-/* Reçu */
-.recu{background:#fff;border-radius:16px;box-shadow:var(--ombre);padding:34px;max-width:420px;margin-left:auto;font-size:13.5px;position:relative}
-.recu .h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:26px}
-.recu .mono{width:44px;height:44px;border-radius:12px;background:var(--vert);color:#fff;font-weight:800;display:grid;place-items:center}
-.recu .ent{font-weight:800;font-size:16px;margin-top:10px}
-.recu .ent small{display:block;font-weight:500;font-size:11.5px;color:#888}
-.recu .num{text-align:right;color:#888;font-size:12px}.recu .num b{display:block;color:#111;font-size:20px;margin-bottom:3px}
+.c{width:min(1200px,90vw);margin:0 auto}
+.serif{font-family:MaboSerif,Georgia,serif;font-weight:400}
+.sur{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--or)}
+.or-txt{background:linear-gradient(110deg,var(--or3),var(--or2) 30%,#fff3cf 45%,var(--or) 60%,var(--or3));background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brille 8s linear infinite}
+@keyframes brille{to{background-position:250% center}}
+h2.titre{font-family:MaboSerif,Georgia,serif;font-weight:400;font-size:clamp(40px,6.2vw,92px);line-height:.98;letter-spacing:-.025em;margin:18px 0 22px}
+.chapo{font-size:clamp(16px,1.5vw,20px);color:var(--t2);max-width:620px}
+#pre{position:fixed;inset:0;z-index:100;background:var(--n0);display:grid;place-items:center;transition:opacity .8s .2s,visibility .8s .2s}
+#pre.fini{opacity:0;visibility:hidden}
+#pre .l{width:180px;opacity:0;animation:preIn 1s .1s var(--ease) forwards}
+#pre .barre{width:180px;height:1px;background:rgba(201,164,92,.2);margin-top:22px;overflow:hidden}
+#pre .barre i{display:block;height:100%;background:linear-gradient(90deg,var(--or3),var(--or2));transform:translateX(-100%);animation:charge 1.1s .2s var(--ease) forwards}
+@keyframes preIn{to{opacity:1}}@keyframes charge{to{transform:none}}
+.ent{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(1200px,94vw);display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px;border-radius:999px;transition:background .4s,border-color .4s;border:1px solid transparent}
+.ent.colle{background:rgba(10,12,11,.9);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-color:rgba(201,164,92,.18)}
+.ent img{height:30px;width:auto}
+.ent nav{display:flex;gap:30px;font-size:14px;color:var(--t2)}
+.ent nav a{position:relative}
+.ent nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--or);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.ent nav a:hover{color:var(--t)}.ent nav a:hover::after{transform:scaleX(1);transform-origin:left}
+@media(max-width:900px){.ent nav{display:none}}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:18px 30px;border-radius:999px;font-weight:700;font-size:15.5px;overflow:hidden;isolation:isolate}
+.btn svg{width:19px;height:19px}
+.btn-or{color:#160f03;background:linear-gradient(135deg,#f3dda6,var(--or) 50%,var(--or3));box-shadow:0 0 0 1px rgba(255,240,200,.35) inset,0 18px 50px -12px rgba(201,164,92,.65)}
+.btn-or::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,#fff1c9,#e2c27e);opacity:0;transition:opacity .4s}
+.btn-or:hover::before{opacity:1}
+.btn-or::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:eclat 5s 2s ease-in-out infinite}
+@keyframes eclat{0%,70%{left:-70%}100%{left:140%}}
+.btn-verre{border:1px solid rgba(239,233,220,.18);background:rgba(255,255,255,.03);backdrop-filter:blur(10px);color:var(--t)}
+.btn-verre:hover{border-color:rgba(201,164,92,.5)}
+.ent .btn{padding:12px 22px;font-size:14px}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:140px 0 80px}
+#onde{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(900px 600px at 75% 35%,rgba(15,97,82,.45),transparent 65%),linear-gradient(180deg,rgba(5,6,5,0) 60%,var(--n0))}
+.hero .c{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center}
+.puce{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 8px;border-radius:999px;border:1px solid rgba(201,164,92,.3);background:rgba(201,164,92,.07);font-size:13px;color:var(--or2);font-weight:600}
+.puce b{background:var(--or);color:#160f03;font-size:11px;padding:3px 9px;border-radius:999px;letter-spacing:.05em}
+.hero h1{font-family:MaboSerif,Georgia,serif;font-weight:400;font-size:clamp(42px,6.5vw,104px);line-height:.96;letter-spacing:-.035em;margin:28px 0}
+.hero h1 .ligne{display:block;white-space:nowrap;overflow:hidden;padding-bottom:.24em;margin-bottom:-.24em}
+.hero h1 .ligne>span{display:inline-block;padding-bottom:.24em;margin-bottom:-.24em;transform:translateY(130%)}
+.hero p.lead{font-size:clamp(17px,1.5vw,20px);color:var(--t2);max-width:520px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px;font-size:13px;color:var(--t3)}
+.hero .meta span{display:flex;gap:7px;align-items:center}.hero .meta svg{width:14px;color:var(--menthe)}
+.apparait{opacity:0;transform:translateY(24px)}
+body.go .hero h1 .ligne>span{animation:monte 1.2s var(--ease) both}
+body.go .hero h1 .ligne:nth-child(2)>span{animation:monte 1.2s .12s var(--ease) both,brille 8s linear infinite}
+body.go .hero h1 .ligne:nth-child(3)>span{animation:monte 1.2s .24s var(--ease) both,brille 8s linear infinite}
+body.go .hero-txt .apparait{animation:montre 1s .45s var(--ease) both}
+body.go .hero-txt .actions.apparait{animation-delay:.6s}body.go .hero-txt .meta.apparait{animation-delay:.75s}
+.flot.apparait{transform:none}
+body.go .flot{animation:voir .8s 1s both}body.go .flot.f2{animation-delay:1.25s}body.go .flot.f3{animation-delay:1.5s}
+.tel3d .tel{opacity:0}body.go .tel3d .tel{animation:telIn 1.6s .1s var(--ease) both}
+.sans-js .tel3d .tel{opacity:1}
+@keyframes monte{from{transform:translateY(130%)}to{transform:none}}
+@keyframes montre{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes voir{from{opacity:0}to{opacity:1}}
+@keyframes telIn{from{opacity:0;transform:translateY(160px) rotateY(-50deg) rotateX(25deg)}to{opacity:1;transform:none}}
+.scene{position:relative;height:680px;perspective:1600px}
+.tel3d{position:absolute;left:50%;top:50%;width:310px;margin:-320px 0 0 -155px;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(8deg) rotateZ(2deg)}
+.tel{position:relative;border-radius:48px;padding:11px;background:linear-gradient(145deg,#3a3f3c,#0c0e0d 40%,#1c201e);box-shadow:0 0 0 1.5px rgba(255,255,255,.07) inset,0 70px 120px -30px rgba(0,0,0,.9),0 30px 60px -20px rgba(15,97,82,.4)}
+.tel::before{content:"";position:absolute;top:17px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#000;z-index:3}
+.tel .ecr{position:relative;border-radius:38px;overflow:hidden;aspect-ratio:720/1480;background:#000}
+.tel .ecr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tel .reflet{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 30%,transparent 70%,rgba(255,255,255,.05));pointer-events:none;z-index:2}
+.flot{position:absolute;z-index:4;padding:14px 18px;border-radius:18px;background:rgba(17,20,19,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(201,164,92,.22);box-shadow:0 25px 60px -20px rgba(0,0,0,.8);font-size:12.5px;color:var(--t2);white-space:nowrap}
+.flot b{display:block;font-size:18px;color:#fff;font-weight:800}
+.flot .v{color:var(--menthe)}
+.flot.f1{left:-24%;top:60%}.flot.f2{right:-8%;top:10%}.flot.f3{right:4%;bottom:8%}
+.flot .ic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:rgba(201,164,92,.15);color:var(--or);margin-right:10px;vertical-align:middle}
+.flot .ic svg{width:16px}
+@media(max-width:980px){.hero .c{grid-template-columns:1fr}.scene{height:560px}.tel3d{width:250px;margin:-260px 0 0 -125px}.flot.f1{left:0}.flot.f2{right:0}}
+.bande{border-block:1px solid rgba(201,164,92,.12);padding:28px 0;overflow:hidden;background:var(--n1)}
+.defile{display:flex;gap:60px;width:max-content;animation:def 45s linear infinite}
+.defile span{font-family:MaboSerif,Georgia,serif;font-size:30px;color:#4e493f;white-space:nowrap;display:flex;align-items:center;gap:60px}
+.defile span::after{content:"✦";font-size:14px;color:var(--or)}
+@keyframes def{to{transform:translateX(-50%)}}
+.manif{padding:180px 0}
+.manif p{font-family:MaboSerif,Georgia,serif;font-size:clamp(34px,4.8vw,72px);line-height:1.12;letter-spacing:-.02em;max-width:1100px}
+.manif .m{color:#2a2823;transition:color .25s}
+.manif .m.on{color:var(--t)}.manif .m.or.on{color:var(--or2)}
+.histoire .epingle{height:100vh;display:flex;align-items:center;overflow:hidden}
+.histoire .c{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.chapitres{position:relative;height:420px}
+.chap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0}
+.chap:first-child{opacity:1}
+.chap .num{font-family:MaboSerif,Georgia,serif;font-size:20px;color:var(--or);display:flex;align-items:center;gap:14px}
+.chap .num::after{content:"";height:1px;width:60px;background:var(--or3)}
+.chap h3{font-family:MaboSerif,Georgia,serif;font-weight:400;font-size:clamp(40px,4.6vw,68px);line-height:1;letter-spacing:-.02em;margin:22px 0 20px}
+.chap p{color:var(--t2);font-size:18px;max-width:470px}
+.chap ul{list-style:none;margin-top:22px;display:grid;gap:10px;color:var(--t2);font-size:15.5px}
+.chap li::before{content:"—";color:var(--or);margin-right:10px}
+.points{display:flex;gap:10px;margin-top:30px}
+.points i{width:34px;height:3px;border-radius:3px;background:rgba(239,233,220,.12);overflow:hidden;position:relative}
+.points i b{position:absolute;inset:0;background:var(--or);transform:scaleX(0);transform-origin:left}
+.tel-h{width:330px;margin:0 auto;position:relative;perspective:1400px}
+.tel-h .halo{position:absolute;inset:-30%;background:radial-gradient(circle,rgba(201,164,92,.22),transparent 60%);z-index:-1;filter:blur(20px)}
+@media(max-width:900px){.histoire .c{grid-template-columns:1fr;gap:10px}.chapitres{height:300px;order:2}.tel-h{width:200px}.chap h3{font-size:34px;margin:12px 0}.chap p{font-size:15.5px}.chap ul{display:none}}
+.demo{padding:150px 0;background:radial-gradient(800px 500px at 20% 30%,rgba(15,97,82,.25),transparent 70%),var(--n0)}
+.demo .grille{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:70px}
+.caisse{background:linear-gradient(160deg,#0f5547,#0a3f35 60%,#072e27);border-radius:34px;padding:38px;box-shadow:0 60px 100px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06) inset;position:relative;overflow:hidden}
+.caisse::after{content:"";position:absolute;inset:0;background:radial-gradient(500px 200px at 80% -10%,rgba(234,210,154,.2),transparent 60%);pointer-events:none}
+.caisse .et{font-size:12px;letter-spacing:.22em;color:var(--or2);font-weight:700}
+.caisse .tot{font-family:MaboSerif,Georgia,serif;font-size:clamp(56px,6vw,84px);color:#f1d896;line-height:1;margin:14px 0 6px;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:14px}
+.caisse .tot small{font-family:Manrope;font-size:20px;font-weight:700;letter-spacing:.08em}
+.caisse .lignes{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;border-top:1px solid rgba(255,255,255,.1);padding-top:22px}
+.caisse .lignes div{font-size:13px;color:#a9cbc1}
+.caisse .lignes b{display:block;font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}
+.caisse .lignes .p b{color:var(--menthe)}.caisse .lignes .m b{color:#f0a283}.caisse .lignes .bn b{color:#fff}
+.journal{margin-top:26px;display:grid;gap:8px;min-height:150px}
+.op{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);border-radius:14px;padding:12px 16px;font-size:14px;animation:opIn .6s var(--ease)}
+.op b{font-variant-numeric:tabular-nums}.op.p b{color:var(--menthe)}.op.m b{color:#f0a283}
+@keyframes opIn{from{opacity:0;transform:translateY(-14px) scale(.97)}}
+.boutons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bdemo{border:none;cursor:pointer;font:inherit;border-radius:24px;padding:24px;text-align:left;color:#fff;transition:transform .25s var(--ease),box-shadow .25s}
+.bdemo:active{transform:scale(.95)}
+.bdemo b{display:block;font-size:22px;margin-bottom:4px}
+.bdemo span{font-size:14px;opacity:.8}
+.bdemo.v{background:linear-gradient(145deg,#e6c983,#b8913f);color:#1a1306}
+.bdemo.d{background:linear-gradient(145deg,#c55d3a,#9c4124)}
+.bdemo:hover{box-shadow:0 20px 50px -18px rgba(0,0,0,.8)}
+.encourage{margin-top:18px;font-size:15px;color:var(--t2);min-height:22px}
+.encourage b{color:var(--or2)}
+@media(max-width:900px){.demo .grille{grid-template-columns:1fr}}
+.recus{padding:150px 0;background:var(--iv);color:#17201d}
+.recus .chapo{color:#5c6762}.recus .sur{color:var(--or3)}
+.recus .grille{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.champ{margin-top:34px;display:grid;gap:12px;max-width:440px}
+.champ label{font-size:13px;font-weight:700;color:#5c6762;letter-spacing:.04em;margin-top:6px}
+.champ input{font:inherit;font-size:18px;padding:16px 20px;border-radius:16px;border:1.5px solid #d8cfbb;background:#fffdf8;color:#17201d;outline:none;transition:border-color .3s,box-shadow .3s}
+.champ input:focus{border-color:var(--vert);box-shadow:0 0 0 5px rgba(11,74,64,.1)}
+.couleurs{display:flex;gap:10px}
+.couleurs button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #d8cfbb;cursor:pointer;transition:transform .2s}
+.couleurs button.on{box-shadow:0 0 0 2.5px #17201d;transform:scale(1.12)}
+.imprimante{perspective:1400px}
+.recu{--acc:#0b4a40;background:#fff;border-radius:18px;padding:34px;font-size:13.5px;box-shadow:0 50px 100px -30px rgba(23,32,29,.45);max-width:440px;margin:0 auto;transform-origin:50% 0}
+.recu .h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}
+.recu .mono{width:46px;height:46px;border-radius:13px;background:var(--acc);color:#fff;font-weight:800;display:grid;place-items:center;transition:background .4s}
+.recu .ent2{font-weight:800;font-size:16px;margin-top:10px}.recu .ent2 small{display:block;font-weight:500;font-size:11.5px;color:#888}
+.recu .num{text-align:right;color:#888;font-size:12px}.recu .num b{display:block;color:#111;font-size:21px;margin-bottom:3px}
 .recu .lbl{font-size:12px;color:#888}
-.recu .montant{font-size:42px;font-weight:800;letter-spacing:-1px;color:#111;margin:2px 0 6px;font-variant-numeric:tabular-nums}
-.recu .montant small{font-size:17px;font-weight:700;margin-left:6px}
-.recu .etat{display:inline-block;background:#fff1e6;color:#b4541f;font-weight:700;font-size:11.5px;padding:5px 11px;border-radius:20px}
-.recu table{width:100%;border-collapse:collapse;margin-top:22px}
+.recu .mt{font-size:44px;font-weight:800;letter-spacing:-1px;color:#111;margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.recu .mt small{font-size:17px;margin-left:6px}
+.recu .etat{display:inline-block;background:color-mix(in srgb,var(--acc) 12%,#fff);color:var(--acc);font-weight:700;font-size:11.5px;padding:5px 12px;border-radius:20px;transition:all .4s}
+.recu .cl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 6px;padding:14px 0;border-block:1px solid #f0f0f0;font-size:11.5px;color:#888}
+.recu .cl b{display:block;color:#111;font-size:13.5px;margin-top:2px;min-height:18px}
+.recu table{width:100%;border-collapse:collapse;margin-top:10px}
 .recu th{font-size:11px;color:#999;text-align:left;font-weight:600;padding-bottom:8px}
-.recu td{padding:9px 0;border-top:1px solid #f0f0f0;font-variant-numeric:tabular-nums}
+.recu td{padding:9px 0;border-top:1px solid #f3f3f3;font-variant-numeric:tabular-nums}
 .recu .d{text-align:right}
-.recu .tot td{border:none;padding:4px 0;color:#555}
-.recu .tot .f td{font-weight:800;color:#111;border-top:1.5px solid #111;padding-top:10px;font-size:15px}
-.recu .rest td{color:#b4541f;font-weight:700}
-.recu .pied{text-align:center;margin-top:20px;font-size:10.5px;color:#999;display:flex;justify-content:center;gap:6px;align-items:center}
+.recu .f td{font-weight:800;color:#111;border-top:1.5px solid #111;font-size:15px;padding-top:11px}
+.recu .pied{text-align:center;margin-top:20px;font-size:10.5px;color:#aaa;display:flex;gap:6px;justify-content:center;align-items:center}
 .recu .pied img{height:12px}
-.recu .tag{position:absolute;top:-14px;right:24px;background:var(--or);color:#1a1408;font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px;letter-spacing:.05em}
-
-/* Confiance */
-.confiance{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px}
-.confiance .carte{background:var(--noir2);border:1px solid rgba(201,164,92,.14);color:#efe9dc}
-.confiance .carte p{color:#a39c8d}
-.confiance .carte .ico{background:rgba(201,164,92,.1);color:var(--or)}
-@media(max-width:900px){.confiance{grid-template-columns:1fr}}
-
-/* Étapes */
-.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;counter-reset:e}
-.etape{background:var(--blanc);border:1px solid var(--ligne);border-radius:22px;padding:28px}
-.etape::before{counter-increment:e;content:"0" counter(e);font-family:Serif,Georgia,serif;font-size:38px;color:var(--or3);display:block;margin-bottom:14px}
-.etape b{display:block;font-size:17px;margin-bottom:6px}
-.etape span{color:var(--gris);font-size:14.5px}
+.envoi{display:flex;justify-content:center;margin-top:24px}
+#bEnv{border:none;cursor:pointer;font:inherit;font-weight:700;background:#1f9d55;color:#fff;box-shadow:0 18px 40px -15px rgba(31,157,85,.6)}
+.toast{opacity:0;position:fixed;left:50%;bottom:30px;transform:translate(-50%,160%);background:#111;color:#fff;padding:14px 22px;border-radius:14px;font-size:14px;z-index:90;transition:transform .5s var(--ease),opacity .3s;box-shadow:0 20px 50px -10px rgba(0,0,0,.6);max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.recus .grille{grid-template-columns:1fr;gap:40px}}
+.galerie{background:var(--n1);overflow:hidden}
+.galerie .epingle{height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.piste{display:flex;gap:36px;padding-left:5vw;margin-top:34px;width:max-content}
+.galerie h2.titre{font-size:clamp(32px,min(4.6vw,7vh),68px);margin-top:10px}.galerie .epingle{padding-top:80px}
+.piste figure{width:clamp(170px,min(20vw,27vh),290px);flex:0 0 auto}
+.piste .cadre{border-radius:40px;padding:10px;background:linear-gradient(145deg,#34393a,#0c0e0d);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+.piste img{border-radius:31px}
+.piste figcaption{margin-top:20px;font-size:14px;color:var(--t3)}
+.piste figcaption b{display:block;color:var(--t);font-size:17px}
+.piste .fin{width:360px;display:flex;flex-direction:column;justify-content:center;padding-right:5vw}
+.bento{padding:150px 0}
+.bgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:60px}
+.bc{position:relative;border-radius:30px;padding:36px;background:var(--n2);border:1px solid rgba(255,255,255,.06);overflow:hidden;--x:50%;--y:50%}
+.bc::before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--x) var(--y),rgba(201,164,92,.13),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.bc:hover::before{opacity:1}
+.bc h3{font-size:24px;margin:20px 0 10px}
+.bc p{color:var(--t2);font-size:15.5px}
+.bc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(201,164,92,.1);color:var(--or)}
+.bc .ic svg{width:26px}
+.s2{grid-column:span 2}.s4{grid-column:span 4}
+.bc.grand{background:linear-gradient(150deg,#0f5547,#0a3a31);border:none}
+.bc.grand p{color:#a9cbc1}
+.bc .gros{font-family:MaboSerif,Georgia,serif;font-size:clamp(64px,8.5vw,130px);line-height:.9;color:#f1d896;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(201,164,92,.1);color:var(--or2);border:1px solid rgba(201,164,92,.2)}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}.s2,.s4{grid-column:auto}}
+.defi{padding:0 0 150px}
+.defi .boite{border-radius:40px;padding:clamp(36px,6vw,80px);background:radial-gradient(600px 300px at 90% 0%,rgba(234,210,154,.25),transparent 60%),linear-gradient(140deg,#1a1710,#0d0c09);border:1px solid rgba(201,164,92,.25);display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.jours{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:30px;max-width:480px}
+.jours i{aspect-ratio:1;border-radius:12px;border:1px solid rgba(201,164,92,.3);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--t3);font-size:14px;transition:background .4s,color .4s}
+.jours i.ok{background:linear-gradient(145deg,var(--or2),var(--or));color:#160f03;border-color:transparent}
+@media(max-width:900px){.defi .boite{grid-template-columns:1fr}}
+.install{padding:150px 0;background:var(--iv);color:#17201d}
+.install .chapo{color:#5c6762}.install .sur{color:var(--or3)}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+.etape{min-width:0;background:#fffdf8;border:1px solid rgba(23,32,29,.08);border-radius:26px;padding:30px}
+.etape .n{font-family:MaboSerif,Georgia,serif;font-size:44px;color:var(--or3);line-height:1}
+.etape b{display:block;font-size:18px;margin:16px 0 6px}
+.etape span{color:#5c6762;font-size:14.5px}
 @media(max-width:900px){.etapes{grid-template-columns:1fr 1fr}}
-.note{margin-top:28px;font-size:14px;color:var(--gris);display:flex;gap:10px;align-items:flex-start;max-width:760px}
-.note svg{flex:0 0 20px;height:20px;color:var(--vert)}
-
-/* FAQ */
-.faq{max-width:860px;margin:50px auto 0}
-.faq details{border-bottom:1px solid var(--ligne);padding:24px 4px}
-.faq summary{list-style:none;cursor:pointer;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq{max-width:860px;margin:70px auto 0}
+.faq details{border-bottom:1px solid rgba(23,32,29,.12);padding:26px 4px}
+.faq summary{list-style:none;cursor:pointer;font-weight:700;font-size:19px;display:flex;justify-content:space-between;gap:20px;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:Manrope;font-weight:300;font-size:28px;color:var(--or3);transition:transform .3s}
+.faq summary::after{content:"+";font-weight:300;font-size:30px;color:var(--or3);transition:transform .4s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{color:var(--gris);margin-top:12px;font-size:16px;max-width:760px}
-
-/* CTA final */
-.final{text-align:center;background:
- radial-gradient(800px 400px at 50% 0%,rgba(14,92,80,.6),transparent 70%),var(--noir)}
-.final h2{font-size:clamp(40px,6vw,80px);color:#f6efdf}
-.final .chapo{margin:0 auto}
-.final .actions{justify-content:center}
-
-/* Pied */
-footer{background:var(--noir);color:#8a8375;padding:60px 0 40px;border-top:1px solid rgba(201,164,92,.12);font-size:14px}
-footer .conteneur{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
-footer img{height:30px}
-footer nav{display:flex;gap:26px;flex-wrap:wrap}
+.faq details p{color:#5c6762;margin-top:12px;font-size:16px}
+.final{position:relative;padding:200px 0 160px;text-align:center;overflow:hidden}
+#etincelles{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.final .c{position:relative;z-index:1}
+.final h2{font-family:MaboSerif,Georgia,serif;font-weight:400;font-size:clamp(50px,9vw,150px);line-height:.92;letter-spacing:-.035em}
+.final .chapo{margin:26px auto 0}
+.final .actions{display:flex;justify-content:center;margin-top:44px}
+footer{border-top:1px solid rgba(201,164,92,.12);padding:50px 0;color:var(--t3);font-size:14px}
+footer .c{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer img{height:28px}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
 footer a:hover{color:var(--or2)}
-.fin{margin-top:30px;font-size:12.5px;color:#5f594e;text-align:center;width:100%}
-
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:50px}
-.vs ul{list-style:none;margin-top:18px;display:grid;gap:14px;font-size:16.5px}
-.vs li{display:flex;gap:12px;align-items:flex-start}
-.vs li::before{content:"✕";color:#b4541f;font-weight:800}
-.vs .oui li::before{content:"✓";color:var(--or2)}
-.defi{margin-top:20px;background:var(--noir);color:#efe9dc;border-radius:var(--rayon);padding:40px;display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.defi h3{font-size:clamp(26px,3vw,36px);line-height:1.15;margin:10px 0;color:#f6efdf;max-width:640px}
-.defi p{color:#a39c8d;max-width:600px}
-.essai{margin-top:22px;color:var(--or2);font-size:15px;max-width:520px}
-@media(max-width:900px){.vs{grid-template-columns:1fr}}
-
-/* ===== Animations « waouh » ===== */
-.hero h1 em .mot{background:linear-gradient(120deg,var(--or2),var(--or) 45%,#f6e6b8 55%,var(--or) 70%,var(--or2));background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brille 7s linear infinite}
-.progres{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--or3),var(--or2),var(--menthe));z-index:60}
-.hero h1 .mot{display:inline-block;opacity:0;transform:translateY(40px) rotate(2deg);filter:blur(10px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}
-.hero.parti h1 .mot{opacity:1;transform:none;filter:none}
-.hero h1 em{background-size:200% auto;animation:brille 6s linear infinite}
-@keyframes brille{to{background-position:200% center}}
-.lumiere{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(201,164,92,.18),transparent 65%);transform:translate(-50%,-50%);left:60%;top:40%;transition:left .6s ease-out,top .6s ease-out;z-index:0}
-.scene{perspective:1400px}
-.flotte{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .4s ease-out}
-.tel.a{animation:levite 7s ease-in-out infinite}
-.tel.b{animation:levite2 8s ease-in-out infinite}
-@keyframes levite{0%,100%{translate:0 0}50%{translate:0 -18px}}
-@keyframes levite2{0%,100%{translate:0 0}50%{translate:0 14px}}
-.tel{opacity:0;transition:opacity 1.2s .5s}
-.hero.parti .tel{opacity:1}
-.hero.parti .tel.b{transition-delay:.8s}
-.pastille{opacity:0;transform:translateY(20px) scale(.9);transition:opacity .8s,transform .8s cubic-bezier(.2,1.4,.4,1)}
-.hero.parti .pastille.p1{opacity:1;transform:none;transition-delay:1.4s}
-.hero.parti .pastille.p2{opacity:1;transform:none;transition-delay:1.9s}
-.pastille.p1{animation:levite 6s 2s ease-in-out infinite}
-.btn-or{position:relative;overflow:hidden}
-.btn-or::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:eclat 4.5s ease-in-out infinite}
-@keyframes eclat{0%,60%{left:-60%}100%{left:130%}}
-.carte{--mx:50%;--my:50%}
-.carte::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(400px circle at var(--mx) var(--my),rgba(201,164,92,.16),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
-.carte:hover::before{opacity:1}
-.revele.d1{transition-delay:.08s}.revele.d2{transition-delay:.16s}.revele.d3{transition-delay:.24s}.revele.d4{transition-delay:.32s}.revele.d5{transition-delay:.4s}
-.revele{filter:blur(6px)}
-.revele.vu{filter:none}
-.ecran{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.ecran:hover{transform:translateY(-14px) scale(1.03)}
-.recu-zone{perspective:1200px}
-.recu{transform-origin:50% 0;transform:rotateX(-75deg) translateY(-30px);opacity:0;transition:transform 1.4s cubic-bezier(.2,.9,.2,1),opacity 1s}
-.recu-zone.vu .recu{transform:none;opacity:1}
-.recu .tag{animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(201,164,92,0)}0%,100%{box-shadow:0 0 0 0 rgba(201,164,92,.5)}}
-.compte{font-variant-numeric:tabular-nums}
-.vs .carte li{opacity:0;transform:translateX(-16px);transition:opacity .6s,transform .6s}
-.vs .carte.vu li{opacity:1;transform:none}
-.vs .carte.vu li:nth-child(1){transition-delay:0.15s}
-.vs .carte.vu li:nth-child(2){transition-delay:0.3s}
-.vs .carte.vu li:nth-child(3){transition-delay:0.44999999999999996s}
-.vs .carte.vu li:nth-child(4){transition-delay:0.6s}
-.vs .carte.vu li:nth-child(5){transition-delay:0.75s}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero h1 .mot,.tel,.pastille,.recu,.vs .carte li{opacity:1!important;transform:none!important;filter:none!important}}
-/* Apparition */
-.revele{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.revele.vu{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.revele{opacity:1;transform:none}.defile{animation:none}}
+footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-top:24px}
+#curseur{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(201,164,92,.09),transparent 60%);transform:translate(-50%,-50%);left:-400px;top:-400px}
+.revele{opacity:0;transform:translateY(40px)}
+.sans-js .revele,.sans-js .apparait{opacity:1!important;transform:none!important}
+.sans-js .hero h1 .ligne>span{transform:none}
+.caisse .lignes b,.op b,.recu .d{white-space:nowrap}
+@media(max-width:600px){.caisse{padding:28px 22px}.caisse .lignes b{font-size:18px}.bdemo{padding:20px 16px}.bdemo b{font-size:19px}.bdemo span{font-size:13px}.flot.f3{display:none}.flot.f2{top:26%}.flot{font-size:11.5px;padding:11px 14px}.flot b{font-size:15px}.recu{padding:26px 22px}.manif,.demo,.recus,.bento,.install{padding-block:100px}.defi{padding-bottom:100px}.final{padding:130px 0 110px}.etape{padding:22px}.puce{font-size:12px}.scene{height:540px}}
+@media(prefers-reduced-motion:reduce){.revele,.apparait{opacity:1!important;transform:none!important}.hero h1 .ligne>span{transform:none!important}.defile,.or-txt,.btn-or::after{animation:none!important}}
 </style>
 </head>
-<body>
-<div class="progres" id="progres"></div>
+<body class="sans-js">
+<script>document.body.classList.remove('sans-js');setTimeout(function(){document.getElementById('pre').classList.add('fini');if(!window.gsap)document.body.classList.add('sans-js')},3500);</script>
+<div id="pre"><div><img class="l" src="assets/logo-clair.png" alt="MABOTIK"><div class="barre"><i></i></div></div></div>
+<div id="curseur"></div>
 
-<header class="entete" id="entete">
-  <div class="conteneur">
-    <a href="#"><img src="assets/logo-clair.png" alt="MABOTIK"></a>
-    <nav class="nav">
-      <a href="#fonctions">Fonctions</a>
-      <a href="#ecrans">L'application</a>
-      <a href="#recus">Reçus</a>
-      <a href="#securite">Sécurité</a>
-      <a href="#questions">Questions</a>
-    </nav>
-    <a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-telecharger>Télécharger</a>
-  </div>
+<header class="ent" id="ent">
+  <a href="#"><img src="assets/logo-clair.png" alt="MABOTIK"></a>
+  <nav><a href="#histoire">Découvrir</a><a href="#demo">Essayer</a><a href="#recus">Reçus</a><a href="#confiance">Sécurité</a><a href="#installer">Installer</a></nav>
+  <a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-dl>Télécharger</a>
 </header>
 
-<!-- HERO -->
-<section class="hero sombre" id="hero"><div class="lumiere" id="lumiere"></div>
-  <div class="conteneur">
-    <div>
-      <span class="badge revele"><i></i>Nouveau · Une caisse par activité, un design d’exception</span>
-      <h1><span class="mot" style="transition-delay:0.00s">Votre</span> <span class="mot" style="transition-delay:0.12s">commerce,</span><br><em><span class="mot" style="transition-delay:0.24s">tenu</span> <span class="mot" style="transition-delay:0.36s">comme</span> <span class="mot" style="transition-delay:0.48s">une</span> <span class="mot" style="transition-delay:0.60s">grande</span> <span class="mot" style="transition-delay:0.72s">maison.</span></em></h1>
-      <p class="lead revele">Fini le cahier qui se perd et les calculs du soir. MABOTIK note chaque vente, calcule votre vrai bénéfice et envoie des reçus dignes des grandes marques. Même sans internet.</p>
-      <div class="actions revele">
-        <a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-telecharger>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-          Télécharger pour Android</a>
-        <a class="btn btn-ligne" href="#ecrans">Voir l'application</a>
+<section class="hero">
+  <canvas id="onde"></canvas>
+  <div class="c">
+    <div class="hero-txt">
+      <span class="puce apparait"><b>NOUVEAU</b>Une caisse par activité · design d’exception</span>
+      <h1>
+        <span class="ligne"><span>Votre commerce,</span></span>
+        <span class="ligne"><span class="or-txt">tenu comme une</span></span>
+        <span class="ligne"><span class="or-txt">grande maison.</span></span>
+      </h1>
+      <p class="lead apparait">Fini le cahier qui se perd et les calculs du soir. MABOTIK note chaque vente en un geste, calcule votre vrai bénéfice et envoie des reçus dignes des grandes marques. Même sans internet.</p>
+      <div class="actions apparait">
+        <a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Télécharger pour Android</a>
+        <a class="btn btn-verre" href="#demo">Essayer ici, maintenant</a>
       </div>
-      <p class="essai revele">Essayez-la ce soir sur une seule journée de ventes. Demain, vous ne voudrez plus revenir au cahier.</p>
-      <div class="meta revele">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5 10 17 19 7"/></svg>Fonctionne sans internet</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5 10 17 19 7"/></svg>Compte en ligne facultatif</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5 10 17 19 7"/></svg>Version 0.63.0 · 15 Mo</span>
+      <div class="meta apparait">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5 10 17 19 7"/></svg>Fonctionne sans internet</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5 10 17 19 7"/></svg>Protégée par un code</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5 10 17 19 7"/></svg>Version 0.63.0 · 15 Mo</span>
       </div>
     </div>
-    <div class="scene" id="scene"><div class="flotte" id="flotte">
-      <div class="tel b"><img src="assets/c-01-accueil-activite.png" alt="Accueil MABOTIK en mode clair"></div>
-      <div class="tel a"><img src="assets/s-01-accueil-activite.png" alt="Accueil MABOTIK en mode sombre"></div>
-      <div class="pastille p1"><small>Vente notée</small><b class="v">+ <span class="compte" data-cible="15000">0</span> FCFA</b></div>
-      <div class="pastille p2"><small>Reçu prêt</small><b>Envoyé sur WhatsApp</b></div>
-    </div></div>
-  </div>
-</section>
-
-<div class="bande" aria-hidden="true"><div class="defile">
-  <span>Boutique</span><span>Beauté &amp; coiffure</span><span>Couture</span><span>Pâtisserie</span><span>Traiteur</span><span>Événements</span><span>Services</span><span>Commerce au marché</span>
-  <span>Boutique</span><span>Beauté &amp; coiffure</span><span>Couture</span><span>Pâtisserie</span><span>Traiteur</span><span>Événements</span><span>Services</span><span>Commerce au marché</span>
-</div></div>
-
-<!-- AVANT / APRÈS -->
-<section style="padding-bottom:0">
-  <div class="conteneur">
-    <span class="surtitre revele">Le déclic</span>
-    <h2 class="revele">Hier, un cahier.<br>Aujourd’hui, une vraie gestion.</h2>
-    <div class="vs">
-      <div class="carte revele d1"><span class="surtitre" style="color:#9a9184">Sans MABOTIK</span>
-        <ul><li>Un cahier qui se mouille, se perd ou se déchire</li><li>Des dettes de client(es) oubliées</li><li>L’argent perso mélangé avec la caisse</li><li>Des calculs à la main, tard le soir</li><li>Un reçu écrit sur un bout de papier</li></ul></div>
-      <div class="carte vert revele d2"><span class="surtitre" style="color:var(--or2)">Avec MABOTIK</span>
-        <ul class="oui"><li>Tout est dans votre téléphone, protégé par un code</li><li>Chaque dette visible, avec un rappel prêt à envoyer</li><li>Une caisse par activité, et votre argent perso à part</li><li>Le bénéfice calculé tout seul, à chaque vente</li><li>Un reçu professionnel avec votre logo, sur WhatsApp</li></ul></div>
-    </div>
-    <div class="defi revele">
-      <div><span class="surtitre">Le défi 7 jours</span><h3 class="serif">Notez tout pendant 7 jours. Regardez votre vrai bénéfice.</h3><p>Ce jour-là, vous saurez enfin où part votre argent. Et vous, combien gagnez-vous vraiment ?</p></div>
-      <a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-telecharger>Je relève le défi</a>
+    <div class="scene">
+      <div class="tel3d" id="tel3d"><div class="tel"><div class="ecr"><img src="assets/s-03-mon-argent-perso.png" alt="Mon argent perso dans MABOTIK"><div class="reflet"></div></div></div></div>
+      <div class="flot f1 apparait"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span>Vente notée <b class="v" style="display:inline;margin-left:6px">+ <span id="cpt">15 000</span> FCFA</b></div>
+      <div class="flot f2 apparait"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/></svg></span>Reçu envoyé sur WhatsApp</div>
+      <div class="flot f3 apparait"><small>Bénéfice du jour</small><b>Calculé pour vous</b></div>
     </div>
   </div>
 </section>
 
-<!-- FONCTIONS -->
-<section id="fonctions">
-  <div class="conteneur">
-    <span class="surtitre revele">Tout votre commerce</span>
-    <h2 class="revele">Ce que votre cahier<br>ne savait pas faire.</h2>
-    <p class="chapo revele">Chaque soir, sachez enfin combien vous avez vraiment gagné. Un geste pour noter, zéro calcul à faire.</p>
+<div class="bande" aria-hidden="true"><div class="defile"><span>Boutique</span><span>Beauté &amp; coiffure</span><span>Couture</span><span>Pâtisserie</span><span>Traiteur</span><span>Événements</span><span>Services</span><span>Commerce au marché</span><span>Boutique</span><span>Beauté &amp; coiffure</span><span>Couture</span><span>Pâtisserie</span><span>Traiteur</span><span>Événements</span><span>Services</span><span>Commerce au marché</span></div></div>
 
-    <div class="faits revele">
-      <div><b>1 geste</b><span>pour noter une vente ou une dépense</span></div>
-      <div><b>0 internet</b><span>nécessaire pour tout le quotidien</span></div>
-      <div><b>3 moyens</b><span>Espèces, MyNITA, Amana Ta, notés par vous</span></div>
-      <div><b>2 modes</b><span>Ivoire clair ou Noir &amp; Or, au choix</span></div>
+<section class="manif"><div class="c"><span class="sur revele">Pourquoi MABOTIK</span>
+  <p id="manif" style="margin-top:30px">Chaque jour, vous vendez, vous achetez, vous faites crédit. Mais le soir, combien avez-vous vraiment gagné ? MABOTIK vous donne la réponse. En un regard. Chaque jour.</p>
+</div></section>
+
+<section class="histoire" id="histoire"><div class="epingle"><div class="c">
+  <div>
+    <div class="chapitres">
+      <div class="chap"><span class="num">01</span><h3>Notez en<br><span class="or-txt">un geste.</span></h3><p>« J'ai vendu », le montant, c'est noté. De gros boutons pensés pour les doigts pressés, entre deux client(es).</p><ul><li>Vente, dépense ou commande</li><li>Espèces, MyNITA, Amana Ta ou crédit</li></ul></div>
+      <div class="chap"><span class="num">02</span><h3>Votre vrai<br><span class="or-txt">bénéfice.</span></h3><p>Ce qui entre, ce qui sort, ce qui reste. MABOTIK additionne tout seul, et vous dit même ce que vous devez rendre.</p><ul><li>La caisse du jour en un regard</li><li>Semaine, mois, année</li></ul></div>
+      <div class="chap"><span class="num">03</span><h3>Le commerce<br><span class="or-txt">d'un côté.</span></h3><p>Une caisse par activité, et votre argent perso à part. Avec « Je me paie », plus jamais de mélange.</p><ul><li>Boutique, salon, atelier : chacun sa caisse</li><li>Budget perso du mois</li></ul></div>
+      <div class="chap"><span class="num">04</span><h3>Plus aucune dette<br><span class="or-txt">oubliée.</span></h3><p>Qui vous doit, combien, depuis quand. Un message de rappel poli est déjà écrit : vous relisez, vous envoyez.</p><ul><li>Carnet de client(es) et fournisseurs</li><li>Rappel prêt pour WhatsApp</li></ul></div>
     </div>
+    <div class="points" id="points"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+  <div class="tel-h"><div class="halo"></div><div class="tel"><div class="ecr" id="ecr-h">
+    <img src="assets/c-07-plus-depense.png" alt="" style="opacity:1"><img src="assets/c-01-accueil-activite.png" alt="" style="opacity:0"><img src="assets/c-09-je-me-paie.png" alt="" style="opacity:0"><img src="assets/c-11-carnet.png" alt="" style="opacity:0"><div class="reflet"></div>
+  </div></div></div>
+</div></div></section>
 
-    <div class="bento">
-      <div class="carte large c4 vert revele d3">
-        <div class="texte">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg></div>
-          <h3>La caisse du jour, d'un coup d'œil.</h3>
-          <p>Ventes, dépenses, bénéfice : tout s'additionne seul. Vous savez ce qui est vraiment dans la caisse, et ce que vous devez rendre à vos client(es).</p>
-        </div>
-        <img class="capture" src="assets/c-01-accueil-activite.png" alt="Caisse du jour">
+<section class="demo" id="demo"><div class="c">
+  <span class="sur revele">Essayez, ici, maintenant</span>
+  <h2 class="titre revele">Appuyez.<br><span class="or-txt">Regardez la magie.</span></h2>
+  <p class="chapo revele">C'est exactement comme dans l'application. Touchez les boutons : MABOTIK calcule tout, tout de suite.</p>
+  <div class="grille">
+    <div class="caisse revele"><span class="et">EN CAISSE · AUJOURD'HUI</span>
+      <div class="tot"><span id="dTot">0</span><small>FCFA</small></div>
+      <div class="lignes"><div class="p">Ventes<b id="dV">+ 0</b></div><div class="m">Dépenses<b id="dD">− 0</b></div><div class="bn">Bénéfice<b id="dB">0</b></div></div>
+      <div class="journal" id="dJ"></div>
+    </div>
+    <div class="revele">
+      <div class="boutons">
+        <button class="bdemo v" data-t="v" data-m="5000" data-l="Tissu wax"><b>J'ai vendu</b><span>+ 5 000 FCFA · Tissu wax</span></button>
+        <button class="bdemo d" data-t="d" data-m="1500" data-l="Transport"><b>J'ai dépensé</b><span>− 1 500 FCFA · Transport</span></button>
+        <button class="bdemo v" data-t="v" data-m="12000" data-l="Gâteau d'anniversaire"><b>J'ai vendu</b><span>+ 12 000 FCFA · Gâteau</span></button>
+        <button class="bdemo d" data-t="d" data-m="3500" data-l="Farine et sucre"><b>J'ai dépensé</b><span>− 3 500 FCFA · Farine</span></button>
       </div>
-      <div class="carte c2 revele d4">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
-        <h3>Noter sans réfléchir.</h3>
-        <p>Le bouton +, « Vente » ou « Dépense », le montant. C'est noté. Fait pour les doigts pressés, entre deux client(es).</p>
-      </div>
-      <div class="carte c2 noire revele d5">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="8" height="8" rx="2"/><rect x="13" y="4" width="8" height="8" rx="2"/><rect x="3" y="14" width="8" height="6" rx="2"/><rect x="13" y="14" width="8" height="6" rx="2"/></svg></div>
-        <h3>Un espace par activité.</h3>
-        <p>Votre boutique, votre salon, votre atelier : chaque activité a sa caisse. Vos client(es) restent partagé(es).</p>
-      </div>
-      <div class="carte c2 revele d1">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
-        <h3>Mon argent perso, à part.</h3>
-        <p>Avec « Je me paie », l'argent personnel ne se mélange plus jamais avec celui du commerce. Budget du mois inclus.</p>
-      </div>
-      <div class="carte c2 revele d2">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10a2 2 0 0 1 2 2v14l-3-2-2 2-2-2-2 2-2-2-3 2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 13h4"/></svg></div>
-        <h3>Client(es) &amp; crédits.</h3>
-        <p>Qui vous doit, combien, depuis quand. Un message de rappel poli est prêt : vous relisez, vous envoyez.</p>
-      </div>
-      <div class="carte c3 revele d3">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
-        <h3>L'adashe, enfin clair.</h3>
-        <p>Versements, cagnotte de chaque tour, qui a versé, qui doit encore. Un carnet à part : l'adashe ne se mélange pas avec votre caisse.</p>
-      </div>
-      <div class="carte c3 revele d4">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div>
-        <h3>Tous vos moyens de paiement.</h3>
-        <p>Pour chaque vente, vous notez comment on vous a payé. MABOTIK n'est relié à aucun compte : rien n'est prélevé, aucun argent n'est envoyé.</p>
-        <div class="paiements"><span>Espèces</span><span>MyNITA</span><span>Amana Ta</span><span>Crédit</span></div>
-      </div>
+      <p class="encourage" id="dMsg">Touchez un bouton pour commencer.</p>
+      <p style="font-size:12.5px;color:var(--t3);margin-top:10px">Démonstration sur cette page : rien n'est enregistré.</p>
     </div>
   </div>
-</section>
+</div></section>
 
-<!-- ÉCRANS -->
-<section id="ecrans" class="sombre" style="padding-bottom:90px">
-  <div class="conteneur">
-    <span class="surtitre revele">L'application</span>
-    <h2 class="revele">Pensée comme un objet de luxe.<br>Simple comme un carnet.</h2>
-    <p class="chapo revele">Ivoire Prestige le jour, Noir &amp; Or le soir. De grands boutons, des chiffres lisibles, rien d'inutile.</p>
-  </div>
-  <div class="ecrans">
-    <div class="ecran revele d5"><div class="cadre"><img src="assets/c-01-accueil-activite.png" alt=""></div><p><b>Accueil</b>La caisse de l'activité</p></div>
-    <div class="ecran revele d1"><div class="cadre"><img src="assets/c-02-selecteur-espaces.png" alt=""></div><p><b>Mes espaces</b>Une caisse par activité</p></div>
-    <div class="ecran revele d2"><div class="cadre"><img src="assets/s-03-mon-argent-perso.png" alt=""></div><p><b>Mon argent perso</b>Budget du mois</p></div>
-    <div class="ecran revele d3"><div class="cadre"><img src="assets/c-07-plus-depense.png" alt=""></div><p><b>Le bouton +</b>Vente, dépense, commande</p></div>
-    <div class="ecran revele d4"><div class="cadre"><img src="assets/c-09-je-me-paie.png" alt=""></div><p><b>Je me paie</b>De la caisse vers vous</p></div>
-    <div class="ecran revele d5"><div class="cadre"><img src="assets/s-10-journal.png" alt=""></div><p><b>Journal</b>Tout ce qui entre et sort</p></div>
-    <div class="ecran revele d1"><div class="cadre"><img src="assets/c-11-carnet.png" alt=""></div><p><b>Carnet</b>Client(es) et fournisseurs</p></div>
-    <div class="ecran revele d2"><div class="cadre"><img src="assets/c-12-plus.png" alt=""></div><p><b>Plus</b>Tout à deux touches</p></div>
-  </div>
-  <div class="conteneur"><p style="font-size:12.5px;color:#6f685b;margin-top:6px">Écrans réels de l'application. Noms et montants d'exemple.</p></div>
-</section>
-
-<!-- REÇUS -->
-<section id="recus">
-  <div class="conteneur duo">
-    <div>
-      <span class="surtitre revele">Reçus professionnels</span>
-      <h2 class="revele">Des reçus qui<br>inspirent confiance.</h2>
-      <p class="chapo revele">Vos client(es) jugent votre sérieux à vos papiers. Avec MABOTIK, chaque reçu porte votre logo, se calcule seul et part sur WhatsApp en un appui.</p>
-      <ul class="liste revele">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><div><b>À votre image</b><span>Votre logo et votre nom en haut du reçu.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><div><b>Calculé pour vous</b><span>Total, avance et reste à payer, sans erreur.</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><div><b>PDF ou image</b><span>Format téléphone, A5 ou A4, à partager ou imprimer.</span></div></li>
-      </ul>
-    </div>
-    <div class="revele recu-zone">
-      <div class="recu">
-        <span class="tag">EXEMPLE</span>
-        <div class="h"><div><div class="mono">FC</div><div class="ent">Fati Couture<small>Couture sur mesure</small></div></div><div class="num"><b>Reçu</b>N° 0012<br>21 déc. 2026</div></div>
-        <div class="lbl">Reste à payer</div>
-        <div class="montant">12 500<small>FCFA</small></div>
-        <span class="etat">◐ Paiement partiel · Amana Ta</span>
-        <table>
-          <tr><th>Article</th><th class="d">Qté</th><th class="d">Montant</th></tr>
-          <tr><td>Robe en wax, coupe sirène</td><td class="d">2</td><td class="d">15 000</td></tr>
-          <tr><td>Foulard assorti</td><td class="d">1</td><td class="d">3 000</td></tr>
-          <tr><td>Retouches et ourlets</td><td class="d">3</td><td class="d">3 000</td></tr>
-          <tr><td>Livraison</td><td class="d">1</td><td class="d">1 500</td></tr>
-        </table>
-        <table class="tot" style="margin-top:8px">
-          <tr class="f"><td>Total</td><td class="d">22 500 FCFA</td></tr>
-          <tr><td>Déjà payé</td><td class="d">10 000 FCFA</td></tr>
-          <tr class="rest"><td>Reste à payer</td><td class="d">12 500 FCFA</td></tr>
-        </table>
-        <div class="pied">Fait avec <img src="assets/logo-sombre.png" alt="MABOTIK"></div>
-      </div>
+<section class="recus" id="recus"><div class="c grille">
+  <div>
+    <span class="sur revele">Reçus professionnels</span>
+    <h2 class="titre revele">Des reçus qui<br>inspirent confiance.</h2>
+    <p class="chapo revele">Vos client(es) jugent votre sérieux à vos papiers. Écrivez ci-dessous : le reçu se crée en direct, à vos couleurs.</p>
+    <div class="champ revele">
+      <label for="iEnt">Votre commerce</label><input id="iEnt" value="Fati Couture" maxlength="28">
+      <label for="iCli">Votre client(e)</label><input id="iCli" value="Aïcha Moussa" maxlength="28">
+      <label>Votre couleur</label>
+      <div class="couleurs" id="iCoul"><button class="on" style="background:#0b4a40" data-c="#0b4a40" aria-label="Vert émeraude"></button><button style="background:#7a2e3a" data-c="#7a2e3a" aria-label="Bordeaux"></button><button style="background:#1f3a5f" data-c="#1f3a5f" aria-label="Bleu nuit"></button><button style="background:#b5532f" data-c="#b5532f" aria-label="Terre cuite"></button><button style="background:#a8853f" data-c="#a8853f" aria-label="Or"></button><button style="background:#5b3b6b" data-c="#5b3b6b" aria-label="Prune"></button></div>
     </div>
   </div>
-</section>
-
-<!-- SÉCURITÉ -->
-<section id="securite" class="sombre">
-  <div class="conteneur">
-    <span class="surtitre revele">Vos données, votre contrôle</span>
-    <h2 class="revele">Pas de réseau ?<br>Rien ne s'arrête.</h2>
-    <p class="chapo revele">MABOTIK vit dans votre téléphone. Au marché, à la maison, pendant une coupure : il est toujours là.</p>
-    <div class="confiance">
-      <div class="carte revele d3">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8.5a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8.5 15.5a6 6 0 0 1 7 0"/><path d="M3 3l18 18"/></svg></div>
-        <h3>Zéro internet</h3>
-        <p>Noter, calculer, faire un reçu : tout marche sans connexion. Internet sert seulement à ce que vous choisissez.</p>
-      </div>
-      <div class="carte revele d4">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-        <h3>Code secret &amp; empreinte</h3>
-        <p>Votre téléphone passe de main en main ? MABOTIK s'ouvre avec votre code. Vous pouvez aussi cacher les montants.</p>
-      </div>
-      <div class="carte revele d5">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="m9 13 2 2 4-4"/></svg></div>
-        <h3>Sauvegarde, si vous voulez</h3>
-        <p>Un fichier que vous gardez où vous voulez, ou une copie automatique avec le compte en ligne facultatif.</p>
-      </div>
+  <div class="imprimante">
+    <div class="recu" id="recu">
+      <div class="h"><div><div class="mono" id="rMono">FC</div><div class="ent2"><span id="rEnt">Fati Couture</span><small>Couture sur mesure</small></div></div><div class="num"><b>Reçu</b>N° 0012<br>21 déc. 2026</div></div>
+      <div class="lbl">Montant payé</div><div class="mt">22 500<small>FCFA</small></div><span class="etat">✓ Payé avec Amana Ta</span>
+      <div class="cl"><div>Client(e)<b id="rCli">Aïcha Moussa</b></div><div>Moyen de paiement<b>Amana Ta</b></div></div>
+      <table><tr><th>Article</th><th class="d">Qté</th><th class="d">Montant</th></tr>
+        <tr><td>Robe en wax, coupe sirène</td><td class="d">1</td><td class="d">15 000</td></tr>
+        <tr><td>Foulard assorti</td><td class="d">1</td><td class="d">3 000</td></tr>
+        <tr><td>Retouches et ourlets</td><td class="d">3</td><td class="d">4 500</td></tr>
+        <tr class="f"><td>Total</td><td></td><td class="d">22 500 FCFA</td></tr></table>
+      <div class="pied">Fait avec <img src="assets/logo-sombre.png" alt="MABOTIK"></div>
     </div>
+    <div class="envoi"><button class="btn" id="bEnv"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Envoyer sur WhatsApp</button></div>
   </div>
-</section>
+</div></section>
 
-<!-- INSTALLER -->
-<section id="installer">
-  <div class="conteneur">
-    <span class="surtitre revele">Installation</span>
-    <h2 class="revele">Prête en quelques minutes.</h2>
-    <p class="chapo revele">MABOTIK s'installe directement depuis ce site. Votre téléphone vous demandera une autorisation : c'est normal.</p>
-    <div class="etapes">
-      <div class="etape revele d1"><b>Téléchargez</b><span>Appuyez sur « Télécharger ». Le fichier MABOTIK.apk arrive dans vos Téléchargements.</span></div>
-      <div class="etape revele d2"><b>Ouvrez le fichier</b><span>Touchez la notification, ou Fichiers › Téléchargements › MABOTIK.apk.</span></div>
-      <div class="etape revele d3"><b>Autorisez</b><span>Si un message s'affiche : Paramètres, puis « Autoriser depuis cette source ».</span></div>
-      <div class="etape revele d4"><b>Installez</b><span>Touchez Installer, puis Ouvrir. MABOTIK vous guide pour démarrer.</span></div>
-    </div>
-    <p class="note revele"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Téléchargez MABOTIK seulement depuis ce site ou une personne de confiance. Après l'installation, vous pouvez désactiver à nouveau « Autoriser depuis cette source ».</p>
+<section class="galerie" id="galerie"><div class="epingle">
+  <div class="c"><span class="sur">L'application</span><h2 class="titre" style="margin-bottom:0">Pensée comme un objet de luxe.<br><span class="or-txt">Simple comme un carnet.</span></h2></div>
+  <div class="piste" id="piste">
+    <figure><div class="cadre"><img src="assets/c-01-accueil-activite.png" alt="" loading="lazy"></div><figcaption><b>Accueil</b>La caisse de l'activité</figcaption></figure>
+    <figure><div class="cadre"><img src="assets/s-01-accueil-activite.png" alt="" loading="lazy"></div><figcaption><b>Mode Noir &amp; Or</b>Pour le soir</figcaption></figure>
+    <figure><div class="cadre"><img src="assets/c-02-selecteur-espaces.png" alt="" loading="lazy"></div><figcaption><b>Mes espaces</b>Une caisse par activité</figcaption></figure>
+    <figure><div class="cadre"><img src="assets/s-03-mon-argent-perso.png" alt="" loading="lazy"></div><figcaption><b>Mon argent perso</b>Budget du mois</figcaption></figure>
+    <figure><div class="cadre"><img src="assets/c-07-plus-depense.png" alt="" loading="lazy"></div><figcaption><b>Le bouton +</b>Vente, dépense, commande</figcaption></figure>
+    <figure><div class="cadre"><img src="assets/s-10-journal.png" alt="" loading="lazy"></div><figcaption><b>Journal</b>Tout ce qui entre et sort</figcaption></figure>
+    <figure><div class="cadre"><img src="assets/c-11-carnet.png" alt="" loading="lazy"></div><figcaption><b>Carnet</b>Client(es) et fournisseurs</figcaption></figure>
+    <figure><div class="cadre"><img src="assets/c-12-plus.png" alt="" loading="lazy"></div><figcaption><b>Plus</b>Tout à deux touches</figcaption></figure>
+    <div class="fin"><h3 class="serif" style="font-size:42px;line-height:1.05">Et ce n'est<br>que le début.</h3><p style="color:var(--t2);margin-top:14px">Écrans réels de l'application. Noms et montants d'exemple.</p></div>
   </div>
-</section>
+</div></section>
 
-<!-- FAQ -->
-<section id="questions" style="background:var(--ivoire2)">
-  <div class="conteneur">
-    <div style="text-align:center">
-      <span class="surtitre revele">Questions fréquentes</span>
-      <h2 class="revele">Vos questions, nos réponses.</h2>
-    </div>
-    <div class="faq">
-      <details class="revele"><summary>Faut-il internet pour utiliser MABOTIK ?</summary><p>Non. Tout fonctionne sans connexion : noter une vente, voir la caisse, faire un reçu. Internet sert pour ce que vous choisissez : partager un reçu sur WhatsApp, le compte en ligne ou l'aide en ligne.</p></details>
-      <details class="revele"><summary>Où sont gardées mes données ?</summary><p>Sur votre téléphone. Si vous créez un compte en ligne, une copie est aussi gardée sur les serveurs Google Firebase, en Europe. Sans compte, cette copie n'existe pas. Tout est expliqué dans la page <a href="confidentialite.html" style="text-decoration:underline">Confidentialité</a>.</p></details>
-      <details class="revele"><summary>Et si je perds ou change de téléphone ?</summary><p>Avec le compte en ligne facultatif, touchez « J'ai déjà un compte » sur le nouveau téléphone et récupérez votre copie. Sans compte, gardez un fichier de sauvegarde (par exemple sur WhatsApp) et ouvrez-le sur le nouveau téléphone.</p></details>
-      <details class="revele"><summary>MABOTIK est-il relié à MyNITA ou à Amana Ta ?</summary><p>Non. Vous notez vous-même comment on vous a payé. MABOTIK ne touche à aucun compte d'argent, ne prélève rien et n'envoie pas d'argent. Il ne demande jamais vos codes.</p></details>
-      <details class="revele"><summary>Puis-je séparer mon argent perso et celui du commerce ?</summary><p>Oui. Chaque activité a sa propre caisse, et « Mon argent perso » est un espace à part. Le bouton « Je me paie » fait passer de l'argent de la caisse vers vous, proprement.</p></details>
-      <details class="revele"><summary>Quelqu'un d'autre peut-il voir mes chiffres ?</summary><p>Sur votre téléphone, un code secret protège MABOTIK et vous pouvez cacher les montants. Les autres utilisatrices n'ont jamais accès à vos copies en ligne.</p></details>
-    </div>
-    <p style="text-align:center;margin-top:44px" class="revele"><a class="btn btn-vert" href="https://wa.me/22791653131?text=Bonjour%20MABOTIK%2C%20j%E2%80%99ai%20une%20question" target="_blank" rel="noopener">Une autre question ? Écrivez-nous sur WhatsApp</a></p>
+<section class="bento" id="confiance"><div class="c">
+  <span class="sur revele">Vos données, votre contrôle</span>
+  <h2 class="titre revele">Pas de réseau ?<br><span class="or-txt">Rien ne s'arrête.</span></h2>
+  <div class="bgrid">
+    <div class="bc grand s4"><span class="sur" style="color:var(--or2)">Hors ligne</span><div class="gros">0 internet</div><p style="margin-top:16px;max-width:520px">Noter, calculer, faire un reçu : tout marche sans connexion. Au marché, à la maison, pendant une coupure. Internet sert seulement à ce que vous choisissez.</p></div>
+    <div class="bc s2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Code &amp; empreinte</h3><p>MABOTIK s'ouvre avec votre code. Vous pouvez même cacher les montants.</p></div>
+    <div class="bc s2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="m9 13 2 2 4-4"/></svg></div><h3>Sauvegarde</h3><p>Un fichier à garder où vous voulez, ou une copie automatique avec le compte en ligne facultatif.</p></div>
+    <div class="bc s2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Adashe</h3><p>Versements, cagnotte, qui a versé : un carnet à part, qui ne se mélange pas avec la caisse.</p></div>
+    <div class="bc s2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div><h3>Vous gardez la main</h3><p>Relié à aucun compte d'argent : rien n'est prélevé, aucun code n'est demandé.</p><div class="chips"><span>Espèces</span><span>MyNITA</span><span>Amana Ta</span><span>Crédit</span></div></div>
   </div>
-</section>
+</div></section>
 
-<!-- CTA -->
-<section class="final sombre">
-  <div class="conteneur">
-    <span class="surtitre revele">Pensée au Niger, pour celles qui le font avancer</span>
-    <h2 class="revele">Votre commerce mérite<br>mieux qu’un cahier.</h2>
-    <p class="chapo revele">Installez MABOTIK aujourd’hui. Ce soir, vous saurez exactement ce que vous avez gagné.</p>
-    <div class="actions revele">
-      <a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-telecharger>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-        Télécharger pour Android</a>
-    </div>
-    <p class="meta revele" style="justify-content:center">Version 0.63.0 · 15 Mo · Android</p>
+<section class="defi"><div class="c"><div class="boite revele">
+  <div><span class="sur">Le défi 7 jours</span><h2 class="titre" style="font-size:clamp(34px,4.5vw,64px)">Notez tout pendant 7 jours.<br><span class="or-txt">Découvrez votre vrai bénéfice.</span></h2>
+    <p class="chapo">Ce jour-là, vous saurez enfin où part votre argent. Et vous, combien gagnez-vous vraiment ?</p>
+    <div class="jours" id="jours"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i></div></div>
+  <div style="text-align:center"><a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-dl>Je relève le défi</a></div>
+</div></div></section>
+
+<section class="install" id="installer"><div class="c">
+  <span class="sur revele">Installation</span>
+  <h2 class="titre revele">Prête en quelques minutes.</h2>
+  <p class="chapo revele">MABOTIK s'installe directement depuis ce site. Votre téléphone vous demandera une autorisation : c'est normal.</p>
+  <div class="etapes">
+    <div class="etape"><span class="n">01</span><b>Téléchargez</b><span>Appuyez sur « Télécharger ». MABOTIK.apk arrive dans vos Téléchargements.</span></div>
+    <div class="etape"><span class="n">02</span><b>Ouvrez le fichier</b><span>Touchez la notification, ou Fichiers › Téléchargements › MABOTIK.apk.</span></div>
+    <div class="etape"><span class="n">03</span><b>Autorisez</b><span>Si un message s'affiche : Paramètres, puis « Autoriser depuis cette source ».</span></div>
+    <div class="etape"><span class="n">04</span><b>Installez</b><span>Touchez Installer, puis Ouvrir. MABOTIK vous guide pour démarrer.</span></div>
   </div>
-</section>
-
-<footer>
-  <div class="conteneur">
-    <img src="assets/logo-clair.png" alt="MABOTIK">
-    <nav>
-      <a href="#fonctions">Fonctions</a>
-      <a href="#recus">Reçus</a>
-      <a href="#questions">Questions</a>
-      <a href="confidentialite.html">Confidentialité</a>
-      <a href="https://wa.me/22791653131" target="_blank" rel="noopener">WhatsApp</a>
-    </nav>
-    <p class="fin">© 2026 MABOTIK · Fait avec fierté au Niger · Un projet LAYNOR Elles</p>
+  <div class="faq">
+    <details class="revele"><summary>Faut-il internet pour utiliser MABOTIK ?</summary><p>Non. Tout fonctionne sans connexion : noter une vente, voir la caisse, faire un reçu. Internet sert pour ce que vous choisissez : partager un reçu sur WhatsApp, le compte en ligne ou l'aide en ligne.</p></details>
+    <details class="revele"><summary>Où sont gardées mes données ?</summary><p>Sur votre téléphone. Si vous créez un compte en ligne, une copie est aussi gardée sur les serveurs Google Firebase, en Europe. Sans compte, cette copie n'existe pas. Tout est expliqué dans la page <a href="confidentialite.html" style="text-decoration:underline">Confidentialité</a>.</p></details>
+    <details class="revele"><summary>Et si je perds ou change de téléphone ?</summary><p>Avec le compte en ligne facultatif, touchez « J'ai déjà un compte » sur le nouveau téléphone et récupérez votre copie. Sans compte, gardez un fichier de sauvegarde (par exemple sur WhatsApp) et ouvrez-le sur le nouveau téléphone.</p></details>
+    <details class="revele"><summary>MABOTIK est-il relié à MyNITA ou à Amana Ta ?</summary><p>Non. Vous notez vous-même comment on vous a payé. MABOTIK ne touche à aucun compte d'argent, ne prélève rien et ne demande jamais vos codes.</p></details>
+    <details class="revele"><summary>Puis-je séparer mon argent perso et celui du commerce ?</summary><p>Oui. Chaque activité a sa caisse, et « Mon argent perso » est un espace à part. Le bouton « Je me paie » fait passer l'argent de la caisse vers vous, proprement.</p></details>
   </div>
-</footer>
+  <p style="text-align:center;margin-top:50px" class="revele"><a class="btn" style="background:var(--vert);color:#fff" href="https://wa.me/22791653131?text=Bonjour%20MABOTIK%2C%20j%E2%80%99ai%20une%20question" target="_blank" rel="noopener">Une question ? Écrivez-nous sur WhatsApp</a></p>
+</div></section>
 
+<section class="final"><canvas id="etincelles"></canvas><div class="c">
+  <span class="sur revele">Pensée au Niger, pour celles qui le font avancer</span>
+  <h2 class="revele" style="margin-top:24px">Votre commerce<br><span class="or-txt">mérite mieux<br>qu'un cahier.</span></h2>
+  <p class="chapo revele">Installez MABOTIK aujourd'hui. Ce soir, vous saurez exactement ce que vous avez gagné.</p>
+  <div class="actions revele"><a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Télécharger pour Android</a></div>
+  <p style="margin-top:20px;font-size:13px;color:var(--t3)" class="revele">Version 0.63.0 · 15 Mo · Android</p>
+</div></section>
+
+<footer><div class="c">
+  <img src="assets/logo-clair.png" alt="MABOTIK">
+  <nav><a href="#histoire">Découvrir</a><a href="#recus">Reçus</a><a href="#installer">Installer</a><a href="confidentialite.html">Confidentialité</a><a href="https://wa.me/22791653131" target="_blank" rel="noopener">WhatsApp</a></nav>
+  <p class="bas">© 2026 MABOTIK · Fait avec fierté au Niger</p>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
 <script>
 (function(){
-  var reduit=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var e=document.getElementById('entete'),pr=document.getElementById('progres');
-  function f(){var y=window.scrollY;e.classList.toggle('colle',y>30);var h=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(h>0?y/h:0)+')';}
-  f();window.addEventListener('scroll',f,{passive:true});
-  var hero=document.getElementById('hero');requestAnimationFrame(function(){setTimeout(function(){hero.classList.add('parti')},80)});
-  // compteur
-  function compter(el){var c=+el.dataset.cible,t0=null;function pas(t){t0=t0||t;var k=Math.min((t-t0)/1600,1);k=1-Math.pow(1-k,3);el.textContent=Math.round(c*k).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');if(k<1)requestAnimationFrame(pas)}requestAnimationFrame(pas)}
-  setTimeout(function(){document.querySelectorAll('.compte').forEach(compter)},reduit?0:1500);
-  // apparitions
-  var els=document.querySelectorAll('.revele');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
-    els.forEach(function(el){io.observe(el)});
-  } else els.forEach(function(el){el.classList.add('vu')});
-  if(reduit)return;
-  // téléphones 3D + lumière qui suit la souris
-  var fl=document.getElementById('flotte'),lu=document.getElementById('lumiere');
-  hero.addEventListener('mousemove',function(ev){var r=hero.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
-    fl.style.transform='rotateY('+((x-.5)*14)+'deg) rotateX('+((.5-y)*10)+'deg)';lu.style.left=(x*100)+'%';lu.style.top=(y*100)+'%';});
-  hero.addEventListener('mouseleave',function(){fl.style.transform='';});
-  // parallaxe au défilement
-  window.addEventListener('scroll',function(){var y=window.scrollY;if(y<innerHeight)fl.style.translate='0 '+(y*.18)+'px';},{passive:true});
-  // halo doré sur les cartes
-  document.querySelectorAll('.carte').forEach(function(c){c.addEventListener('mousemove',function(ev){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px');});});
-  // boutons magnétiques
-  document.querySelectorAll('.btn-or').forEach(function(b){b.addEventListener('mousemove',function(ev){var r=b.getBoundingClientRect();b.style.transform='translate('+((ev.clientX-r.left-r.width/2)*.15)+'px,'+((ev.clientY-r.top-r.height/2)*.25)+'px)';});b.addEventListener('mouseleave',function(){b.style.transform='';});});
+var reduit=matchMedia('(prefers-reduced-motion: reduce)').matches,tactile=matchMedia('(hover: none)').matches,petit=innerWidth<900;
+function fr(n){return Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g,' ')}
+document.querySelectorAll('[data-dl]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','telechargement',{version:'0.63.0'})}catch(e){}})});
+
+/* Onde dorée */
+(function(){var cv=document.getElementById('onde'),cx=cv.getContext('2d'),W,H,d=Math.min(devicePixelRatio||1,2),t=0,mx=0,my=0,vis=true,COL=petit?44:100,ROW=petit?30:54;
+function tl(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}tl();addEventListener('resize',tl);
+addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
+(function f(){requestAnimationFrame(f);if(!vis)return;t+=reduit?0:.012;cx.clearRect(0,0,W,H);var f0=petit?H*.8:W*.55,hz=H*.4;
+for(var j=ROW-1;j>=0;j--)for(var i=0;i<COL;i++){var x=(i-COL/2+.5)*36,z=j*30+190,y=Math.sin(i*.2+t*2)*34+Math.cos(j*.25+t*1.5)*34+Math.sin((i+j)*.13+t)*26;
+var s=f0/z,px=W*.5+(x+mx*160)*s,py=hz+(235+my*50-y)*s;if(px<0||px>W||py<0||py>H)continue;
+var a=Math.pow(1-j/ROW,.8)*(.35+.65*(y+94)/188),r=Math.max(1.4,s*1.6),h=(y+94)/188;cx.fillStyle='rgba('+(150+105*h|0)+','+(112+106*h|0)+','+(56+94*h|0)+','+a.toFixed(3)+')';cx.fillRect(px-r/2,py-r/2,r,r)}})();})();
+
+if(!tactile){var cu=document.getElementById('curseur');addEventListener('mousemove',function(e){cu.style.left=e.clientX+'px';cu.style.top=e.clientY+'px'})}
+var ent=document.getElementById('ent');addEventListener('scroll',function(){ent.classList.toggle('colle',scrollY>40)},{passive:true});
+
+/* Démo caisse */
+var V=0,D=0,n=0,eT=document.getElementById('dTot'),eV=document.getElementById('dV'),eD=document.getElementById('dD'),eB=document.getElementById('dB'),eJ=document.getElementById('dJ'),eM=document.getElementById('dMsg');
+function anime(el,de,a,p){var t0=null;function s(t){t0=t0||t;var k=Math.min((t-t0)/700,1);k=1-Math.pow(1-k,3);el.textContent=(p||'')+fr(de+(a-de)*k);if(k<1)requestAnimationFrame(s)}requestAnimationFrame(s)}
+var msgs=['Voilà ! C\'est noté en un geste.','MABOTIK a déjà recalculé votre bénéfice.','Vous voyez ? Aucun calcul à faire.','C\'est ça, MABOTIK. Tous les jours.'];
+document.querySelectorAll('.bdemo').forEach(function(b){b.addEventListener('click',function(){var m=+b.dataset.m,av=V-D,v=b.dataset.t==='v';
+if(v){anime(eV,V,V+m,'+ ');V+=m}else{anime(eD,D,D+m,'− ');D+=m}anime(eT,av,V-D);anime(eB,av,V-D);
+var o=document.createElement('div');o.className='op '+(v?'p':'m');o.innerHTML='<span>'+b.dataset.l+'</span><b>'+(v?'+ ':'− ')+fr(m)+' FCFA</b>';eJ.prepend(o);while(eJ.children.length>4)eJ.lastChild.remove();
+eM.innerHTML='<b>'+msgs[Math.min(n++,msgs.length-1)]+'</b>';if(window.gsap)gsap.fromTo('.caisse',{scale:.98},{scale:1,duration:.6,ease:'elastic.out(1,.5)'});try{gtag('event','demo_caisse')}catch(e){}})});
+
+/* Reçu en direct */
+var iE=document.getElementById('iEnt'),iC=document.getElementById('iCli'),recu=document.getElementById('recu');
+function ini(s){var p=s.trim().split(/\s+/);return((p[0]||'?')[0]+(p[1]?p[1][0]:'')).toUpperCase()}
+function maj(){document.getElementById('rEnt').textContent=iE.value||'Votre commerce';document.getElementById('rCli').textContent=iC.value||'—';document.getElementById('rMono').textContent=ini(iE.value||'V C')}
+iE.addEventListener('input',maj);iC.addEventListener('input',maj);
+document.querySelectorAll('#iCoul button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#iCoul button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');recu.style.setProperty('--acc',b.dataset.c)})});
+var toast=document.getElementById('toast');
+document.getElementById('bEnv').addEventListener('click',function(){if(window.gsap)gsap.timeline().to(recu,{y:-20,rotate:-3,scale:.94,duration:.3,ease:'power2.in'}).to(recu,{x:600,y:-220,rotate:20,opacity:0,duration:.6,ease:'power3.in'}).set(recu,{x:0,y:50,rotate:0,scale:1}).to(recu,{y:0,opacity:1,duration:.8,ease:'power3.out',delay:.4});
+toast.textContent='✓ Dans MABOTIK, le reçu part sur WhatsApp en un appui.';toast.classList.add('on');setTimeout(function(){toast.classList.remove('on')},2800)});
+
+var pre=document.getElementById('pre');
+if(!window.gsap||!window.ScrollTrigger||reduit){document.body.classList.add('sans-js');pre.classList.add('fini');document.querySelectorAll('#jours i').forEach(function(j){j.classList.add('ok')});return}
+gsap.registerPlugin(ScrollTrigger);
+
+/* Entrée */
+document.getElementById('cpt').textContent='0';
+function entre(){pre.classList.add('fini');document.body.classList.add('go');setTimeout(function(){var o={v:0};gsap.to(o,{v:15000,duration:1.6,ease:'power3.out',onUpdate:function(){document.getElementById('cpt').textContent=fr(o.v)}})},1100)}
+setTimeout(entre,900);
+gsap.to('.flot.f1',{y:-14,duration:3,repeat:-1,yoyo:true,ease:'sine.inOut'});
+gsap.to('.flot.f2',{y:12,duration:3.6,repeat:-1,yoyo:true,ease:'sine.inOut'});
+gsap.to('.flot.f3',{y:-10,duration:4,repeat:-1,yoyo:true,ease:'sine.inOut'});
+if(!tactile)document.querySelector('.hero').addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;gsap.to('#tel3d',{rotateY:-18+x*28,rotateX:8-y*20,duration:1.2,ease:'power3.out'})});
+gsap.to('.scene',{yPercent:-25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero-txt',{y:-120,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+/* Apparitions */
+gsap.utils.toArray('.revele').forEach(function(el){gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}})});
+ScrollTrigger.batch('.bc,.etape',{start:'top 90%',onEnter:function(b){gsap.fromTo(b,{opacity:0,y:60},{opacity:1,y:0,duration:1,ease:'power3.out',stagger:.1,overwrite:true})}});
+gsap.set('.bc,.etape',{opacity:0});
+
+/* Manifeste */
+var mp=document.getElementById('manif'),orM=['vraiment','gagné','réponse.','regard.','jour.'];
+mp.innerHTML=mp.textContent.trim().split(/\s+/).map(function(w){return'<span class="m'+(orM.indexOf(w)>-1?' or':'')+'">'+w+'</span>'}).join(' ');
+var mots=mp.querySelectorAll('.m');
+ScrollTrigger.create({trigger:'.manif',start:'top 75%',end:'bottom 50%',scrub:true,onUpdate:function(s){var k=Math.ceil(s.progress*mots.length);mots.forEach(function(m,i){m.classList.toggle('on',i<k)})}});
+
+/* Histoire épinglée */
+var ch=gsap.utils.toArray('.chap'),im=gsap.utils.toArray('#ecr-h img'),pt=gsap.utils.toArray('#points b');
+var th=gsap.timeline({scrollTrigger:{trigger:'.histoire',start:'top top',end:function(){return'+='+innerHeight*3},scrub:1,pin:'.histoire .epingle',anticipatePin:1}});
+th.to(pt[0],{scaleX:1,duration:1});
+for(var k=1;k<ch.length;k++){th.to(ch[k-1],{opacity:0,y:-40,duration:.5},'+=.2').to(im[k-1],{opacity:0,scale:1.08,duration:.5},'<').fromTo(im[k],{opacity:0,scale:.92},{opacity:1,scale:1,duration:.5},'<.1').fromTo(ch[k],{opacity:0,y:40},{opacity:1,y:0,duration:.5},'>-.05').to(pt[k],{scaleX:1,duration:1})}
+gsap.from('.tel-h .tel',{rotateY:30,rotateX:12,y:100,ease:'none',scrollTrigger:{trigger:'.histoire',start:'top bottom',end:'top top',scrub:true}});
+
+/* Galerie horizontale */
+var piste=document.getElementById('piste');function dist(){return piste.scrollWidth-innerWidth}
+gsap.to(piste,{x:function(){return-dist()},ease:'none',scrollTrigger:{trigger:'.galerie',start:'top top',end:function(){return'+='+dist()},scrub:1,pin:'.galerie .epingle',invalidateOnRefresh:true,anticipatePin:1}});
+
+/* Reçu imprimante, caisse, défi */
+gsap.fromTo('#recu',{rotateX:-80,y:-60,opacity:0},{rotateX:0,y:0,opacity:1,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:'.imprimante',start:'top 75%'}});
+gsap.from('.caisse',{rotateX:18,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.demo .grille',start:'top 80%'}});
+var jr=document.querySelectorAll('#jours i');
+ScrollTrigger.create({trigger:'#jours',start:'top 88%',once:true,onEnter:function(){jr.forEach(function(j,i){setTimeout(function(){j.classList.add('ok');gsap.fromTo(j,{scale:.5},{scale:1,duration:.6,ease:'back.out(3)'})},i*180)})}});
+gsap.from('.final h2',{scale:.82,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'center center',scrub:true}});
+
+document.querySelectorAll('.bc').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')})});
+if(!tactile)document.querySelectorAll('.btn-or').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.4})});b.addEventListener('mouseleave',function(){gsap.to(b,{x:0,y:0,duration:.8,ease:'elastic.out(1,.4)'})})});
+
+/* Étincelles */
+(function(){var cv=document.getElementById('etincelles'),cx=cv.getContext('2d'),P=[],W,H,on=false,d=Math.min(devicePixelRatio||1,2);
+function t(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}t();addEventListener('resize',t);
+for(var i=0;i<(petit?60:150);i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.3,v:Math.random()*.0009+.0002,o:Math.random()*6});
+new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(cv);
+(function f(){requestAnimationFrame(f);if(!on)return;cx.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.v;if(p.y<0)p.y=1;p.o+=.03;cx.beginPath();cx.arc(p.x*W,p.y*H,p.r,0,7);cx.fillStyle='rgba(234,210,154,'+(.35+.35*Math.sin(p.o)).toFixed(2)+')';cx.fill()})})()})();
+addEventListener('load',function(){ScrollTrigger.refresh()});
 })();
-document.querySelectorAll('[data-telecharger]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','telechargement',{version:'0.63.0'})}catch(x){}})});
 </script>
 </body>
 </html>
