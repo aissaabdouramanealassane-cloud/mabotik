@@ -4,10 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MABOTIK — Votre commerce, tenu comme une grande maison</title>
-<meta name="description" content="MABOTIK : ventes, dépenses, client(es), stock, reçus professionnels et adashe dans votre téléphone Android. Fonctionne sans internet. Pensée au Niger.">
+<meta name="description" content="MABOTIK : ventes, dépenses, client(es), stock, reçus professionnels et adashe sur votre téléphone Android et dans votre navigateur. Fonctionne sans internet sur le téléphone. Pensée au Niger.">
 <meta property="og:title" content="MABOTIK — Votre commerce, tenu comme une grande maison.">
 <meta property="og:description" content="Notez vos ventes en un geste, connaissez votre vrai bénéfice, envoyez des reçus dignes des grandes marques. Même sans internet.">
-<meta property="og:image" content="assets/c-01-accueil-activite.png">
+<meta property="og:image" content="https://aissaabdouramanealassane-cloud.github.io/mabotik/assets/partage-mabotik.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://aissaabdouramanealassane-cloud.github.io/mabotik/"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="MABOTIK">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://aissaabdouramanealassane-cloud.github.io/mabotik/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MABOTIK","applicationCategory":"BusinessApplication","operatingSystem":"Android, Web","inLanguage":"fr","url":"https://aissaabdouramanealassane-cloud.github.io/mabotik/","image":"https://aissaabdouramanealassane-cloud.github.io/mabotik/assets/icone-192.png","description":"Ventes, dépenses, clients, stock et reçus professionnels, sur téléphone Android et dans le navigateur."}</script>
 <meta name="theme-color" content="#070807">
 <link rel="icon" href="assets/icone-192.png">
 <link rel="apple-touch-icon" href="assets/icone-apple-180.png">
@@ -252,6 +257,16 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
 .caisse .lignes b,.op b,.recu .d{white-space:nowrap}
 @media(max-width:600px){.caisse{padding:28px 22px}.caisse .lignes b{font-size:18px}.bdemo{padding:20px 16px}.bdemo b{font-size:19px}.bdemo span{font-size:13px}.flot.f3{display:none}.flot.f2{top:26%}.flot{font-size:11.5px;padding:11px 14px}.flot b{font-size:15px}.recu{padding:26px 22px}.manif,.demo,.recus,.bento,.install{padding-block:100px}.defi{padding-bottom:100px}.final{padding:130px 0 110px}.etape{padding:22px}.puce{font-size:12px}.scene{height:540px}}
 @media(prefers-reduced-motion:reduce){.revele,.apparait{opacity:1!important;transform:none!important}.hero h1 .ligne>span{transform:none!important}.defile,.or-txt,.btn-or::after{animation:none!important}}
+
+.web{padding:clamp(80px,11vw,150px) 0;background:var(--n1)}
+.web .duoweb{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:center}
+.web .ecrans{display:flex;gap:18px;justify-content:center}.web .ecrans img{width:46%;max-width:250px;height:auto;border-radius:26px;border:1px solid rgba(234,210,154,.22);box-shadow:0 40px 80px -30px #000}.web .ecrans img+img{margin-top:54px}
+.web ol{list-style:none;counter-reset:e;margin:30px 0;display:grid;gap:18px}.web li{counter-increment:e;display:flex;gap:16px;color:var(--t2)}.web li::before{content:counter(e);flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--or);color:var(--or2);display:grid;place-items:center;font-weight:800}.web li b{color:var(--iv);display:block}
+.web .actions{display:flex;flex-wrap:wrap;gap:14px}.web .note{font-size:14px;color:var(--t2);margin-top:18px}
+.quoi{padding:clamp(80px,10vw,140px) 0}.quoi .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}.quoi .gr div{border:1px solid rgba(234,210,154,.14);border-radius:24px;padding:26px;background:var(--n2)}.quoi .gr b{display:block;font-size:20px;color:var(--iv);margin-bottom:6px}.quoi .gr p{color:var(--t2)}
+.ent .co{font-weight:700;font-size:15px;white-space:nowrap;padding:12px 6px}
+@media(max-width:900px){.web .duoweb{grid-template-columns:1fr}.quoi .gr{grid-template-columns:1fr;gap:12px}.web .actions .btn{width:100%;justify-content:center}.ent .btn{padding-inline:14px}}
+@media(max-width:420px){.ent .co{font-size:14px}.ent>a img{max-width:104px}}
 </style>
 </head>
 <body class="sans-js">
@@ -261,7 +276,8 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
 
 <header class="ent" id="ent">
   <a href="#"><img src="assets/logo-clair.png" alt="MABOTIK"></a>
-  <nav><a href="#histoire">Découvrir</a><a href="#demo">Essayer</a><a href="#recus">Reçus</a><a href="#confiance">Sécurité</a><a href="#installer">Installer</a></nav>
+  <nav><a href="#histoire">Découvrir</a><a href="#pourqui">À qui</a><a href="#demo">Essayer</a><a href="#web">Sur le web</a><a href="#confiance">Sécurité</a><a href="#questions">Questions</a></nav>
+  <a class="co" href="app/#/connexion">Se connecter</a>
   <a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-dl>Télécharger</a>
 </header>
 
@@ -278,7 +294,7 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
       <p class="lead apparait">Fini le cahier qui se perd et les calculs du soir. MABOTIK note chaque vente en un geste, calcule votre vrai bénéfice et envoie des reçus dignes des grandes marques. Même sans internet.</p>
       <div class="actions apparait">
         <a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Télécharger pour Android</a>
-        <a class="btn btn-verre" href="#demo">Essayer ici, maintenant</a>
+        <a class="btn btn-verre" href="app/#/inscription" data-web>Créer mon compte sur le web</a>
       </div>
       <div class="meta apparait">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5 10 17 19 7"/></svg>Fonctionne sans internet</span>
@@ -300,6 +316,9 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
 <section class="manif"><div class="c"><span class="sur revele">Pourquoi MABOTIK</span>
   <p id="manif" style="margin-top:30px">Chaque jour, vous vendez, vous achetez, vous faites crédit. Mais le soir, combien avez-vous vraiment gagné ? MABOTIK vous donne la réponse. En un regard. Chaque jour.</p>
 </div></section>
+
+<section class="quoi" id="pourqui"><div class="c"><span class="sur revele">À qui ça sert</span><h2 class="titre revele">À celles et ceux<br><span class="or-txt">qui vendent.</span></h2>
+  <div class="gr"><div class="revele"><b>Boutique et commerce</b><p>Le stock qui baisse tout seul, les crédits des client(es), la caisse du jour.</p></div><div class="revele"><b>Beauté et coiffure</b><p>Les rendez-vous, les prestations, qui a payé.</p></div><div class="revele"><b>Cuisine et restauration</b><p>Les commandes à préparer, les avances, les livraisons.</p></div><div class="revele"><b>Couture et fabrication</b><p>Les commandes en fabrication, les dates promises, le reste à payer.</p></div><div class="revele"><b>Événements et décoration</b><p>Les réservations, les devis, les acomptes.</p></div><div class="revele"><b>Services</b><p>Réparation, transport, cours : chaque prestation notée, chaque paiement suivi.</p></div></div></div></section>
 
 <section class="histoire" id="histoire"><div class="epingle"><div class="c">
   <div>
@@ -401,6 +420,12 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
   <div style="text-align:center"><a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-dl>Je relève le défi</a></div>
 </div></div></section>
 
+<section class="web" id="web"><div class="c duoweb"><div><span class="sur revele">MABOTIK web · version de test</span><h2 class="titre revele">Sans rien installer.<br><span class="or-txt">Dans votre navigateur.</span></h2>
+  <ol class="revele"><li><span><b>Créez votre compte</b>Un email, un mot de passe, votre métier.</span></li><li><span><b>Ajoutez ce que vous vendez</b>Le nom, le prix. Et ce que ça vous coûte, pour connaître votre bénéfice.</span></li><li><span><b>Vendez, encaissez, regardez</b>Votre caisse et votre bénéfice sont calculés pour vous.</span></li></ol>
+  <div class="actions revele"><a class="btn btn-or" href="app/#/inscription" data-web>Créer mon compte</a><a class="btn btn-verre" href="app/#/connexion">Se connecter</a></div>
+  <p class="note revele">Vous testez une version nouvelle : votre avis nous aide. Le même compte marche sur l'application Android, mais l'échange entre les deux n'est pas instantané.</p></div>
+  <div class="ecrans revele"><img src="assets/web-accueil.jpg" alt="Accueil de MABOTIK web" loading="lazy" width="563" height="1218"><img src="assets/web-vendre.jpg" alt="Écran Vendre de MABOTIK web" loading="lazy" width="563" height="1218"></div></div></section>
+
 <section class="install" id="installer"><div class="c">
   <span class="sur revele">Installation</span>
   <h2 class="titre revele">Prête en quelques minutes.</h2>
@@ -411,14 +436,16 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
     <div class="etape"><span class="n">03</span><b>Autorisez</b><span>Si un message s'affiche : Paramètres, puis « Autoriser depuis cette source ».</span></div>
     <div class="etape"><span class="n">04</span><b>Installez</b><span>Touchez Installer, puis Ouvrir. MABOTIK vous guide pour démarrer.</span></div>
   </div>
-  <div class="faq">
+  <div class="faq" id="questions">
+    <details class="revele"><summary>Application Android ou version web : laquelle choisir ?</summary><p>L'application Android est la plus complète et marche entièrement sans internet. La version web s'ouvre sur un ordinateur, un iPhone ou un téléphone sans place : il faut internet pour se connecter la première fois. Vous pouvez utiliser les deux avec le même compte.</p></details>
+    <details class="revele"><summary>Qu'est-ce que la version de test ?</summary><p>MABOTIK web est nouveau. Il fonctionne, et nous l'améliorons avec vos retours. Dans le menu, le bouton « Donner mon avis » sert à dire ce qui marche et ce qui bloque.</p></details>
     <details class="revele"><summary>Faut-il internet pour utiliser MABOTIK ?</summary><p>Non. Tout fonctionne sans connexion : noter une vente, voir la caisse, faire un reçu. Internet sert pour ce que vous choisissez : partager un reçu sur WhatsApp, le compte en ligne ou l'aide en ligne.</p></details>
     <details class="revele"><summary>Où sont gardées mes données ?</summary><p>Sur votre téléphone. Si vous créez un compte en ligne, une copie est aussi gardée sur les serveurs Google Firebase, en Europe. Sans compte, cette copie n'existe pas. Tout est expliqué dans la page <a href="confidentialite.html" style="text-decoration:underline">Confidentialité</a>.</p></details>
     <details class="revele"><summary>Et si je perds ou change de téléphone ?</summary><p>Avec le compte en ligne facultatif, touchez « J'ai déjà un compte » sur le nouveau téléphone et récupérez votre copie. Sans compte, gardez un fichier de sauvegarde (par exemple sur WhatsApp) et ouvrez-le sur le nouveau téléphone.</p></details>
     <details class="revele"><summary>MABOTIK est-il relié à MyNITA ou à Amana Ta ?</summary><p>Non. Vous notez vous-même comment on vous a payé. MABOTIK ne touche à aucun compte d'argent, ne prélève rien et ne demande jamais vos codes.</p></details>
     <details class="revele"><summary>Puis-je séparer mon argent perso et celui du commerce ?</summary><p>Oui. Chaque activité a sa caisse, et « Mon argent perso » est un espace à part. Le bouton « Je me paie » fait passer l'argent de la caisse vers vous, proprement.</p></details>
   </div>
-  <p style="text-align:center;margin-top:50px" class="revele"><a class="btn" style="background:var(--vert);color:#fff" href="https://wa.me/22791653131?text=Bonjour%20MABOTIK%2C%20j%E2%80%99ai%20une%20question" target="_blank" rel="noopener">Une question ? Écrivez-nous sur WhatsApp</a></p>
+  <p id="contact" style="text-align:center;margin-top:50px" class="revele"><a class="btn" style="background:var(--vert);color:#fff" href="https://wa.me/22791653131?text=Bonjour%20MABOTIK%2C%20j%E2%80%99ai%20une%20question" target="_blank" rel="noopener">Une question ? Écrivez-nous sur WhatsApp</a></p>
 </div></section>
 
 <section class="final"><canvas id="etincelles"></canvas><div class="c">
@@ -431,7 +458,7 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
 
 <footer><div class="c">
   <img src="assets/logo-clair.png" alt="MABOTIK">
-  <nav><a href="#histoire">Découvrir</a><a href="#recus">Reçus</a><a href="#installer">Installer</a><a href="confidentialite.html">Confidentialité</a><a href="https://wa.me/22791653131" target="_blank" rel="noopener">WhatsApp</a></nav>
+  <nav><a href="#histoire">Découvrir</a><a href="#web">Version web</a><a href="#installer">Installer</a><a href="#questions">Questions</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions</a><a href="https://wa.me/22791653131" target="_blank" rel="noopener">WhatsApp</a></nav>
   <p class="bas">© 2026 MABOTIK · Fait avec fierté au Niger</p>
 </div></footer>
 <div class="toast" id="toast"></div>
@@ -443,6 +470,8 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
 var reduit=matchMedia('(prefers-reduced-motion: reduce)').matches,tactile=matchMedia('(hover: none)').matches,petit=innerWidth<900;
 function fr(n){return Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g,' ')}
 document.querySelectorAll('[data-dl]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','telechargement',{version:'0.63.0'})}catch(e){}})});
+
+document.querySelectorAll('[data-web]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','compte_web')}catch(e){}})});
 
 /* Onde dorée */
 (function(){var cv=document.getElementById('onde'),cx=cv.getContext('2d'),W,H,d=Math.min(devicePixelRatio||1,2),t=0,mx=0,my=0,vis=true,COL=petit?44:100,ROW=petit?30:54;

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aissaabdouramanealassane-cloud.github.io/mabotik/sitemap.xml
