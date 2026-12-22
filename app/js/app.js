@@ -46,7 +46,7 @@ const quand = (ms) => new Date(ms).toLocaleString('fr-FR', { day: 'numeric', mon
 function reglages() {
   const p = S.donnees.profil, r = S.donnees.reglages, t = localStorage.getItem('theme') ?? 'auto';
   return h`${haut('Réglages')}<div class="deux"><form data-f="profil"><h2 class="titre">Mon commerce</h2>${champ('nom', 'Votre nom', { valeur: p.nom, required: true, maxlength: 80 })}${champ('entreprise', 'Nom du commerce', { valeur: p.entreprise, maxlength: 80 })}${champ('telephone', 'Téléphone', { type: 'tel', valeur: p.telephone, maxlength: 30 })}${champ('ville', 'Ville', { valeur: p.ville, maxlength: 60 })}${choix('pays', 'Pays', Object.entries(C.PAYS).map(([k, v]) => [k, v[0]]), r.pays ?? 'NE')}<div class="rangee">${champ('mynita', 'Numéro MyNITA', { type: 'tel', valeur: r.numero_mynita, maxlength: 30 })}${champ('amanata', 'Numéro Amana Ta', { type: 'tel', valeur: r.numero_amanata, maxlength: 30 })}</div><p class="doux petit">Ces numéros sont écrits dans vos messages WhatsApp. MABOTIK ne reçoit pas l'argent et ne demande jamais de code secret.</p><p class="erreur" role="alert"></p><button class="btn btns">Enregistrer</button></form>
-  <div><h2 class="titre">Apparence</h2><div class="puces">${[['auto', 'Comme mon appareil'], ['clair', 'Clair'], ['sombre', 'Sombre']].map(([k, n]) => h`<button class="puce" data-a="theme" data-v="${k}" aria-pressed="${t === k ? 'true' : 'false'}">${n}</button>`)}</div>${installer ? h`<button class="btn second" data-a="installer">${i('installer')} Installer MABOTIK sur cet appareil</button>` : ''}
+  <div><h2 class="titre">Apparence</h2><div class="puces">${[['auto', 'Comme mon appareil'], ['clair', 'Clair'], ['sombre', 'Sombre']].map(([k, n]) => h`<button class="puce" data-a="theme" data-v="${k}" aria-pressed="${t === k ? 'true' : 'false'}">${n}</button>`)}</div>${installer ? h`<button class="btn second" data-a="installer">${i('installer')} Installer MABOTIK sur cet appareil</button>` : IOS && !INSTALLE ? h`<button class="btn second" data-a="astuceIos">${i('installer')} Mettre MABOTIK sur l’écran d’accueil</button>` : ''}
   <h2 class="titre">Mes données</h2><section class="carte"><p>${S.envoyeLe ? `Dernier envoi en ligne : ${quand(S.envoyeLe)}.` : 'Pas encore envoyées en ligne.'}${S.sale ? ' Des changements attendent d’être envoyés.' : ''}</p>${S.mdp ? h`<p class="doux petit btns">Votre copie est protégée par votre mot de passe des sauvegardes.</p>` : ''}</section><button class="btn second" data-a="envoyer">${i('nuage')} Envoyer maintenant</button><button class="btn second" data-a="telecharger">${i('installer')} Télécharger une sauvegarde</button><button class="btn second" data-a="restaurer">Ouvrir une sauvegarde</button>${S.avant ? h`<button class="btn second" data-a="remettre">Remettre mes données du ${quand(S.avant.date)}</button>` : ''}<input type="file" id="fichier" hidden data-restaurer>
   <h2 class="titre">Mon compte</h2><section class="carte"><p>${compte.email}</p></section><button class="btn second" data-a="deconnecter">Se déconnecter</button><button class="btn danger" data-a="supprimerCompte">Supprimer mon compte et mes données</button><p class="doux petit btns">MABOTIK ${VERSION_WEB}</p></div></div>`;
 }
@@ -112,6 +112,7 @@ const gestes = {
   menu() { document.body.classList.add('menuOuvert'); $('a', menu)?.focus({ preventScroll: true }); }, fermer: (e) => e.closest('dialog').close(), donnerAvis() { fermerMenu(); V.aller('avis'); }, betaVu() { localStorage.setItem('betaVu', '1'); dessiner(); },
   google: async () => { await N.connecterGoogle(); }, reessayer: () => demarrer(compte), theme(e) { localStorage.setItem('theme', e.dataset.v); theme(); dessiner(); },
   oubli() { feuille('Mot de passe oublié', h`<p class="doux">Vous recevrez un email avec un lien pour choisir un nouveau mot de passe.</p><form data-f="oubli">${champ('email', 'Email', { type: 'email', required: true, valeur: $('[name=email]')?.value })}<p class="erreur" role="alert"></p><button class="btn">Recevoir le lien</button></form>`); },
+  astuceIos() { astuceIos(true); },
   async installer() { installer.prompt(); await installer.userChoice; installer = null; dessiner(); },
   async envoyer() { if (!S.sale) { toast('Tout est déjà en ligne'); return; } await Y.envoyer(); dessiner(); toast('Envoyé en ligne'); },
   etatNuage() { feuille('Vos données', h`<p>${S.etat === 'ok' ? `Tout est enregistré en ligne${S.envoyeLe ? ', ' + quand(S.envoyeLe) : ''}.` : S.message || 'Enregistré sur cet appareil. L’envoi en ligne se fait tout seul.'}</p>${S.etat === 'ok' ? '' : h`<button class="btn btns" data-a="envoyer">Envoyer maintenant</button>`}`); },
@@ -167,6 +168,23 @@ document.addEventListener('submit', async (ev) => {
 document.addEventListener('input', (ev) => V.frappe(ev.target));
 document.addEventListener('change', (ev) => { if (ev.target.matches('[data-restaurer]')) { const f = ev.target.files[0]; ev.target.value = ''; restaurer(f).catch((e) => dire(e)); } else T.changement(ev.target); });
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fermerMenu(); });
+// iPhone et iPad : pas de bouton « Installer » (règle d'Apple). On montre une fois comment l'ajouter à l'écran d'accueil.
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const INSTALLE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function astuceIos(forcer) {
+  if (!IOS || INSTALLE || document.querySelector('.astuceIos')) return;
+  if (!forcer && localStorage.getItem('astuceIosVue')) return;
+  const safari = !/CriOS|FxiOS|EdgiOS|GSA\//.test(navigator.userAgent);
+  const d = document.createElement('div'); d.className = 'astuceIos'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Mettre MABOTIK sur l’écran d’accueil');
+  d.innerHTML = '<b class="titreIos">Mettre MABOTIK sur votre écran d’accueil</b><ol>'
+    + (safari ? '' : '<li>Ouvrez ce lien dans <b>Safari</b> si le bouton Partager n’apparaît pas.</li>')
+    + '<li>Touchez <b>Partager</b> <span class="ios-ico" aria-hidden="true">⬆︎</span> (en bas, ou en haut sur iPad).</li>'
+    + '<li>Choisissez <b>Sur l’écran d’accueil</b> (faites défiler la liste si besoin).</li><li>Touchez <b>Ajouter</b>. L’icône MABOTIK apparaît comme une application.</li></ol>'
+    + '<button type="button" class="btn">J’ai compris</button>';
+  d.querySelector('button').addEventListener('click', () => { localStorage.setItem('astuceIosVue', '1'); d.remove(); });
+  document.body.append(d);
+}
+setTimeout(() => astuceIos(false), 4000);
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installer = e; });
 addEventListener('beforeunload', (e) => { if (S.uid && S.sale && S.etat !== 'hors') { Y.envoyer().catch(() => {}); } });
 
