@@ -210,13 +210,29 @@ body.go .flot{animation:voir .8s 1s both}body.go .flot.f2{animation-delay:1.25s}
 .bc p{color:var(--t2);font-size:15.5px}
 .bc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(201,164,92,.1);color:var(--or)}
 .bc .ic svg{width:26px}
-.s2{grid-column:span 2}.s4{grid-column:span 4}
+.s2{grid-column:span 2}.s4{grid-column:span 4}.s6{grid-column:span 6}
+.cx{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.cx-tel{background:#f6f3ec;border-radius:28px;padding:12px;box-shadow:0 20px 50px #0008;border:6px solid #1b1d1b;max-width:330px;justify-self:center;width:100%}
+.cx-h{display:flex;gap:10px;align-items:center;background:#0b4a3c;color:#fff;border-radius:18px 18px 8px 8px;padding:12px}
+.cx-h i{font-style:normal;font-weight:800;color:#0b4a3c;background:#d8b46a;border-radius:10px;width:38px;height:38px;display:grid;place-items:center;font-size:14px}
+.cx-h b{display:block;font-size:14px}.cx-h small{font-size:11px;opacity:.8}
+.cx-w{margin:8px 0;background:#25d366;color:#04331a;font-weight:800;text-align:center;border-radius:99px;padding:7px;font-size:12px}
+.cx-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:430px;overflow-y:auto;scrollbar-width:none;border-radius:10px}.cx-g::-webkit-scrollbar{display:none}
+.cx-p{background:#fff;border-radius:12px;overflow:hidden;color:#1b1d1b}
+.cx-p img{display:block;width:100%;height:auto;aspect-ratio:1}
+.cx-p b{display:block;font-size:11.5px;padding:6px 8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-p span{display:block;font-size:12px;font-weight:800;color:#0b4a3c;padding:0 8px 7px}
+.cx-c{display:flex;gap:5px;overflow:hidden;margin-bottom:6px}.cx-c span{flex:none;font-size:10.5px;font-weight:700;color:#1b1d1b;background:#fff;border:1px solid #e6e0d4;border-radius:99px;padding:4px 9px}.cx-c .on{background:#0b4a3c;color:#fff;border-color:#0b4a3c}
+.cx-r{grid-column:1/-1;font-size:13px;font-weight:800;color:#1b1d1b;margin-top:4px;display:flex;gap:6px;align-items:center}.cx-r em{font-style:normal;font-size:10px;color:#0b4a3c;background:#0b4a3c18;border-radius:99px;padding:1px 7px}
+.cx-n{text-align:center;font-size:10px;color:#6b665c;margin-top:8px}
+@media(max-width:900px){.cx{grid-template-columns:1fr}}
+
 .bc.grand{background:linear-gradient(150deg,#0f5547,#0a3a31);border:none}
 .bc.grand p{color:#a9cbc1}
 .bc .gros{font-family:MaboSerif,Georgia,serif;font-size:clamp(64px,8.5vw,130px);line-height:.9;color:#f1d896;margin-top:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .chips span{font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(201,164,92,.1);color:var(--or2);border:1px solid rgba(201,164,92,.2)}
-@media(max-width:900px){.bgrid{grid-template-columns:1fr}.s2,.s4{grid-column:auto}}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}.s2,.s4,.s6{grid-column:auto}}
 .defi{padding:0 0 150px}
 .defi .boite{border-radius:40px;padding:clamp(36px,6vw,80px);background:radial-gradient(600px 300px at 90% 0%,rgba(234,210,154,.25),transparent 60%),linear-gradient(140deg,#1a1710,#0d0c09);border:1px solid rgba(201,164,92,.25);display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
 .jours{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:30px;max-width:480px}
@@ -285,7 +301,7 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
   <canvas id="onde"></canvas>
   <div class="c">
     <div class="hero-txt">
-      <span class="puce apparait"><b>NOUVEAU</b>Vendre en photos · menu tout simple</span>
+      <span class="puce apparait"><b>NOUVEAU</b>Catalogue en ligne · reçus plus beaux</span>
       <h1>
         <span class="ligne"><span>Votre commerce,</span></span>
         <span class="ligne"><span class="or-txt">tenu comme une</span></span>
@@ -299,7 +315,7 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
       <div class="meta apparait">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5 10 17 19 7"/></svg>Fonctionne sans internet</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5 10 17 19 7"/></svg>Protégée par un code</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5 10 17 19 7"/></svg>Version 0.70.0 · 15 Mo</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5 10 17 19 7"/></svg>Version 0.72.0 · 15 Mo</span>
       </div>
     </div>
     <div class="scene">
@@ -410,6 +426,8 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
     <div class="bc s2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="m9 13 2 2 4-4"/></svg></div><h3>Sauvegarde</h3><p>Un fichier à garder où vous voulez, ou une copie automatique avec le compte en ligne facultatif.</p></div>
     <div class="bc s2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Adashe</h3><p>Versements, cagnotte, qui a versé : un carnet à part, qui ne se mélange pas avec la caisse.</p></div>
     <div class="bc s2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div><h3>Vous gardez la main</h3><p>Relié à aucun compte d'argent : rien n'est prélevé, aucun code n'est demandé.</p><div class="chips"><span>Espèces</span><span>MyNITA</span><span>Amana Ta</span><span>Crédit</span></div></div>
+    <div class="bc s6 cx"><div class="cx-t"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16l-1.5-4h-13z"/><path d="M5 9v10h14V9"/><path d="M10 19v-5h4v5"/></svg></div><h3>Votre catalogue en ligne</h3><p>Vos produits en photos, avec leurs prix, dans un lien à envoyer sur WhatsApp ou Facebook. Vos client(es) regardent sans rien installer et vous écrivent en un geste. Les photos sont embellies et vous mettez à jour depuis l'application.</p><div class="chips"><span>Photos embellies</span><span>Prix à jour</span><span>Bouton WhatsApp</span></div></div>
+      <div class="cx-tel" aria-label="Exemple de catalogue"><div class="cx-h"><i>BE</i><div><b>Boutique Exemple</b><small>Mode, bijoux, boissons et gâteaux</small></div></div><div class="cx-w">WhatsApp</div><div class="cx-c"><span class="on">Tout</span><span>Boissons</span><span>Mode</span><span>Bijoux</span><span>Pâtisserie</span></div><div class="cx-g"><div class="cx-r">Boissons<em>2</em></div><div class="cx-p"><img src="assets/exemple-catalogue/jus.jpg" alt="" loading="lazy" width="180" height="180"><b>Jus de fruits frais</b><span>500 F</span></div><div class="cx-p"><img src="assets/exemple-catalogue/bissap.jpg" alt="" loading="lazy" width="180" height="180"><b>Bissap maison</b><span>300 F</span></div><div class="cx-r">Mode<em>2</em></div><div class="cx-p"><img src="assets/exemple-catalogue/pagne.jpg" alt="" loading="lazy" width="180" height="180"><b>Pagne wax 6 yards</b><span>12 000 F</span></div><div class="cx-p"><img src="assets/exemple-catalogue/sac.jpg" alt="" loading="lazy" width="180" height="180"><b>Sac en cuir</b><span>18 000 F</span></div><div class="cx-r">Bijoux<em>1</em></div><div class="cx-p"><img src="assets/exemple-catalogue/bijoux.jpg" alt="" loading="lazy" width="180" height="180"><b>Boucles dorées</b><span>7 500 F</span></div><div class="cx-r">Pâtisserie<em>1</em></div><div class="cx-p"><img src="assets/exemple-catalogue/gateau.jpg" alt="" loading="lazy" width="180" height="180"><b>Gâteau d'anniversaire</b><span>15 000 F</span></div></div><div class="cx-n">Exemple · photos Unsplash</div></div></div>
   </div>
 </div></section>
 
@@ -453,7 +471,7 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
   <h2 class="revele" style="margin-top:24px">Votre commerce<br><span class="or-txt">mérite mieux<br>qu'un cahier.</span></h2>
   <p class="chapo revele">Installez MABOTIK aujourd'hui. Ce soir, vous saurez exactement ce que vous avez gagné.</p>
   <div class="actions revele"><a class="btn btn-or" href="https://github.com/aissaabdouramanealassane-cloud/mabotik/releases/latest/download/MABOTIK.apk" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Télécharger pour Android</a></div>
-  <p style="margin-top:20px;font-size:13px;color:var(--t3)" class="revele">Version 0.70.0 · 15 Mo · Android</p>
+  <p style="margin-top:20px;font-size:13px;color:var(--t3)" class="revele">Version 0.72.0 · 15 Mo · Android</p>
 </div></section>
 
 <footer><div class="c">
@@ -469,7 +487,7 @@ footer .bas{width:100%;text-align:center;font-size:12.5px;color:#4b463d;margin-t
 (function(){
 var reduit=matchMedia('(prefers-reduced-motion: reduce)').matches,tactile=matchMedia('(hover: none)').matches,petit=innerWidth<900;
 function fr(n){return Math.round(n).toLocaleString('fr-FR').replace(/[  ]/g,' ')}
-document.querySelectorAll('[data-dl]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','telechargement',{version:'0.70.0'})}catch(e){}})});
+document.querySelectorAll('[data-dl]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','telechargement',{version:'0.72.0'})}catch(e){}})});
 
 document.querySelectorAll('[data-web]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','compte_web')}catch(e){}})});
 
