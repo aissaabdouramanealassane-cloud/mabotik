@@ -100,3 +100,10 @@ dialog { border: 0; padding: 0; background: var(--fond); color: inherit; width: 
 .tuile { display: flex; flex-direction: column; } .tuile > * { width: 100%; } .tuile .nb, .tuile .etat { width: auto; } .tuile .bas { display: block; } .tuile.autre .prix { font-size: 14px; font-weight: 600; }
 .reussite .titre, .reussite h1 { display: block; font-size: 24px; margin: 0 0 6px; } .reussite { margin-bottom: 22px; } .carte > .titre:first-child { margin-top: 0; } h1:focus, h1:focus-visible { outline: none; }
 .heros a { color: var(--or); }
+
+/* Guide iPhone : ajouter à l'écran d'accueil */
+.astuceIos{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:var(--carte,#fff);color:inherit;border:1px solid var(--trait,#e6e0d4);border-radius:18px;padding:16px 16px 14px;box-shadow:0 14px 40px #0004;max-width:460px;margin:0 auto}
+.astuceIos .titreIos{display:block;font-size:16px;margin-bottom:6px}
+.astuceIos ol{margin:0 0 12px;padding-left:20px;line-height:1.5;font-size:14px}
+.astuceIos .ios-ico{display:inline-block;border:1.5px solid currentColor;border-radius:5px;padding:0 4px;font-size:12px}
+.astuceIos .btn{width:100%}
