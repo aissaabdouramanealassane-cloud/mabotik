@@ -4,81 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catalogue</title>
-<meta name="description" content="Catalogue de produits, avec photos et prix.">
+<meta name="description" content="Catalogue de produits, avec photos et prix. Commandez par WhatsApp.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B4A40">
+<meta name="theme-color" content="#0B4A40" id="couleurNav">
+<meta property="og:title" content="Catalogue de produits · photos et prix">
+<meta property="og:description" content="Regardez les produits, choisissez, et envoyez votre liste par WhatsApp. Créé avec MABOTIK.">
+<meta property="og:image" content="https://aissaabdouramanealassane-cloud.github.io/mabotik/assets/partage-mabotik.png">
+<meta property="og:type" content="website">
 <link rel="icon" href="../assets/icone-192.png">
 <!--
-  0.72 : catalogue en ligne d'un commerçant MABOTIK. Page publique en LECTURE SEULE :
+  Catalogue en ligne d'un commerçant MABOTIK. Page publique en LECTURE SEULE :
   elle lit le catalogue dans Firestore (règles : lecture publique si actif, écriture par le propriétaire seulement).
-  Aucune mesure d'audience, aucun cookie, rien n'est écrit : aucune donnée du visiteur n'est collectée.
-  Le bouton WhatsApp ouvre l'application du visiteur avec un message qu'il relit et envoie lui-même.
+  Aucune mesure d'audience, aucun cookie, rien n'est envoyé : aucune donnée du visiteur n'est collectée.
+  « Ma liste » reste dans le navigateur du visiteur (le temps de la visite) ; c'est lui qui l'envoie, par WhatsApp.
 -->
 <style>
 @font-face{font-family:Manrope;src:url(../assets/manrope.ttf);font-weight:200 800;font-display:swap}
-:root{--fond:#F8F6F1;--carte:#fff;--trait:#ECE7DC;--texte:#121614;--doux:#5C625F;--vert:#0B4A40;--or:#D4AF6A;--orVoile:#F4ECDC;--rouge:#A9482A}
+:root{--fond:#F7F5F0;--carte:#fff;--trait:#ECE7DC;--texte:#121614;--doux:#5C625F;--vert:#0B4A40;--or:#D4AF6A;--orVoile:#F4ECDC;--rouge:#A9482A;--wa:#25D366}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:500 16px/1.45 Manrope,system-ui,sans-serif;background:var(--fond);color:var(--texte);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{font:500 16px/1.45 Manrope,system-ui,sans-serif;background:var(--fond);color:var(--texte);-webkit-font-smoothing:antialiased;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 img{display:block;max-width:100%}
 button,input{font:inherit;color:inherit}
 .c{width:min(1100px,100%);margin:0 auto;padding:0 16px}
-header{background:var(--vert);color:#fff;padding:22px 0 26px;border-radius:0 0 24px 24px}
-.tete{display:flex;gap:14px;align-items:center}
-.logo{width:72px;height:72px;border-radius:16px;background:#fff;object-fit:contain;flex:none;padding:6px}
-.mono{width:72px;height:72px;border-radius:16px;background:var(--or);color:var(--vert);display:grid;place-items:center;font-weight:800;font-size:26px;flex:none}
-h1{font-size:24px;line-height:1.2;font-weight:800}
-.desc{margin-top:10px;color:#dbe9e5;font-size:15px}
-.infos{margin-top:8px;font-size:14px;color:#b9cfc9;display:flex;flex-wrap:wrap;gap:4px 14px}
-.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:0;font-weight:800;cursor:pointer;text-decoration:none}
-.btn.wa{background:#25D366;color:#06301a}
-.btn.clair{background:#ffffff1f;color:#fff}
+header{background:var(--vert);background-image:radial-gradient(120% 140% at 100% 0,#ffffff26,transparent 55%);color:#fff;padding:24px 0 26px;border-radius:0 0 28px 28px}
+.tete{display:flex;gap:16px;align-items:center}
+.logo{width:84px;height:84px;border-radius:20px;background:#fff;object-fit:contain;flex:none;padding:7px;box-shadow:0 8px 24px #0003}
+.mono{width:84px;height:84px;border-radius:20px;background:#fff;color:var(--vert);display:grid;place-items:center;font-weight:800;font-size:28px;flex:none;box-shadow:0 8px 24px #0003}
+h1{font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.desc{margin-top:12px;color:#ffffffe6;font-size:15px;max-width:640px}
+.infos{margin-top:6px;font-size:13.5px;color:#ffffffc4;display:flex;flex-wrap:wrap;gap:2px 14px}
+.infos span::before{content:"• ";opacity:.6}.infos span:first-child::before{content:""}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:0;font-weight:800;cursor:pointer;text-decoration:none;font-size:15px}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.wa{background:var(--wa);color:#06301a}
+.btn.clair{background:#ffffff24;color:#fff}
 .btn.plein{background:var(--vert);color:#fff;width:100%}
-.outils{position:sticky;top:0;z-index:5;background:var(--fond);padding:14px 0 8px}
+.btn.ligne{background:#fff;border:1.5px solid var(--trait);color:var(--texte);width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.meta{margin-top:14px;font-size:12.5px;color:#ffffffb0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.meta a{color:#f1dca6;text-decoration:none;font-weight:700}
+.outils{position:sticky;top:0;z-index:5;background:var(--fond);padding:12px 0 6px}
 .cherche{width:100%;min-height:48px;border:1px solid var(--trait);border-radius:14px;padding:0 14px;background:var(--carte)}
-.puces{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
-.puce{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--trait);background:var(--carte);cursor:pointer;font-weight:700;font-size:14px}
-.rubrique{grid-column:1/-1;margin:14px 2px 0;font-size:18px;display:flex;align-items:center;gap:8px}
-.rubrique:first-child{margin-top:4px}
-.rubrique span{font-size:12px;font-weight:700;color:var(--vert);background:#0b4a3c14;border-radius:99px;padding:2px 9px}
+.puces{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}.puces::-webkit-scrollbar{display:none}
+.puce{flex:none;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--trait);background:var(--carte);cursor:pointer;font-weight:700;font-size:14px}
 .puce[aria-pressed=true]{background:var(--vert);color:#fff;border-color:var(--vert)}
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:8px 0 40px}
-.p{background:var(--carte);border:1px solid var(--trait);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column}
-.p .ph{aspect-ratio:1/1;background:var(--orVoile);display:grid;place-items:center;color:var(--vert);font-weight:800;font-size:30px}
+.rubrique{grid-column:1/-1;margin:18px 2px 0;font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px}
+.rubrique:first-child{margin-top:4px}
+.rubrique span{font-size:12px;font-weight:800;color:var(--vert);background:color-mix(in srgb,var(--vert) 10%,transparent);border-radius:99px;padding:2px 9px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;padding:8px 0 28px}
+.p{position:relative;background:var(--carte);border:1px solid var(--trait);border-radius:18px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.p:hover{transform:translateY(-2px);box-shadow:0 10px 26px #0000000f}
+.p .ouvre{all:unset;cursor:pointer;display:flex;flex-direction:column;flex:1}
+.p .ouvre:focus-visible{outline:3px solid var(--vert);outline-offset:-3px;border-radius:18px}
+.p .ph{aspect-ratio:1/1;background:var(--orVoile);display:grid;place-items:center;color:var(--vert);font-weight:800;font-size:30px;overflow:hidden}
 .p .ph img{width:100%;height:100%;object-fit:cover}
 .p .t{padding:10px 12px 12px}
 .p .n{font-weight:700;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .p .prix{margin-top:4px;font-weight:800;color:var(--vert)}
-.epuise{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;color:var(--rouge);background:#F7E6DE;border-radius:999px;padding:2px 8px}
+.p .plus{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:#fffffff0;color:var(--vert);font-size:24px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 4px 12px #0002;display:grid;place-items:center}
+.p .plus.dedans{background:var(--vert);color:#fff;font-size:15px}
+.epuise{display:inline-block;margin-top:5px;font-size:12px;font-weight:800;color:var(--rouge);background:#F7E6DE;border-radius:999px;padding:2px 8px}
 .vide,.erreur{padding:60px 16px;text-align:center;color:var(--doux)}
 .chargement .p{pointer-events:none}.chargement .ph{animation:pulse 1.2s infinite alternate}
 @keyframes pulse{to{opacity:.5}}
-dialog{margin:auto;border:0;border-radius:20px;padding:0;width:min(520px,94vw);max-height:92vh}
-dialog::backdrop{background:#0009}
-.fiche img{width:100%;max-height:60vh;object-fit:contain;background:#fff}
-.fiche .t{padding:16px;display:grid;gap:8px}
-.fiche h2{font-size:20px}
-.fermer{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fffe;font-size:22px;cursor:pointer}
-footer{padding:8px 0 34px;text-align:center;font-size:13px;color:var(--doux)}
-.pub{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;text-align:left;margin:0 0 18px;padding:18px;border-radius:18px;background:#070807;color:#efe9dc;text-decoration:none;border:1px solid #c9a45c55}
+dialog{margin:auto;border:0;border-radius:22px;padding:0;width:min(520px,94vw);max-height:92vh;color:var(--texte)}
+dialog::backdrop{background:#000a}
+.fiche img{width:100%;max-height:58vh;object-fit:contain;background:#fff}
+.fiche .t{padding:18px;display:grid;gap:10px}
+.fiche h2{font-size:21px;line-height:1.25}
+.fiche .prix{font-size:20px;font-weight:800;color:var(--vert)}
+.fiche .doux{color:var(--doux);font-size:14px}
+.qte{display:flex;align-items:center;gap:14px}
+.qte button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--trait);background:#fff;font-size:22px;font-weight:800;cursor:pointer}
+.qte b{min-width:28px;text-align:center;font-size:18px}
+.fermer{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fffffff0;font-size:22px;cursor:pointer;box-shadow:0 2px 10px #0002}
+.liste .t{padding:20px;display:grid;gap:12px}
+.ligne{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--trait)}
+.ligne .mini{width:52px;height:52px;border-radius:12px;background:var(--orVoile);object-fit:cover;display:grid;place-items:center;font-weight:800;color:var(--vert)}
+.ligne .qte{gap:8px}.ligne .qte button{width:34px;height:34px;font-size:18px}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding-top:4px}
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.barre>*{pointer-events:auto}
+.sel{display:flex;align-items:center;gap:12px;width:min(560px,100%);background:var(--vert);color:#fff;border:0;border-radius:18px;padding:12px 16px;font-weight:800;cursor:pointer;box-shadow:0 12px 30px #0004;text-align:left}
+.sel .nb{background:#fff;color:var(--vert);border-radius:99px;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+.sel .tx{flex:1}.sel small{display:block;font-weight:600;opacity:.85}
+.flottant{margin-left:auto;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px #0004}
+.flottant svg{width:30px;height:30px}
+footer{padding:8px 0 30px;text-align:center;font-size:13px;color:var(--doux)}
+.pub{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;text-align:left;margin:0 0 18px;padding:18px;border-radius:20px;background:#070807;color:#efe9dc;text-decoration:none;border:1px solid #c9a45c55}
 .pub img{height:26px;width:auto;flex:none}
 .pub div{flex:1 1 220px}
 .pub b{display:block;color:#ead29a;font-size:15px}
 .pub span{font-size:13px;color:#a8a091}
 .pub .go{flex:none;background:#c9a45c;color:#070807;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px}
-.badge{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:12px;color:#b9cfc9;text-decoration:none}
-.badge strong{color:#ead29a;letter-spacing:.06em}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#121614;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;z-index:30}
+@media(min-width:700px){.grille{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}h1{font-size:30px}}
 </style>
 </head>
 <body>
 <header><div class="c">
   <div class="tete"><div id="marque" class="mono">…</div><div><h1 id="nom">Catalogue</h1><div class="infos" id="infos"></div></div></div>
   <p class="desc" id="desc" hidden></p>
-  <div class="actions"><a class="btn wa" id="wa" hidden target="_blank" rel="noopener">WhatsApp</a><a class="btn clair" id="tel" hidden>Appeler</a><button class="btn clair" id="partager" type="button">Partager</button></div>
-  <a class="badge" href="../?depuis=catalogue">Catalogue <strong>MABOTIK</strong></a>
+  <div class="actions">
+    <a class="btn wa" id="wa" hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>
+    <a class="btn clair" id="tel" hidden>Appeler</a>
+    <button class="btn clair" id="partager" type="button">Partager</button>
+  </div>
+  <div class="meta"><span id="compte"></span><span id="majTexte"></span><a href="../?depuis=catalogue">Catalogue MABOTIK</a></div>
 </div></header>
 <main class="c">
-  <div class="outils" id="outils" hidden><input class="cherche" id="cherche" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit"><div class="puces" id="puces" role="group" aria-label="Catégories"></div></div>
+  <div class="outils" id="outils" hidden><input class="cherche" id="cherche" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit" hidden><div class="puces" id="puces" role="group" aria-label="Catégories"></div></div>
   <div class="grille chargement" id="grille" aria-live="polite"></div>
   <p class="vide" id="message" hidden></p>
 </main>
@@ -88,9 +125,11 @@ footer{padding:8px 0 34px;text-align:center;font-size:13px;color:var(--doux)}
     <div><b>Ce catalogue a été créé avec MABOTIK</b><span>Ventes, stock, reçus et votre propre catalogue en ligne, depuis votre téléphone.</span></div>
     <span class="go">Créer le mien</span>
   </a>
-  Prix indiqués par la boutique : contactez-la pour commander.
+  Prix indiqués par la boutique. La commande se fait directement avec elle.
 </footer>
-<dialog id="fiche"><button class="fermer" id="fermer" aria-label="Fermer">×</button><div class="fiche" id="ficheContenu"></div></dialog>
+<div class="barre" id="barre"></div>
+<dialog id="fiche"><button class="fermer" data-fermer aria-label="Fermer">×</button><div class="fiche" id="ficheContenu"></div></dialog>
+<dialog id="liste"><button class="fermer" data-fermer aria-label="Fermer">×</button><div class="liste"><div class="t" id="listeContenu"></div></div></dialog>
 <script>
 (() => {
   'use strict';
@@ -101,15 +140,21 @@ footer{padding:8px 0 34px;text-align:center;font-size:13px;color:var(--doux)}
     : `https://firestore.googleapis.com/v1/projects/${PROJET}/databases/(default)/documents/catalogues/`;
   const $ = (id) => document.getElementById(id);
   const lien = (new URLSearchParams(location.search).get('c') || '').toLowerCase();
-  let produits = [], categorie = null, devise = 'F CFA', boutique = {};
+  let produits = [], categorie = null, devise = 'F CFA', boutique = {}, wa = '';
+  const CLE_LISTE = 'liste-' + lien;
+  let liste = {}; try { liste = JSON.parse(sessionStorage.getItem(CLE_LISTE) || '{}') || {}; } catch (_) { liste = {}; }
 
   const val = (f) => f == null ? null : f.stringValue ?? (f.integerValue != null ? Number(f.integerValue) : f.booleanValue ?? f.bytesValue ?? f.doubleValue ?? null);
-  const champs = (doc) => Object.fromEntries(Object.entries(doc.fields || {}).map(([k, v]) => [k, val(v)]));
-  const prix = (n) => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' ' + devise;
+  const champs = (doc) => ({ id: (doc.name || '').split('/').pop(), ...Object.fromEntries(Object.entries(doc.fields || {}).map(([k, v]) => [k, val(v)])) });
+  const prix = (n) => Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' ' + devise;
   const el = (tag, cls, texte) => { const e = document.createElement(tag); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e; };
   const chiffres = (t) => (t || '').replace(/[^\d]/g, '');
   const numeroWa = (t) => { const d = chiffres(t); return d.length === 8 ? '227' + d : d; };
   const initiales = (t) => (t || '?').trim().split(/\s+/).slice(0, 2).map((m) => m[0]).join('').toUpperCase();
+  const simple = (t) => (t || '').toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
+  const photo = (p) => 'data:image/jpeg;base64,' + p.photo;
+  const lienProduit = (p) => location.origin + location.pathname + '?c=' + encodeURIComponent(lien) + '#p-' + p.id;
+  function toast(t) { const d = el('div', 'toast', t); document.body.append(d); setTimeout(() => d.remove(), 2200); }
 
   function erreur(t) { $('grille').hidden = true; $('outils').hidden = true; const m = $('message'); m.textContent = t; m.hidden = false; }
   async function lire(url) {
@@ -121,40 +166,98 @@ footer{padding:8px 0 34px;text-align:center;font-size:13px;color:var(--doux)}
 
   function entete(b) {
     boutique = b; document.title = b.nom + ' · Catalogue';
+    // Couleur choisie par la boutique (contrôlée : uniquement « #RRGGBB »)
+    if (/^#[0-9a-f]{6}$/i.test(b.couleur || '')) { document.documentElement.style.setProperty('--vert', b.couleur); $('couleurNav').content = b.couleur; }
     $('nom').textContent = b.nom;
     if (/cfa/i.test(b.devise || '')) devise = 'F CFA'; else if (b.devise) devise = b.devise;
     if (b.logo) { const i = el('img', 'logo'); i.alt = 'Logo de ' + b.nom; i.src = 'data:image/jpeg;base64,' + b.logo; $('marque').replaceWith(i); }
     else $('marque').textContent = initiales(b.nom);
     if (b.description) { $('desc').textContent = b.description; $('desc').hidden = false; }
     [b.adresse, b.horaires].filter(Boolean).forEach((t) => $('infos').append(el('span', null, t)));
-    const wa = numeroWa(b.whatsapp);
-    if (wa.length >= 8) { $('wa').href = `https://wa.me/${wa}?text=${encodeURIComponent('Bonjour, j\'ai vu votre catalogue. ')}`; $('wa').hidden = false; }
+    wa = numeroWa(b.whatsapp);
+    if (wa.length >= 8) { $('wa').href = `https://wa.me/${wa}?text=${encodeURIComponent('Bonjour, j\'ai vu votre catalogue : ' + location.href)}`; $('wa').hidden = false; }
     const tel = chiffres(b.telephone);
     if (tel.length >= 8) { $('tel').href = 'tel:' + (b.telephone || '').replace(/[^\d+]/g, ''); $('tel').hidden = false; }
+    if (b.maj) $('majTexte').textContent = 'Mis à jour le ' + new Date(b.maj).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  // ----- Ma liste (reste dans le navigateur du visiteur ; il l'envoie lui-même par WhatsApp) -----
+  const garderListe = () => { try { sessionStorage.setItem(CLE_LISTE, JSON.stringify(liste)); } catch (_) {} };
+  const articlesListe = () => produits.filter((p) => liste[p.id] > 0 && p.dispo);
+  function changer(p, delta) {
+    const q = Math.max(0, Math.min(99, (liste[p.id] || 0) + delta));
+    if (q) liste[p.id] = q; else delete liste[p.id];
+    garderListe(); barre(); document.querySelectorAll(`[data-plus="${p.id}"]`).forEach((b) => majPlus(b, p));
+  }
+  function majPlus(b, p) { const q = liste[p.id] || 0; b.textContent = q ? '×' + q : '+'; b.classList.toggle('dedans', q > 0); b.setAttribute('aria-label', q ? `${p.nom} : ${q} dans ma liste, en ajouter` : `Ajouter ${p.nom} à ma liste`); }
+  function messageListe() {
+    const a = articlesListe(); let total = 0;
+    const lignes = a.map((p) => { const q = liste[p.id]; total += q * p.prix; return `• ${q} × ${p.nom} — ${prix(q * p.prix)}`; });
+    return `Bonjour ${boutique.nom || ''}, je voudrais :\n${lignes.join('\n')}\nTotal : ${prix(total)}\n\n(Vu dans votre catalogue : ${location.origin + location.pathname}?c=${lien})`;
+  }
+  function barre() {
+    const z = $('barre'); z.replaceChildren();
+    const a = articlesListe();
+    if (a.length && wa.length >= 8) {
+      const n = a.reduce((s, p) => s + liste[p.id], 0), total = a.reduce((s, p) => s + liste[p.id] * p.prix, 0);
+      const b = el('button', 'sel'); b.type = 'button';
+      const tx = el('span', 'tx', 'Ma liste'); tx.append(el('small', null, prix(total) + ' · voir et envoyer'));
+      b.append(el('span', 'nb', String(n)), tx, el('span', null, '›')); b.addEventListener('click', ouvrirListe); z.append(b);
+    } else if (wa.length >= 8) {
+      const f = el('a', 'flottant'); f.href = $('wa').href; f.target = '_blank'; f.rel = 'noopener'; f.setAttribute('aria-label', 'Écrire à la boutique sur WhatsApp');
+      f.innerHTML = $('wa').querySelector('svg').outerHTML; f.querySelector('svg').style.color = '#fff'; z.append(f);
+    }
+  }
+  function ouvrirListe() {
+    const z = $('listeContenu'); z.replaceChildren(el('h2', null, 'Ma liste'));
+    const a = articlesListe();
+    if (!a.length) { z.append(el('p', 'doux', 'Votre liste est vide. Touchez « + » sur un produit pour l\'ajouter.')); $('liste').showModal(); return; }
+    let total = 0;
+    a.forEach((p) => {
+      const q = liste[p.id]; total += q * p.prix;
+      const l = el('div', 'ligne');
+      if (p.photo) { const i = el('img', 'mini'); i.src = photo(p); i.alt = ''; l.append(i); } else l.append(el('div', 'mini', initiales(p.nom)));
+      const t = el('div'); t.append(el('b', null, p.nom), el('div', 'doux', prix(p.prix) + (p.unite ? ' / ' + p.unite : '')));
+      const qd = el('div', 'qte'); const m = el('button', null, '−'), pl = el('button', null, '+'); m.type = pl.type = 'button';
+      m.setAttribute('aria-label', 'Un de moins'); pl.setAttribute('aria-label', 'Un de plus');
+      m.addEventListener('click', () => { changer(p, -1); ouvrirListe(); }); pl.addEventListener('click', () => { changer(p, 1); ouvrirListe(); });
+      qd.append(m, el('b', null, String(q)), pl); l.append(t, qd); z.append(l);
+    });
+    const tt = el('div', 'total'); tt.append(el('span', null, 'Total'), el('span', null, prix(total))); z.append(tt);
+    const envoi = el('a', 'btn wa', 'Envoyer ma liste sur WhatsApp'); envoi.style.width = '100%'; envoi.target = '_blank'; envoi.rel = 'noopener';
+    envoi.href = `https://wa.me/${wa}?text=${encodeURIComponent(messageListe())}`; z.append(envoi);
+    z.append(el('p', 'doux', 'WhatsApp s\'ouvre avec votre message déjà écrit : vous le relisez et l\'envoyez vous-même. La boutique vous confirme le prix et la livraison.'));
+    const vider = el('button', 'btn ligne', 'Vider ma liste'); vider.type = 'button';
+    vider.addEventListener('click', () => { liste = {}; garderListe(); barre(); document.querySelectorAll('[data-plus]').forEach((b) => majPlus(b, produits.find((p) => p.id === b.dataset.plus))); $('liste').close(); });
+    z.append(vider);
+    if (!$('liste').open) $('liste').showModal();
   }
 
   function carte(p) {
-    const b = el('button', 'p'); b.type = 'button';
+    const c = el('article', 'p');
+    const b = el('button', 'ouvre'); b.type = 'button'; b.setAttribute('aria-label', `${p.nom}, ${prix(p.prix)}`);
     const ph = el('div', 'ph');
-    if (p.photo) { const i = el('img'); i.alt = p.nom; i.loading = 'lazy'; i.decoding = 'async'; i.src = 'data:image/jpeg;base64,' + p.photo; ph.append(i); } else ph.textContent = initiales(p.nom);
+    if (p.photo) { const i = el('img'); i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; i.src = photo(p); ph.append(i); } else ph.textContent = initiales(p.nom);
     const t = el('div', 't'); t.append(el('div', 'n', p.nom), el('div', 'prix', prix(p.prix) + (p.unite ? ' / ' + p.unite : '')));
     if (!p.dispo) t.append(el('span', 'epuise', 'Épuisé'));
-    b.append(ph, t); b.addEventListener('click', () => ouvrir(p)); return b;
+    b.append(ph, t); b.addEventListener('click', () => ouvrir(p)); c.append(b);
+    if (p.dispo && wa.length >= 8) { const pl = el('button', 'plus'); pl.type = 'button'; pl.dataset.plus = p.id; majPlus(pl, p); pl.addEventListener('click', () => { changer(p, 1); toast('Ajouté à ma liste'); }); c.append(pl); }
+    return c;
   }
 
   function afficher() {
-    const q = $('cherche').value.trim().toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
-    const vus = produits.filter((p) => (!categorie || p.categorie === categorie) && (!q || (p.nom + ' ' + p.categorie).toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '').includes(q)));
+    const q = simple($('cherche').value.trim());
+    const vus = produits.filter((p) => (!categorie || p.categorie === categorie) && (!q || simple(p.nom + ' ' + p.categorie).includes(q)));
     const g = $('grille'); g.classList.remove('chargement');
     // Sous « Tout », sans recherche : produits rangés par catégorie, chacune avec son titre (« Autres » à la fin)
     const cats = [...new Set(vus.map((p) => p.categorie).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
     if (!categorie && !q && cats.length >= 2) {
       const blocs = [];
       for (const c of [...cats, '']) {
-        const liste = vus.filter((p) => (p.categorie || '') === c);
-        if (!liste.length) continue;
-        const h = el('h2', 'rubrique', c || 'Autres'); h.append(el('span', null, String(liste.length)));
-        blocs.push(h, ...liste.map(carte));
+        const l = vus.filter((p) => (p.categorie || '') === c);
+        if (!l.length) continue;
+        const h = el('h2', 'rubrique', c || 'Autres'); h.append(el('span', null, String(l.length)));
+        blocs.push(h, ...l.map(carte));
       }
       g.replaceChildren(...blocs);
     } else g.replaceChildren(...vus.map(carte));
@@ -163,30 +266,46 @@ footer{padding:8px 0 34px;text-align:center;font-size:13px;color:var(--doux)}
 
   function puces() {
     const cats = [...new Set(produits.map((p) => p.categorie).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
-    if (!cats.length) return;
-    const z = $('puces');
+    const z = $('puces'); z.replaceChildren(); z.hidden = cats.length < 2;
+    if (cats.length < 2) return;
     [null, ...cats].forEach((c) => { const b = el('button', 'puce', c || 'Tout'); b.type = 'button'; b.setAttribute('aria-pressed', String(c === categorie));
-      b.addEventListener('click', () => { categorie = c; z.querySelectorAll('.puce').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); afficher(); }); z.append(b); });
+      b.addEventListener('click', () => { categorie = c; z.querySelectorAll('.puce').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); afficher(); window.scrollTo({ top: $('outils').offsetTop - 4, behavior: 'smooth' }); }); z.append(b); });
   }
 
   function ouvrir(p) {
     const f = $('ficheContenu'); f.replaceChildren();
-    if (p.photo) { const i = el('img'); i.alt = p.nom; i.src = 'data:image/jpeg;base64,' + p.photo; f.append(i); }
+    if (p.photo) { const i = el('img'); i.alt = p.nom; i.src = photo(p); f.append(i); }
     const t = el('div', 't'); t.append(el('h2', null, p.nom), el('div', 'prix', prix(p.prix) + (p.unite ? ' / ' + p.unite : '')));
-    if (p.categorie) t.append(el('div', null, p.categorie));
-    t.append(el('div', null, p.dispo ? 'Disponible' : 'Épuisé pour le moment'));
-    const wa = numeroWa(boutique.whatsapp);
-    if (wa.length >= 8) { const a = el('a', 'btn plein', 'Demander sur WhatsApp'); a.target = '_blank'; a.rel = 'noopener';
-      a.href = `https://wa.me/${wa}?text=${encodeURIComponent(`Bonjour, je suis intéressé(e) par « ${p.nom} » (${prix(p.prix)}) vu dans votre catalogue.`)}`; t.append(a); }
-    f.append(t); $('fiche').showModal();
+    t.append(el('div', 'doux', [p.categorie, p.dispo ? 'Disponible' : 'Épuisé pour le moment'].filter(Boolean).join(' · ')));
+    if (p.dispo && wa.length >= 8) {
+      let q = Math.max(1, liste[p.id] || 1);
+      const qd = el('div', 'qte'), m = el('button', null, '−'), n = el('b', null, String(q)), pl = el('button', null, '+'); m.type = pl.type = 'button';
+      m.setAttribute('aria-label', 'Un de moins'); pl.setAttribute('aria-label', 'Un de plus');
+      m.addEventListener('click', () => { q = Math.max(1, q - 1); n.textContent = q; }); pl.addEventListener('click', () => { q = Math.min(99, q + 1); n.textContent = q; });
+      qd.append(m, n, pl, el('span', 'doux', 'quantité'));
+      const aj = el('button', 'btn plein', liste[p.id] ? 'Mettre à jour ma liste' : 'Ajouter à ma liste'); aj.type = 'button';
+      aj.addEventListener('click', () => { changer(p, q - (liste[p.id] || 0)); $('fiche').close(); toast('Dans ma liste : ' + q + ' × ' + p.nom); });
+      const a = el('a', 'btn wa', 'Demander sur WhatsApp'); a.target = '_blank'; a.rel = 'noopener'; a.style.width = '100%';
+      a.href = `https://wa.me/${wa}?text=${encodeURIComponent(`Bonjour, je suis intéressé(e) par « ${p.nom} » (${prix(p.prix)}).\n${lienProduit(p)}`)}`;
+      t.append(qd, aj, a);
+    } else if (!p.dispo && wa.length >= 8) {
+      const a = el('a', 'btn ligne', 'Demander quand il revient'); a.target = '_blank'; a.rel = 'noopener';
+      a.href = `https://wa.me/${wa}?text=${encodeURIComponent(`Bonjour, « ${p.nom} » sera-t-il bientôt disponible ?\n${lienProduit(p)}`)}`; t.append(a);
+    }
+    const pa = el('button', 'btn ligne', 'Partager ce produit'); pa.type = 'button';
+    pa.addEventListener('click', () => partager({ title: p.nom, text: `${p.nom} — ${prix(p.prix)}`, url: lienProduit(p) }));
+    t.append(pa);
+    f.append(t); if (!$('fiche').open) $('fiche').showModal();
+    history.replaceState(null, '', '#p-' + p.id);
   }
-  $('fermer').addEventListener('click', () => $('fiche').close());
-  $('fiche').addEventListener('click', (e) => { if (e.target === $('fiche')) $('fiche').close(); });
+  async function partager(data) {
+    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); toast('Lien copié'); } } catch (_) {}
+  }
+  document.querySelectorAll('[data-fermer]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
+  document.querySelectorAll('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+  $('fiche').addEventListener('close', () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
   $('cherche').addEventListener('input', afficher);
-  $('partager').addEventListener('click', async () => {
-    const data = { title: boutique.nom || 'Catalogue', text: 'Voici le catalogue de ' + (boutique.nom || 'cette boutique'), url: location.href };
-    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); $('partager').textContent = 'Lien copié'; } } catch (_) {}
-  });
+  $('partager').addEventListener('click', () => partager({ title: boutique.nom || 'Catalogue', text: 'Voici le catalogue de ' + (boutique.nom || 'cette boutique'), url: location.origin + location.pathname + '?c=' + lien }));
 
   async function demarrer() {
     if (!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(lien)) return erreur('Ce lien de catalogue est incomplet. Demandez le bon lien à la boutique.');
@@ -195,14 +314,17 @@ footer{padding:8px 0 34px;text-align:center;font-size:13px;color:var(--doux)}
       const d = await lire(BASE + lien + '?key=' + CLE);
       if (!d) return erreur('Ce catalogue n\'existe pas ou n\'est plus en ligne.');
       entete(champs(d));
-      let token = '', liste = [];
+      let token = '', tous = [];
       do {
         const r = await lire(`${BASE}${lien}/produits?pageSize=100&key=${CLE}${token ? '&pageToken=' + encodeURIComponent(token) : ''}`);
         if (!r) break;
-        liste = liste.concat((r.documents || []).map(champs)); token = r.nextPageToken || '';
-      } while (token && liste.length < 300);
-      produits = liste.filter((p) => p.nom && typeof p.prix === 'number').sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0));
-      $('outils').hidden = produits.length < 6; puces(); afficher();
+        tous = tous.concat((r.documents || []).map(champs)); token = r.nextPageToken || '';
+      } while (token && tous.length < 300);
+      produits = tous.filter((p) => p.nom && typeof p.prix === 'number').sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0));
+      $('compte').textContent = produits.length + (produits.length > 1 ? ' produits' : ' produit');
+      $('cherche').hidden = produits.length < 6; puces(); $('outils').hidden = $('cherche').hidden && $('puces').hidden;
+      afficher(); barre();
+      const m = /^#p-(\w+)$/.exec(location.hash); const p = m && produits.find((x) => x.id === m[1]); if (p) ouvrir(p);
     } catch (_) { erreur('Pas de connexion internet. Vérifiez votre connexion, puis rechargez la page.'); }
   }
   demarrer();
