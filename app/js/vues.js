@@ -49,7 +49,7 @@ function accueil() {
   <div class="deux"><div><section class="heros"><p class="sur">En caisse maintenant</p><button class="rond oeil" data-a="cacher" aria-label="${E.cache ? 'Montrer' : 'Cacher'} les montants">${i(E.cache ? 'oeilFerme' : 'oeil')}</button><p class="caisse">${E.cache ? '••••' : h`${C.nombre(caisse)} <small>${C.symbole()}</small>`}</p>
     <div class="segment">${[['JOUR', 'Jour'], ['SEMAINE', 'Semaine'], ['MOIS', 'Mois'], ['ANNEE', 'Année']].map(([k, t]) => h`<button data-a="periode" data-v="${k}" aria-pressed="${E.periode === k ? 'true' : 'false'}">${t}</button>`)}</div>
     <div class="trois"><div><small>Ventes</small><b>${m(b.ventes)}</b></div><div><small>Dépenses</small><b>${m(b.depenses)}</b></div><div><small>Bénéfice</small><b>${b.benefice == null ? h`<a href="#/resultats" class="petit" id="incomplet">À compléter</a>` : h`${b.etat === 'ESTIME' && !E.cache ? '≈ ' : ''}${m(b.benefice)}`}</b></div></div></section>
-  <div class="rangee"><a class="btn" href="#/vendre">${i('vendre')} Vendre</a><button class="btn second" data-a="depense">${i('moins')} Dépense</button></div>
+  <button class="btn" data-a="nouvelleVente" id="btnVendre">${i('vendre')} Vendre</button><div class="rangee btns"><button class="btn second" data-a="nouvelleCommande" data-v="">${i('plus')} ${C.libelleType(C.typesDe(cat())[0], cat())}</button><button class="btn second" data-a="depense">${i('moins')} Dépense</button></div>
   <section class="carte duo btns"><a href="#/commandes/recevoir"><small class="doux">À recevoir</small><b>${m(b.creances)}</b><small class="doux petit">${creances.length ? `${creances.length} à relancer` : 'Personne ne vous doit'}</small></a><a href="#/commandes/encours"><small class="doux">Commandes en cours</small><b>${cours.length}</b><small class="doux petit">${retard ? h`<span class="moins">${retard} en retard</span>` : cours.length ? 'À préparer' : 'Rien à livrer'}</small></a></section></div>
   <div>${arts.length ? h`<h2 class="titre">Mes produits <a href="#/produits">Tout voir</a></h2><div class="grille">${arts.slice(0, 4).map((a) => tuile(a, 'ajoutRapide'))}</div>` : h`<section class="carte vert"><h2 class="titre" id="sansMarge">Commencez par un produit</h2><p>Ajoutez ce que vous vendez, avec son prix. Ensuite, vendre prend deux touches.</p><a class="btn btns" href="#/produit/nouveau">${i('plus')} Ajouter un produit</a></section>`}
   ${toutes.length ? h`<h2 class="titre">Dernières opérations <a href="#/historique">Tout voir</a></h2><section class="carte">${[...toutes].sort((x, y) => y.dateCommande - x.dateCommande).slice(0, 4).map(ligneOp)}</section>` : ''}</div></div>`;
@@ -64,7 +64,7 @@ const totalPanier = () => C.somme(E.panier, (l) => C.montantLigne(l.mil, l.prix)
 const pieces = () => C.somme(E.panier, (l) => (l.mil % C.MILLE ? 1 : l.mil / C.MILLE));
 function vendre() {
   const q = C.simple(E.q), arts = D().articles.filter((a) => !a.archive && (!q || C.simple(a.nom).includes(q))), modes = [['VENTE_DIRECTE', 'Vente tout de suite'], ...C.typesDe(cat()).map((t) => [t, C.libelleType(t, cat())])];
-  return h`${haut('Vendre')}<div class="puces defile">${modes.map(([k, t]) => puce('mode', k, t, E.mode === k))}</div>
+  return h`${haut(E.mode === 'VENTE_DIRECTE' ? 'Vendre' : `Nouvelle ${C.libelleType(E.mode, cat()).toLowerCase()}`)}<div class="puces defile">${modes.map(([k, t]) => puce('mode', k, t, E.mode === k))}</div>
   <input class="recherche" type="search" data-q placeholder="Chercher un produit" aria-label="Chercher un produit" value="${E.q}">
   <div class="grille btns" id="zoneListe">${arts.map((a) => tuile(a, 'ajout'))}<button class="tuile autre" data-a="ligneLibre"><span class="image">${i('plus')}</span><span class="bas"><b>Autre chose</b><span class="prix">Écrire le nom et le prix</span></span></button></div>
   ${E.panier.length ? h`<div class="barre"><a class="btn" href="#/panier"><span>Continuer · ${pieces()} ${pieces() > 1 ? 'articles' : 'article'}</span><span>${f(totalPanier())}</span></a></div>` : ''}`;
@@ -195,6 +195,7 @@ export const gestes = {
   cacher() { E.cache = !E.cache; localStorage.setItem('caisseCachee', E.cache ? '1' : '0'); redessiner(); },
   periode: (e) => { E.periode = e.dataset.v; redessiner(); }, bilan: (e) => { E.bilan = e.dataset.v; redessiner(); }, filtre: (e) => { E.filtre = e.dataset.v; redessiner(); }, plusDe() { E.nb += 40; redessiner(); },
   mode: (e) => { E.mode = e.dataset.v; redessiner(); }, ajout: (e) => { ajout(e.dataset.v); redessiner(); }, ajoutRapide: (e) => { ajout(e.dataset.v, 'VENTE_DIRECTE'); aller('panier'); },
+  nouvelleVente: () => { E.mode = 'VENTE_DIRECTE'; aller('vendre'); },
   nouvelleCommande: (e) => { E.mode = e.dataset.v && C.typesDe(cat()).includes('DEVIS') ? 'DEVIS' : C.typesDe(cat())[0]; aller('vendre'); },
   plusUn: (e) => { garderSaisie(); E.panier[e.dataset.v].mil += C.MILLE; redessiner(); },
   moinsUn: (e) => { garderSaisie(); const l = E.panier[e.dataset.v]; if (l.mil > C.MILLE) l.mil -= C.MILLE; else E.panier.splice(e.dataset.v, 1); redessiner(); },
