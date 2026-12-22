@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catalogue</title>
+<meta name="description" content="Catalogue de produits, avec photos et prix.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B4A40">
+<link rel="icon" href="../assets/icone-192.png">
+<!--
+  0.72 : catalogue en ligne d'un commerçant MABOTIK. Page publique en LECTURE SEULE :
+  elle lit le catalogue dans Firestore (règles : lecture publique si actif, écriture par le propriétaire seulement).
+  Aucune mesure d'audience, aucun cookie, rien n'est écrit : aucune donnée du visiteur n'est collectée.
+  Le bouton WhatsApp ouvre l'application du visiteur avec un message qu'il relit et envoie lui-même.
+-->
+<style>
+@font-face{font-family:Manrope;src:url(../assets/manrope.ttf);font-weight:200 800;font-display:swap}
+:root{--fond:#F8F6F1;--carte:#fff;--trait:#ECE7DC;--texte:#121614;--doux:#5C625F;--vert:#0B4A40;--or:#D4AF6A;--orVoile:#F4ECDC;--rouge:#A9482A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 16px/1.45 Manrope,system-ui,sans-serif;background:var(--fond);color:var(--texte);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+.c{width:min(1100px,100%);margin:0 auto;padding:0 16px}
+header{background:var(--vert);color:#fff;padding:22px 0 26px;border-radius:0 0 24px 24px}
+.tete{display:flex;gap:14px;align-items:center}
+.logo{width:72px;height:72px;border-radius:16px;background:#fff;object-fit:contain;flex:none;padding:6px}
+.mono{width:72px;height:72px;border-radius:16px;background:var(--or);color:var(--vert);display:grid;place-items:center;font-weight:800;font-size:26px;flex:none}
+h1{font-size:24px;line-height:1.2;font-weight:800}
+.desc{margin-top:10px;color:#dbe9e5;font-size:15px}
+.infos{margin-top:8px;font-size:14px;color:#b9cfc9;display:flex;flex-wrap:wrap;gap:4px 14px}
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:0;font-weight:800;cursor:pointer;text-decoration:none}
+.btn.wa{background:#25D366;color:#06301a}
+.btn.clair{background:#ffffff1f;color:#fff}
+.btn.plein{background:var(--vert);color:#fff;width:100%}
+.outils{position:sticky;top:0;z-index:5;background:var(--fond);padding:14px 0 8px}
+.cherche{width:100%;min-height:48px;border:1px solid var(--trait);border-radius:14px;padding:0 14px;background:var(--carte)}
+.puces{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.puce{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--trait);background:var(--carte);cursor:pointer;font-weight:700;font-size:14px}
+.puce[aria-pressed=true]{background:var(--vert);color:#fff;border-color:var(--vert)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:8px 0 40px}
+.p{background:var(--carte);border:1px solid var(--trait);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column}
+.p .ph{aspect-ratio:1/1;background:var(--orVoile);display:grid;place-items:center;color:var(--vert);font-weight:800;font-size:30px}
+.p .ph img{width:100%;height:100%;object-fit:cover}
+.p .t{padding:10px 12px 12px}
+.p .n{font-weight:700;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p .prix{margin-top:4px;font-weight:800;color:var(--vert)}
+.epuise{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;color:var(--rouge);background:#F7E6DE;border-radius:999px;padding:2px 8px}
+.vide,.erreur{padding:60px 16px;text-align:center;color:var(--doux)}
+.chargement .p{pointer-events:none}.chargement .ph{animation:pulse 1.2s infinite alternate}
+@keyframes pulse{to{opacity:.5}}
+dialog{margin:auto;border:0;border-radius:20px;padding:0;width:min(520px,94vw);max-height:92vh}
+dialog::backdrop{background:#0009}
+.fiche img{width:100%;max-height:60vh;object-fit:contain;background:#fff}
+.fiche .t{padding:16px;display:grid;gap:8px}
+.fiche h2{font-size:20px}
+.fermer{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fffe;font-size:22px;cursor:pointer}
+footer{padding:8px 0 34px;text-align:center;font-size:13px;color:var(--doux)}
+.pub{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;text-align:left;margin:0 0 18px;padding:18px;border-radius:18px;background:#070807;color:#efe9dc;text-decoration:none;border:1px solid #c9a45c55}
+.pub img{height:26px;width:auto;flex:none}
+.pub div{flex:1 1 220px}
+.pub b{display:block;color:#ead29a;font-size:15px}
+.pub span{font-size:13px;color:#a8a091}
+.pub .go{flex:none;background:#c9a45c;color:#070807;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:12px;color:#b9cfc9;text-decoration:none}
+.badge strong{color:#ead29a;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header><div class="c">
+  <div class="tete"><div id="marque" class="mono">…</div><div><h1 id="nom">Catalogue</h1><div class="infos" id="infos"></div></div></div>
+  <p class="desc" id="desc" hidden></p>
+  <div class="actions"><a class="btn wa" id="wa" hidden target="_blank" rel="noopener">WhatsApp</a><a class="btn clair" id="tel" hidden>Appeler</a><button class="btn clair" id="partager" type="button">Partager</button></div>
+  <a class="badge" href="../?depuis=catalogue">Catalogue <strong>MABOTIK</strong></a>
+</div></header>
+<main class="c">
+  <div class="outils" id="outils" hidden><input class="cherche" id="cherche" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit"><div class="puces" id="puces" role="group" aria-label="Catégories"></div></div>
+  <div class="grille chargement" id="grille" aria-live="polite"></div>
+  <p class="vide" id="message" hidden></p>
+</main>
+<footer class="c">
+  <a class="pub" href="../?depuis=catalogue" id="pub">
+    <img src="../assets/logo-clair.png" alt="MABOTIK">
+    <div><b>Ce catalogue a été créé avec MABOTIK</b><span>Ventes, stock, reçus et votre propre catalogue en ligne, depuis votre téléphone.</span></div>
+    <span class="go">Créer le mien</span>
+  </a>
+  Prix indiqués par la boutique : contactez-la pour commander.
+</footer>
+<dialog id="fiche"><button class="fermer" id="fermer" aria-label="Fermer">×</button><div class="fiche" id="ficheContenu"></div></dialog>
+<script>
+(() => {
+  'use strict';
+  const PROJET = 'mabotik', CLE = 'AIzaSyCIxHakQnvhxyrnzwHyonmJ2BCY1de1IJ0'; // clé web publique de Firebase (pas un secret)
+  // Essai sur l'ordinateur seulement (localhost + ?essai=1) : faux Firestore local, jamais la vraie base
+  const essai = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('essai') === '1';
+  const BASE = essai ? 'http://127.0.0.1:8080/v1/projects/demo-catalogue/databases/(default)/documents/catalogues/'
+    : `https://firestore.googleapis.com/v1/projects/${PROJET}/databases/(default)/documents/catalogues/`;
+  const $ = (id) => document.getElementById(id);
+  const lien = (new URLSearchParams(location.search).get('c') || '').toLowerCase();
+  let produits = [], categorie = null, devise = 'F CFA', boutique = {};
+
+  const val = (f) => f == null ? null : f.stringValue ?? (f.integerValue != null ? Number(f.integerValue) : f.booleanValue ?? f.bytesValue ?? f.doubleValue ?? null);
+  const champs = (doc) => Object.fromEntries(Object.entries(doc.fields || {}).map(([k, v]) => [k, val(v)]));
+  const prix = (n) => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' ' + devise;
+  const el = (tag, cls, texte) => { const e = document.createElement(tag); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e; };
+  const chiffres = (t) => (t || '').replace(/[^\d]/g, '');
+  const numeroWa = (t) => { const d = chiffres(t); return d.length === 8 ? '227' + d : d; };
+  const initiales = (t) => (t || '?').trim().split(/\s+/).slice(0, 2).map((m) => m[0]).join('').toUpperCase();
+
+  function erreur(t) { $('grille').hidden = true; $('outils').hidden = true; const m = $('message'); m.textContent = t; m.hidden = false; }
+  async function lire(url) {
+    const r = await fetch(url, { cache: 'no-store' });
+    if (r.status === 404 || r.status === 403) return null;
+    if (!r.ok) throw new Error('reseau');
+    return r.json();
+  }
+
+  function entete(b) {
+    boutique = b; document.title = b.nom + ' · Catalogue';
+    $('nom').textContent = b.nom;
+    if (/cfa/i.test(b.devise || '')) devise = 'F CFA'; else if (b.devise) devise = b.devise;
+    if (b.logo) { const i = el('img', 'logo'); i.alt = 'Logo de ' + b.nom; i.src = 'data:image/jpeg;base64,' + b.logo; $('marque').replaceWith(i); }
+    else $('marque').textContent = initiales(b.nom);
+    if (b.description) { $('desc').textContent = b.description; $('desc').hidden = false; }
+    [b.adresse, b.horaires].filter(Boolean).forEach((t) => $('infos').append(el('span', null, t)));
+    const wa = numeroWa(b.whatsapp);
+    if (wa.length >= 8) { $('wa').href = `https://wa.me/${wa}?text=${encodeURIComponent('Bonjour, j\'ai vu votre catalogue. ')}`; $('wa').hidden = false; }
+    const tel = chiffres(b.telephone);
+    if (tel.length >= 8) { $('tel').href = 'tel:' + (b.telephone || '').replace(/[^\d+]/g, ''); $('tel').hidden = false; }
+  }
+
+  function carte(p) {
+    const b = el('button', 'p'); b.type = 'button';
+    const ph = el('div', 'ph');
+    if (p.photo) { const i = el('img'); i.alt = p.nom; i.loading = 'lazy'; i.decoding = 'async'; i.src = 'data:image/jpeg;base64,' + p.photo; ph.append(i); } else ph.textContent = initiales(p.nom);
+    const t = el('div', 't'); t.append(el('div', 'n', p.nom), el('div', 'prix', prix(p.prix) + (p.unite ? ' / ' + p.unite : '')));
+    if (!p.dispo) t.append(el('span', 'epuise', 'Épuisé'));
+    b.append(ph, t); b.addEventListener('click', () => ouvrir(p)); return b;
+  }
+
+  function afficher() {
+    const q = $('cherche').value.trim().toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
+    const vus = produits.filter((p) => (!categorie || p.categorie === categorie) && (!q || (p.nom + ' ' + p.categorie).toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '').includes(q)));
+    const g = $('grille'); g.classList.remove('chargement'); g.replaceChildren(...vus.map(carte));
+    const m = $('message'); m.hidden = vus.length > 0; m.textContent = produits.length ? 'Aucun produit ne correspond.' : 'Ce catalogue ne contient pas encore de produit.';
+  }
+
+  function puces() {
+    const cats = [...new Set(produits.map((p) => p.categorie).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+    if (!cats.length) return;
+    const z = $('puces');
+    [null, ...cats].forEach((c) => { const b = el('button', 'puce', c || 'Tout'); b.type = 'button'; b.setAttribute('aria-pressed', String(c === categorie));
+      b.addEventListener('click', () => { categorie = c; z.querySelectorAll('.puce').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); afficher(); }); z.append(b); });
+  }
+
+  function ouvrir(p) {
+    const f = $('ficheContenu'); f.replaceChildren();
+    if (p.photo) { const i = el('img'); i.alt = p.nom; i.src = 'data:image/jpeg;base64,' + p.photo; f.append(i); }
+    const t = el('div', 't'); t.append(el('h2', null, p.nom), el('div', 'prix', prix(p.prix) + (p.unite ? ' / ' + p.unite : '')));
+    if (p.categorie) t.append(el('div', null, p.categorie));
+    t.append(el('div', null, p.dispo ? 'Disponible' : 'Épuisé pour le moment'));
+    const wa = numeroWa(boutique.whatsapp);
+    if (wa.length >= 8) { const a = el('a', 'btn plein', 'Demander sur WhatsApp'); a.target = '_blank'; a.rel = 'noopener';
+      a.href = `https://wa.me/${wa}?text=${encodeURIComponent(`Bonjour, je suis intéressé(e) par « ${p.nom} » (${prix(p.prix)}) vu dans votre catalogue.`)}`; t.append(a); }
+    f.append(t); $('fiche').showModal();
+  }
+  $('fermer').addEventListener('click', () => $('fiche').close());
+  $('fiche').addEventListener('click', (e) => { if (e.target === $('fiche')) $('fiche').close(); });
+  $('cherche').addEventListener('input', afficher);
+  $('partager').addEventListener('click', async () => {
+    const data = { title: boutique.nom || 'Catalogue', text: 'Voici le catalogue de ' + (boutique.nom || 'cette boutique'), url: location.href };
+    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); $('partager').textContent = 'Lien copié'; } } catch (_) {}
+  });
+
+  async function demarrer() {
+    if (!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(lien)) return erreur('Ce lien de catalogue est incomplet. Demandez le bon lien à la boutique.');
+    $('grille').replaceChildren(...Array.from({ length: 6 }, () => { const b = el('div', 'p'); b.append(el('div', 'ph'), el('div', 't')); return b; }));
+    try {
+      const d = await lire(BASE + lien + '?key=' + CLE);
+      if (!d) return erreur('Ce catalogue n\'existe pas ou n\'est plus en ligne.');
+      entete(champs(d));
+      let token = '', liste = [];
+      do {
+        const r = await lire(`${BASE}${lien}/produits?pageSize=100&key=${CLE}${token ? '&pageToken=' + encodeURIComponent(token) : ''}`);
+        if (!r) break;
+        liste = liste.concat((r.documents || []).map(champs)); token = r.nextPageToken || '';
+      } while (token && liste.length < 300);
+      produits = liste.filter((p) => p.nom && typeof p.prix === 'number').sort((a, b) => (a.ordre ?? 0) - (b.ordre ?? 0));
+      $('outils').hidden = produits.length < 6; puces(); afficher();
+    } catch (_) { erreur('Pas de connexion internet. Vérifiez votre connexion, puis rechargez la page.'); }
+  }
+  demarrer();
+})();
+</script>
+</body>
+</html>
