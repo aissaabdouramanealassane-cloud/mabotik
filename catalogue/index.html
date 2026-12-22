@@ -38,6 +38,9 @@ h1{font-size:24px;line-height:1.2;font-weight:800}
 .cherche{width:100%;min-height:48px;border:1px solid var(--trait);border-radius:14px;padding:0 14px;background:var(--carte)}
 .puces{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
 .puce{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--trait);background:var(--carte);cursor:pointer;font-weight:700;font-size:14px}
+.rubrique{grid-column:1/-1;margin:14px 2px 0;font-size:18px;display:flex;align-items:center;gap:8px}
+.rubrique:first-child{margin-top:4px}
+.rubrique span{font-size:12px;font-weight:700;color:var(--vert);background:#0b4a3c14;border-radius:99px;padding:2px 9px}
 .puce[aria-pressed=true]{background:var(--vert);color:#fff;border-color:var(--vert)}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:8px 0 40px}
 .p{background:var(--carte);border:1px solid var(--trait);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column}
@@ -142,7 +145,19 @@ footer{padding:8px 0 34px;text-align:center;font-size:13px;color:var(--doux)}
   function afficher() {
     const q = $('cherche').value.trim().toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
     const vus = produits.filter((p) => (!categorie || p.categorie === categorie) && (!q || (p.nom + ' ' + p.categorie).toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '').includes(q)));
-    const g = $('grille'); g.classList.remove('chargement'); g.replaceChildren(...vus.map(carte));
+    const g = $('grille'); g.classList.remove('chargement');
+    // Sous « Tout », sans recherche : produits rangés par catégorie, chacune avec son titre (« Autres » à la fin)
+    const cats = [...new Set(vus.map((p) => p.categorie).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+    if (!categorie && !q && cats.length >= 2) {
+      const blocs = [];
+      for (const c of [...cats, '']) {
+        const liste = vus.filter((p) => (p.categorie || '') === c);
+        if (!liste.length) continue;
+        const h = el('h2', 'rubrique', c || 'Autres'); h.append(el('span', null, String(liste.length)));
+        blocs.push(h, ...liste.map(carte));
+      }
+      g.replaceChildren(...blocs);
+    } else g.replaceChildren(...vus.map(carte));
     const m = $('message'); m.hidden = vus.length > 0; m.textContent = produits.length ? 'Aucun produit ne correspond.' : 'Ce catalogue ne contient pas encore de produit.';
   }
 
