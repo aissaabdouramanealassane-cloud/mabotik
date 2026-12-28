@@ -69,7 +69,7 @@ async function cle(mdp, sel, iterations) {
   return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: sel, iterations }, m, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
 async function dechiffrer(r, mdp) {
-  if (!['PBKDF2WithHmacSHA256', 'PBKDF2WithHmacSHA256+gzip'].includes(r.kdf) || !(r.iterations >= 1000 && r.iterations <= 1e7)) throw new ErreurFormat('Cette copie vient d’une version plus récente de MABOTIK.');
+  if (!['PBKDF2WithHmacSHA256', 'PBKDF2WithHmacSHA256+gzip'].includes(r.kdf) || !(r.iterations >= 1000 && r.iterations <= 1e6)) throw new ErreurFormat('Cette copie vient d’une version plus récente de MABOTIK.');
   let clair;
   try {
     clair = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: deb64(r.iv), additionalData: AAD }, await cle(mdp, deb64(r.sel), r.iterations), deb64(r.contenu)));

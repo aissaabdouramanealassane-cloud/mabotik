@@ -120,7 +120,7 @@ function produits() {
 }
 function produit(id) {
   const n = id === 'nouveau', a = n ? {} : D().articles.find((x) => x.id === +id); if (!a) return h`${haut('Produit', { retour: '#/produits' })}${vide('sac', 'Produit introuvable', '')}`;
-  const s = n ? null : C.stock(a, D(), ops(), A.activitePrincipale(D())?.id), marge = a.cout != null ? a.prix - a.cout : null, service = ['BEAUTE', 'SERVICES', 'EVENEMENTIEL'].includes(cat());
+  const s = n ? null : C.stock(a, D(), ops(), A.activitePrincipale(D())?.id), marge = a.cout != null ? a.prix - a.cout : null, service = ['BEAUTE', 'SERVICES', 'EVENEMENTIEL', 'RENDEZ_VOUS', 'LOCATION'].includes(cat());
   return h`${haut(n ? 'Nouveau produit' : a.nom, { retour: '#/produits' })}<div class="deux"><form data-f="produit" data-v="${n ? '' : a.id}">
   ${choix('type', "C'est", [['PRODUIT', 'Un produit'], ['PRESTATION', 'Un service, une prestation']], a.type ?? (service ? 'PRESTATION' : 'PRODUIT'))}${champ('nom', 'Nom', { valeur: a.nom, required: true, maxlength: 80, autocomplete: 'off' })}
   <div class="rangee">${montantChamp('prix', 'Prix de vente', { valeur: a.prix, required: true })}${montantChamp('cout', 'Il vous coûte', { valeur: a.cout ?? '', aide: '(facultatif)' })}</div>

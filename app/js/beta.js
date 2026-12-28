@@ -75,11 +75,13 @@ const appareil = () => (/Android/.test(navigator.userAgent) ? 'Android' : /iPhon
 // ================= Espace administrateur =================
 const A = { avis: [], compte: null, testeurs: [], filtre: 'tous', note: '', recherche: '' };
 export const admin = (vue = 'resume') => (!B.admin ? h`${haut('Espace administrateur')}${vide('cadenas', 'Page réservée', "Ce compte n'est pas administrateur.")}`
-  : h`${haut('Espace administrateur')}<nav class="onglets" aria-label="Voir">${[['resume', 'Résumé'], ['avis', 'Avis'], ['reglages', 'Bêta']].map(([k, t]) => h`<a href="#/admin/${k}" ${k === vue ? h`aria-current="page"` : ''}>${t}</a>`)}</nav><div id="zoneAdmin" class="doux">Chargement…</div>`);
+  : h`${haut('Espace administrateur')}<nav class="onglets" aria-label="Voir">${[['resume', 'Résumé'], ['avis', 'Avis'], ['offres', 'Offres'], ['blocages', 'Catalogues'], ['reglages', 'Bêta']].map(([k, t]) => h`<a href="#/admin/${k}" ${k === vue ? h`aria-current="page"` : ''}>${t}</a>`)}</nav><div id="zoneAdmin" class="doux">Chargement…</div>`);
 export async function apresAdmin(vue = 'resume') {
   if (!B.admin) return; const z = () => $('#zoneAdmin');
   try {
     if (vue === 'reglages') { await chargerConfig(); if (z()) { z().className = ''; z().innerHTML = reglagesBeta(); } return; }
+    if (vue === 'offres') { A.offres = await N.listerOffres(); if (z()) { z().className = ''; z().innerHTML = listeOffres(); } return; }
+    if (vue === 'blocages') { A.blocages = await N.listerBlocages(); if (z()) { z().className = ''; z().innerHTML = listeBlocages(); } return; }
     [A.avis, A.compte, A.testeurs] = await Promise.all([N.tousLesAvis(), N.compterTesteurs(), N.listerTesteurs()]);
     if (!z()) return; z().className = ''; z().innerHTML = vue === 'avis' ? listeAvis() : resume();
     document.querySelectorAll('[data-l]').forEach((x) => { x.style.width = x.dataset.l + '%'; });
@@ -102,6 +104,16 @@ function listeAvis() {
   return h`<div class="puces defile">${Object.entries(FILTRES).map(([k, t]) => h`<button class="puce" data-a="filtreAvis" data-v="${k}" aria-pressed="${A.filtre === k ? 'true' : 'false'}">${t}</button>`)}</div><label class="champ">Note<select data-note>${['', 5, 4, 3, 2, 1].map((n) => h`<option value="${n}" ${String(A.note) === String(n) ? h`selected` : ''}>${n ? n + ' sur 5' : 'Toutes les notes'}</option>`)}</select></label>
   ${l.length ? h`<section class="carte">${l.map((a) => h`<button class="ligne" data-a="voirAvis" data-v="${a.id}"><span class="pastille">${a.note}</span><span class="milieu"><b>${(a.bugs || a.difficultes || a.ameliorations || a.souhaits || 'Sans commentaire').slice(0, 90)}</b><small class="doux petit">${jour(a.date)} · ${CATEGORIES[a.metier]?.[0] ?? 'Métier non dit'}${a.capture ? ' · capture' : ''}</small></span><span class="etat ${a.statut === 'nouveau' ? 'or' : ''}">${a.statut === 'nouveau' ? 'À lire' : STATUTS[a.statut]}</span></button>`)}</section><button class="btn second" data-a="exporterAvis">Télécharger ces avis (Excel)</button>` : vide('avis', 'Aucun avis ici', 'Changez le filtre, ou attendez les premiers testeurs.')}`;
 }
+// 0.76 : offres payées à la main (Airtel Money, Moov Money, MyNITA, Amana Ta). MABOTIK n'est relié à aucun de ces services.
+export const OFFRES = { pro: ['Pro', 2000], max: ['Max', 5000] };
+const MOYENS = ['Airtel Money', 'Moov Money', 'MyNITA', 'Amana Ta'], IDENTIFIANT = /^[A-Za-z0-9]{20,40}$/;
+function listeOffres() {
+  const n = Date.now(), l = A.offres.filter((o) => o.plan !== 'free');
+  return h`<form data-f="offre"><section class="carte">${champ('uid', 'Identifiant boutique', { required: true, maxlength: 40, autocomplete: 'off', aide: '(reçu sur WhatsApp)' })}<div class="rangee"><label class="champ">Offre<select name="plan">${Object.entries(OFFRES).map(([k, [t, p]]) => h`<option value="${k}">${t} (${p} F par mois)</option>`)}</select></label><label class="champ">Durée<select name="mois">${[1, 3, 6, 12].map((m) => h`<option value="${m}">${m} mois</option>`)}</select></label></div><label class="champ">Payé avec<select name="moyen">${MOYENS.map((m) => h`<option>${m}</option>`)}</select></label>${coche('recu', "J'ai vérifié que l'argent est bien arrivé", false)}</section><p class="erreur" role="alert"></p><button class="btn">Ouvrir l'offre</button></form>
+  <h2 class="titre">Offres ouvertes</h2>${l.length ? h`<section class="carte">${l.map((o) => h`<div class="ligne"><span class="milieu"><b>${OFFRES[o.plan]?.[0] ?? o.plan} · ${o.subscription_end_date > n ? "jusqu'au" : 'finie le'} ${jour(o.subscription_end_date)}</b><small class="doux petit">${o.uid} · ${o.moyen ?? ''}</small></span><button class="texteBtn" data-a="arreterOffre" data-v="${o.uid}">Arrêter</button></div>`)}</section>` : vide('cadenas', 'Aucune offre ouverte', 'Les offres que vous ouvrez apparaissent ici.')}`;
+}
+const listeBlocages = () => h`<form data-f="blocage"><section class="carte">${champ('lien', 'Lien du catalogue', { required: true, maxlength: 200, autocomplete: 'off' })}<p class="doux petit">Le catalogue disparaît du web, et ce compte ne peut plus en publier. Ses données ne sont pas touchées.</p></section><p class="erreur" role="alert"></p><button class="btn danger">Bloquer ce catalogue</button></form>
+  <h2 class="titre">Catalogues bloqués</h2>${A.blocages.length ? h`<section class="carte">${A.blocages.map((b) => h`<div class="ligne"><span class="milieu"><b>${b.lien}</b><small class="doux petit">${jour(b.date)}</small></span><button class="texteBtn" data-a="debloquer" data-v="${b.uid}">Débloquer</button></div>`)}</section>` : h`<p class="doux">Aucun.</p>`}`;
 const isoJour = (ms) => (ms ? new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 10) : '');
 const coche = (nom, titre, on) => h`<label class="coche"><input type="checkbox" name="${nom}" ${on ? h`checked` : ''}> ${titre}</label>`;
 const reglagesBeta = () => h`<form data-f="beta"><section class="carte">${coche('actif', 'Mode bêta activé (le bandeau « version de test » est affiché)', B.config.actif)}${coche('inscriptions', 'Inscriptions ouvertes (de nouvelles personnes peuvent créer un compte)', B.config.inscriptions)}<div class="rangee">${champ('debut', 'Début', { type: 'date', valeur: isoJour(B.config.debut) })}${champ('fin', 'Fin', { type: 'date', valeur: isoJour(B.config.fin), aide: '(vide = sans fin)' })}</div><p class="doux petit">Après la date de fin, les nouvelles inscriptions se ferment. Les comptes déjà créés gardent toutes leurs données et leur accès.</p></section>
@@ -118,6 +130,8 @@ export const gestes = {
     if (a.capture) try { const b = await N.lireCapture(a.id); if (b) { const im = new Image(); im.alt = 'Capture envoyée'; im.src = URL.createObjectURL(b); im.className = 'capture'; $('#imageAvis', d)?.append(im); } } catch (x) { $('#imageAvis', d).textContent = x.message; }
   },
   async statutAvis(e) { await N.changerAvis(e.dataset.v, e.dataset.e); A.avis.find((x) => x.id === e.dataset.v).statut = e.dataset.e; fermerFeuilles(); $('#zoneAdmin').innerHTML = listeAvis(); },
+  async arreterOffre(e) { if (!(await confirmer('Arrêter cette offre ?', 'Le compte revient à Gratuit. Ses données restent.', 'Arrêter'))) return; await N.arreterOffre(e.dataset.v); await apresAdmin('offres'); toast('Offre arrêtée'); },
+  async debloquer(e) { if (!(await confirmer('Débloquer ce catalogue ?', 'Le compte pourra de nouveau publier.', 'Débloquer'))) return; await N.debloquer(e.dataset.v); await apresAdmin('blocages'); toast('Compte débloqué'); },
   exporterAvis() {
     const C = ['date', 'note', 'facilite', 'metier', 'apprecie', 'difficile', 'bugs', 'difficultes', 'ameliorations', 'souhaits', 'contact', 'appareil', 'version', 'statut'];
     // Une cellule qui commence par = + - @ ne doit jamais devenir une formule dans Excel
@@ -127,6 +141,20 @@ export const gestes = {
 };
 export function telecharger(nom, texte, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texte], { type })); a.download = nom; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 export const formulaires = {
+  async offre(v) {
+    const uid = (v.uid ?? '').trim(), o = OFFRES[v.plan], mois = +v.mois;
+    if (!IDENTIFIANT.test(uid)) throw new Refus("Cet identifiant n'est pas complet. Copiez-le depuis le message WhatsApp.");
+    if (!v.recu) throw new Refus("Vérifiez d'abord que l'argent est arrivé, puis cochez la case.");
+    if (!(await confirmer(`Ouvrir ${o[0]} pour ${mois} mois ?`, `${o[1] * mois} F payés avec ${v.moyen}.`, 'Ouvrir', false))) return;
+    const fin = await N.ouvrirOffre(uid, v.plan, mois, o[1] * mois, v.moyen, A.offres.find((x) => x.uid === uid)?.subscription_end_date ?? 0);
+    await apresAdmin('offres'); toast(`${o[0]} ouvert jusqu'au ${jour(fin)}`);
+  },
+  async blocage(v) {
+    const t = (v.lien ?? '').trim().toLowerCase(), lien = /[?&]c=([a-z0-9-]+)/.exec(t)?.[1] ?? t;
+    if (!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(lien)) throw new Refus("Ce lien n'est pas correct.");
+    if (!(await confirmer(`Bloquer « ${lien} » ?`, "Ses visiteurs ne le verront plus.", 'Bloquer'))) return;
+    await N.bloquerCatalogue(lien); await apresAdmin('blocages'); toast('Catalogue bloqué');
+  },
   async avis(v, fo, compte) {
     if (!v.note) throw new Refus('Touchez une étoile pour donner votre note.');
     if (image && !v.captureOk) throw new Refus("Vérifiez votre capture, puis cochez la case : aucune information privée ne doit être visible.");
