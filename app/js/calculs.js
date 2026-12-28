@@ -11,6 +11,10 @@ export const CATEGORIES = {
   ARTISANAT: ['Couture', 'Couture et fabrication', 'Couture, bijoux, savons, cuir'],
   SERVICES: ['Services', 'Services et prestations', 'Réparation, transport, cours, ménage'],
   AUTRE: ['Mon activité', 'Autre activité', 'Si aucune activité ne correspond'],
+  // 0.75.1 : façons de travailler (« Comment travaillez-vous ? »)
+  FABRICATION: ['Je fabrique', 'Fabrication sur commande', 'Soudure, menuiserie, cuir'],
+  RENDEZ_VOUS: ['Sur rendez-vous', 'Travail sur rendez-vous', 'Cours, photo, henné, soins'],
+  LOCATION: ['Je loue', 'Location de matériel', 'Chaises, bâches, sono, matériel'],
 };
 export const MOYENS = {
   ESPECES: 'Espèces', MYNITA: 'MyNITA', AMANA_TA: 'Amana Ta', AIRTEL_MONEY: 'Airtel Money', MOOV_FLOOZ: 'Moov Money',
@@ -132,22 +136,24 @@ export function operations(d) {
 }
 export const etapesDe = (type, cat) => ({
   VENTE_DIRECTE: ['REALISEE'], RESERVATION: ['RESERVEE', 'EN_COURS', 'REALISEE'], RENDEZ_VOUS: ['PREVU', 'EN_COURS', 'HONORE'], DEVIS: ['ENVOYE'],
-  COMMANDE: cat === 'ARTISANAT' ? ['CONFIRMEE', 'EN_PREPARATION', 'PRETE', 'LIVREE']
-    : ['SERVICES', 'AUTRE', 'BEAUTE', 'EVENEMENTIEL'].includes(cat) ? ['CONFIRMEE', 'EN_COURS', 'REALISEE']
+  COMMANDE: ['ARTISANAT', 'FABRICATION'].includes(cat) ? ['CONFIRMEE', 'EN_PREPARATION', 'PRETE', 'LIVREE']
+    : ['SERVICES', 'AUTRE', 'BEAUTE', 'EVENEMENTIEL', 'RENDEZ_VOUS', 'LOCATION'].includes(cat) ? ['CONFIRMEE', 'EN_COURS', 'REALISEE']
       : ['CONFIRMEE', 'EN_PREPARATION', 'PRETE', 'EN_LIVRAISON', 'LIVREE'],
 })[type];
 /** Types proposés par métier (hors vente directe, qui se fait dans « Vendre »). */
 export const typesDe = (cat) => ({
   BEAUTE: ['RENDEZ_VOUS'], EVENEMENTIEL: ['RESERVATION', 'DEVIS'], ARTISANAT: ['COMMANDE', 'DEVIS'],
-  SERVICES: ['RENDEZ_VOUS', 'COMMANDE', 'DEVIS'], AUTRE: ['RENDEZ_VOUS', 'COMMANDE', 'DEVIS'],
+  SERVICES: ['RENDEZ_VOUS', 'COMMANDE', 'DEVIS'], AUTRE: ['COMMANDE', 'RENDEZ_VOUS', 'DEVIS'],
+  FABRICATION: ['COMMANDE', 'DEVIS'], RENDEZ_VOUS: ['RENDEZ_VOUS'], LOCATION: ['RESERVATION', 'DEVIS'],
 })[cat] ?? ['COMMANDE'];
 export const statutDe = (e) => (['PRETE', 'EN_LIVRAISON', 'EN_COURS'].includes(e) ? 'EN_LIVRAISON' : REALISEES.has(e) ? 'LIVREE' : ABANDONS.has(e) ? 'ANNULEE' : 'A_PREPARER');
 export const libelleType = (t, cat) => (t === 'COMMANDE' && cat === 'SERVICES' ? 'Prestation' : TYPES[t] ?? t);
 export function libelleEtape(e, type, cat) {
   if (type === 'VENTE_DIRECTE' && e === 'REALISEE') return 'Vendue';
-  if (e === 'EN_PREPARATION') return cat === 'ARTISANAT' ? 'En fabrication' : cat === 'RESTAURATION' ? 'En cuisine' : 'En préparation';
-  if (cat === 'ARTISANAT' && e === 'PRETE') return 'Prête à récupérer';
-  if (cat === 'ARTISANAT' && e === 'LIVREE') return 'Récupérée';
+  const fab = cat === 'ARTISANAT' || cat === 'FABRICATION';
+  if (e === 'EN_PREPARATION') return fab ? 'En fabrication' : cat === 'RESTAURATION' ? 'En cuisine' : 'En préparation';
+  if (fab && e === 'PRETE') return 'Prête à récupérer';
+  if (fab && e === 'LIVREE') return 'Récupérée';
   if (e === 'EN_COURS' && type === 'RESERVATION') return 'En préparation';
   return e === 'ENVOYE' ? 'Devis envoyé' : ETAPES[e] ?? e;
 }

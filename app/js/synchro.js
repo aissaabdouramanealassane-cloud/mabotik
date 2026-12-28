@@ -12,13 +12,21 @@ const ouvrir = () => (base ??= new Promise((oui, non) => {
 }));
 async function idb(mode, f) { const t = (await ouvrir()).transaction('espaces', mode); return new Promise((oui, non) => { const r = f(t.objectStore('espaces')); t.oncomplete = () => oui(r.result); t.onerror = t.onabort = () => non(t.error); }); }
 
+// 0.76 : le mot de passe des sauvegardes n'est plus écrit en clair dans le navigateur. La clé est créée ici et ne peut pas être copiée hors du navigateur.
+async function cleAppareil() {
+  const k = await idb('readonly', (s) => s.get('_cle')); if (k) return k;
+  const n = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); await idb('readwrite', (s) => s.put(n, '_cle')); return n;
+}
+async function cacherMdp(mdp) { if (!mdp) return null; const iv = crypto.getRandomValues(new Uint8Array(12)); return { iv, c: await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await cleAppareil(), new TextEncoder().encode(mdp)) }; }
+async function lireMdp(m) { if (!m) return null; if (typeof m === 'string') return m; try { return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: m.iv }, await cleAppareil(), m.c)); } catch { return null; } }
+
 const DELAI = 15000;
 /** état : 'ok' tout est en ligne · 'attente' à envoyer · 'envoi' · 'hors' pas de réseau · 'erreur' */
 export const S = { uid: null, donnees: null, commun: null, rev: 0, sale: false, mdp: null, vuTelephone: 0, etat: 'ok', message: '', envoyeLe: 0, telephone: null, avant: null, version: 0 };
 let ecoute = () => {}, minuteur, envoiEnCours = null, fileLocale = Promise.resolve();
 export const surChangement = (f) => { ecoute = f; };
 const dire = (etat, message = '') => { S.etat = etat; S.message = message; ecoute(); };
-const garder = () => { const { uid, donnees, commun, rev, sale, mdp, vuTelephone, envoyeLe, avant } = S; const v = structuredClone({ donnees, commun, rev, sale, mdp, vuTelephone, envoyeLe, avant }); fileLocale = fileLocale.catch(() => {}).then(() => idb('readwrite', (s) => s.put(v, uid))); return fileLocale; };
+const garder = () => { const { uid, donnees, commun, rev, sale, mdp, vuTelephone, envoyeLe, avant } = S; const v = structuredClone({ donnees, commun, rev, sale, mdp, vuTelephone, envoyeLe, avant }); fileLocale = fileLocale.catch(() => {}).then(async () => { v.mdp = await cacherMdp(v.mdp); return idb('readwrite', (s) => s.put(v, uid)); }); return fileLocale; };
 const aDesDonnees = (d) => ['clientes', 'commandes', 'articles', 'depenses', 'financements'].some((k) => d[k]?.length);
 
 /**
@@ -28,7 +36,7 @@ const aDesDonnees = (d) => ['clientes', 'commandes', 'articles', 'depenses', 'fi
 export async function ouvrirEspace(uid, demanderMdp) {
   Object.assign(S, { uid, donnees: null, commun: null, rev: 0, sale: false, mdp: null, vuTelephone: 0, envoyeLe: 0, telephone: null, avant: null });
   const local = await idb('readonly', (s) => s.get(uid)).catch(() => null);
-  if (local?.donnees) { Object.assign(S, local); choisirPays(S.donnees.reglages?.pays); }
+  if (local?.donnees) { const enClair = typeof local.mdp === 'string'; Object.assign(S, local, { mdp: await lireMdp(local.mdp) }); choisirPays(S.donnees.reglages?.pays); if (enClair) await garder().catch(() => {}); }
   try { await rafraichir(demanderMdp); } catch (e) {
     if (e instanceof MotDePasseNecessaire || !S.donnees) throw e;
     dire(S.sale ? 'hors' : 'ok', e.message);

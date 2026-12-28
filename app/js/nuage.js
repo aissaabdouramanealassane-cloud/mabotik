@@ -102,6 +102,23 @@ export const listerTesteurs = () => appel(async () => (await F.getDocs(F.query(F
 export const changerAvis = (id, statut) => appel(() => F.updateDoc(F.doc(db, 'avis', id), { statut }));
 export const lireCapture = (id) => appel(async () => { const x = await F.getDoc(F.doc(db, 'avis', id, 'capture', 'image')); return x.exists() ? new Blob([x.get('donnees').toUint8Array()], { type: 'image/jpeg' }) : null; });
 
+// 0.76 : offres (abonnements/{uid}) et blocage d'un catalogue abusif
+export const listerOffres = () => appel(async () => (await F.getDocs(F.query(F.collection(db, 'abonnements'), F.orderBy('subscription_end_date'), F.limit(500)))).docs.map((x) => ({ ...x.data(), uid: x.id })));
+/** Ouvre ou prolonge une offre. Même offre encore en cours : les mois s'ajoutent à la suite. Transaction : deux touches ne comptent pas deux fois par erreur. */
+export const ouvrirOffre = (uid, plan, mois, montant, moyen, vuFin) => appel(() => F.runTransaction(db, async (t) => {
+  const ref = F.doc(db, 'abonnements', uid), x = await t.get(ref), a = x.exists() ? x.data() : null, maj = Date.now();
+  if ((a?.subscription_end_date ?? 0) !== vuFin) throw new Conflit('Cette offre vient de changer. Rouvrez la page, puis recommencez.');
+  const d = new Date(a?.plan === plan && a.subscription_end_date > maj ? a.subscription_end_date : maj), j = d.getDate(); d.setMonth(d.getMonth() + mois); if (d.getDate() !== j) d.setDate(0);
+  t.set(ref, { plan, subscription_end_date: d.getTime(), moyen, mois, montant, maj }); return d.getTime();
+}));
+export const arreterOffre = (uid) => appel(() => F.setDoc(F.doc(db, 'abonnements', uid), { plan: 'free', subscription_end_date: 0, maj: Date.now() }));
+export const listerBlocages = () => appel(async () => (await F.getDocs(F.collection(db, 'blocages'))).docs.map((x) => ({ ...x.data(), uid: x.id })));
+export const bloquerCatalogue = (lien) => appel(async () => {
+  const ref = F.doc(db, 'catalogues', lien), c = await F.getDoc(ref); if (!c.exists()) throw new Error("Aucun catalogue n'a ce lien.");
+  const lot = F.writeBatch(db); lot.set(F.doc(db, 'blocages', c.get('uid')), { lien, date: Date.now() }); lot.update(ref, { actif: false }); await lot.commit();
+});
+export const debloquer = (uid) => appel(() => F.deleteDoc(F.doc(db, 'blocages', uid)));
+
 // ---------- Suppression du compte : toutes les données en ligne, puis le compte ----------
 export const toutSupprimer = (uid) => appel(async () => {
   const refs = [];
@@ -109,6 +126,18 @@ export const toutSupprimer = (uid) => appel(async () => {
   await lireBeta().catch((e) => { if (e.code !== 'permission-denied') throw e; });   // sait si avis et fiches testeur peuvent exister
   if (avisOuverts) for (const a of (await F.getDocs(F.query(F.collection(db, 'avis'), F.where('uid', '==', uid)))).docs) { if (a.get('capture')) refs.push(F.doc(a.ref, 'capture', 'image')); refs.push(a.ref); }
   if (avisOuverts) refs.push(F.doc(db, 'testeurs', uid)); refs.push(F.doc(db, 'utilisateurs', uid));
+  // 0.75.1 : les photos envoyées par le téléphone partent aussi
+  for (const p of (await F.getDocs(F.collection(db, 'utilisateurs', uid, 'photos'))).docs) refs.push(p.ref); refs.push(F.doc(db, 'utilisateurs', uid, 'listes', 'photos'));
+  // 0.73 : le catalogue public part aussi (sinon il resterait en ligne sans personne pour le retirer). Pages et anciens
+  // produits d'abord, l'en-tête ensuite : les règles vérifient le propriétaire dans l'en-tête.
+  const catalogues = (await F.getDocs(F.query(F.collection(db, 'catalogues'), F.where('uid', '==', uid)))).docs;
+  for (const c of catalogues) {
+    for (let n = 0; n < Math.min(10, Math.max(Number(c.get('pages')) || 0, (c.get('pe') || []).length)); n++) refs.push(F.doc(c.ref, 'pages', String(n)));
+    for (const p of (await F.getDocs(F.collection(c.ref, 'produits'))).docs) refs.push(p.ref);
+  }
+  for (const c of catalogues) refs.push(c.ref);
   for (let i = 0; i < refs.length; i += 300) { const lot = F.writeBatch(db); refs.slice(i, i + 300).forEach((r) => lot.delete(r)); await lot.commit(); }
+  // 0.76 : l'offre aussi ; refus toléré tant que les règles 0.76 ne sont pas publiées
+  await F.deleteDoc(F.doc(db, 'abonnements', uid)).catch((e) => { if (e.code !== 'permission-denied') throw e; });
   await F.deleteUser(auth.currentUser);
 });
