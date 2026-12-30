@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
+<head><script>if(/github\.io$/.test(location.hostname))location.replace('https://mabotik.web.app/catalogue/'+location.search+location.hash)</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Catalogue</title>
@@ -9,15 +9,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://firestore.googleapis.com http://127.0.0.1:8080; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0B4A40" id="couleurNav">
 <meta property="og:title" content="Catalogue de produits · photos et prix">
-<meta property="og:description" content="Regardez les produits, choisissez, et envoyez votre liste par WhatsApp. Créé avec MABOTIK.">
-<meta property="og:image" content="https://aissaabdouramanealassane-cloud.github.io/mabotik/assets/partage-mabotik.png">
+<meta property="og:description" content="Regardez les produits, choisissez, et envoyez votre commande par WhatsApp. Créé avec MABOTIK.">
+<meta property="og:image" content="https://mabotik.web.app/assets/partage-mabotik.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/icone-192.png">
 <!--
   Catalogue en ligne d'un commerçant MABOTIK. Page publique en LECTURE SEULE :
   elle lit le catalogue dans Firestore (règles : lecture publique si actif, écriture par le propriétaire seulement).
   Aucune mesure d'audience, aucun cookie, rien n'est envoyé : aucune donnée du visiteur n'est collectée.
-  « Ma liste » reste dans le navigateur du visiteur (le temps de la visite) ; c'est lui qui l'envoie, par WhatsApp.
+  La commande (articles, nom, téléphone, adresse) reste dans le navigateur du visiteur, le temps de la visite ;
+  c'est lui qui l'envoie à la boutique, par WhatsApp ou SMS. MABOTIK ne la reçoit pas et ne la garde pas.
 -->
 <style>
 @font-face{font-family:Manrope;src:url(../assets/manrope.ttf);font-weight:200 800;font-display:swap}
@@ -149,6 +150,24 @@ footer{font-size:11px;color:#7a6a6e;padding:4px 0 24px}
 footer a{color:inherit}
 @media(min-width:700px){.grille{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}h1{font-size:20px}}
   .choix{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  /* 0.77 : vraie commande : coordonnées, livraison, date ; le bouton d'envoi reste toujours visible en bas */
+  dialog{max-height:92dvh}
+  #liste .liste{padding-bottom:0}
+  #listeContenu{grid-template-columns:minmax(0,1fr)}#listeContenu>*{min-width:0;max-width:100%}
+  @media (max-width:340px){#listeContenu .ligne{grid-template-columns:40px minmax(0,1fr);gap:4px 8px}#listeContenu .qte{grid-column:2;justify-self:start}#listeContenu .mini{width:40px;height:40px;font-size:13px}#listeContenu .qte{gap:4px}}
+  .champ{display:grid;gap:5px;margin-top:12px;font-weight:700;font-size:14px}
+  .champ input,.champ textarea,.champ select{font:inherit;font-size:16px;font-weight:500;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid #cfc8b8;background:#fff;color:inherit;width:100%;min-width:0}
+  .champ textarea{min-height:64px;resize:vertical}
+  .champ .rate{border-color:var(--rouge);box-shadow:0 0 0 2px #a9482a33}
+  .deux{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .deux button{min-height:48px;border-radius:12px;border:1.5px solid #cfc8b8;background:#fff;font-weight:700;font-size:14px;cursor:pointer;padding:6px}
+  .deux button[aria-pressed=true]{border-color:var(--vert);background:color-mix(in srgb,var(--vert) 9%,#fff);color:var(--vert)}
+  .st{font-size:16px;font-weight:800;margin-top:18px}
+  .pied{position:sticky;bottom:0;background:#fff;padding:10px 0 calc(14px + env(safe-area-inset-bottom));margin-top:10px;border-top:1px solid #eee6da;z-index:1}
+  .pied .total{margin:0 0 8px}
+  @media (max-height:420px){.pied{position:static}}   /* clavier ouvert : le champ reste visible */
+  .alerte{color:var(--rouge);font-weight:700;font-size:14px;margin-bottom:8px}
+  .lienq{display:block;text-align:center;padding:12px;color:var(--doux);font-weight:700;font-size:14px}
   .livraison{display:grid;gap:6px;margin:14px 0 4px;font-weight:600}
   .livraison select{font:inherit;font-weight:400;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid #cfc8b8;background:#fff;color:inherit;width:100%}
 </style>
@@ -182,22 +201,36 @@ footer a{color:inherit}
   const $ = (id) => document.getElementById(id);
   const lien = (new URLSearchParams(location.search).get('c') || '').toLowerCase();
   let produits = [], categorie = null, devise = 'F CFA', boutique = {}, wa = '';
+  let tel = '';   // 0.77 : téléphone de la boutique : sans numéro WhatsApp noté, on peut quand même commander (WhatsApp, SMS ou appel)
   let zones = [], quartier = '';   // 0.75.1 : livraison par quartier (facultatif)
   const CLE_LISTE = 'liste-' + lien;
   let liste = {}; try { liste = JSON.parse(sessionStorage.getItem(CLE_LISTE) || '{}') || {}; } catch (_) { liste = {}; }
+
+  // Ce que le client remplit pour sa commande : reste dans son navigateur, le temps de la visite
+  const CLE_CLIENT = 'client-mabotik';
+  let cli = {}; try { cli = JSON.parse(sessionStorage.getItem(CLE_CLIENT) || '{}') || {}; } catch (_) { cli = {}; }
+  const garderClient = () => { try { sessionStorage.setItem(CLE_CLIENT, JSON.stringify(cli)); } catch (_) {} };
+  const numero = () => wa.length >= 8 ? wa : tel;
+  const commandable = () => numero().length >= 8;
+  const lienWa = (t) => `https://wa.me/${numero()}?text=${encodeURIComponent(t)}`;
 
   const val = (f) => f == null ? null : f.stringValue ?? (f.integerValue != null ? Number(f.integerValue) : f.booleanValue ?? f.bytesValue ?? f.doubleValue ?? null);
   const champs = (doc) => ({ id: (doc.name || '').split('/').pop(), ...Object.fromEntries(Object.entries(doc.fields || {}).map(([k, v]) => [k, val(v)])) });
   const prix = (n) => Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' ' + devise;
   const el = (tag, cls, texte) => { const e = document.createElement(tag); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e; };
   const chiffres = (t) => (t || '').replace(/[^\d]/g, '');
-  const numeroWa = (t) => { let d = chiffres(t); if (/^\s*00/.test(t || '')) d = d.replace(/^00/, ''); return d.length === 8 ? '227' + d : d; };
+  const numeroWa = (t) => {
+    let d = chiffres(t);
+    if (d.length > 15) { d = chiffres((t || '').split(/[\/,;|]| ou | et /i)[0]); if (d.length > 15) d = d.replace(/^00/, '').slice(0, /^(00)?227/.test(d) ? 11 : 8); }   // deux numéros écrits : le premier
+    if (/^\s*00/.test(t || '')) d = d.replace(/^00/, '');
+    return d.length === 8 ? '227' + d : d;
+  };
   const initiales = (t) => (t || '?').trim().split(/\s+/).slice(0, 2).map((m) => m[0]).join('').toUpperCase();
   const simple = (t) => (t || '').toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '');
   const photo = (p) => 'data:image/jpeg;base64,' + p.photo;
   const image64 = (b) => 'data:image/jpeg;base64,' + b;
   const lienProduit = (p) => location.origin + location.pathname + '?c=' + encodeURIComponent(lien) + '#p-' + p.id;
-  function toast(t) { const d = el('div', 'toast', t); document.body.append(d); setTimeout(() => d.remove(), 2200); }
+  function toast(t) { const d = el('div', 'toast', t); (document.querySelector('dialog[open]') || document.body).append(d); setTimeout(() => d.remove(), 2200); }
 
   function erreur(t) { $('grille').hidden = true; $('outils').hidden = true; const m = $('message'); m.textContent = t; m.hidden = false; }
   async function lire(url) {
@@ -218,16 +251,20 @@ footer a{color:inherit}
     if (b.description) { $('desc').textContent = b.description; $('desc').hidden = false; }
     wa = numeroWa(b.whatsapp);
     $('sous').textContent = [b.adresse, wa.length >= 8 ? 'Répond sur WhatsApp' : '', b.horaires].filter(Boolean).join(' · ');
-    if (wa.length >= 8) { $('wa').href = `https://wa.me/${wa}?text=${encodeURIComponent('Bonjour, j\'ai vu votre catalogue : ' + location.href)}`; $('wa').hidden = false; }
-    const tel = chiffres(b.telephone);
-    if (tel.length >= 8 && wa.length < 8) { $('tel').href = 'tel:' + (b.telephone || '').replace(/[^\d+]/g, ''); $('tel').hidden = false; }
+    if (wa.length >= 8) { $('wa').href = `https://wa.me/${wa}?text=${encodeURIComponent(bonjour() + '\nJ\'ai consulté votre catalogue et j\'aimerais avoir un renseignement.\n\nMa question : \n\nCatalogue : ' + location.href)}`; $('wa').hidden = false; }
+    tel = numeroWa(b.telephone);
+    if (tel.length >= 8) { $('tel').href = 'tel:' + (b.telephone || '').replace(/[^\d+]/g, ''); $('tel').hidden = false; }
     // 0.76 : signaler une boutique : message préparé pour MABOTIK, que la personne relit et envoie elle-même. Rien n'est enregistré ici.
     $('signaler').hidden = false; $('signaler').querySelector('a').href = 'https://wa.me/22791653131?text=' + encodeURIComponent('Bonjour MABOTIK, je veux signaler ce catalogue : ' + lien + '\nMotif : ');
+    if (!commandable()) { $('desc').textContent = [b.description, 'Cette boutique n\'a pas encore indiqué son numéro : contactez-la là où vous avez trouvé ce lien.'].filter(Boolean).join(' '); $('desc').hidden = false; }
     if (b.maj) $('majTexte').textContent = 'Mis à jour le ' + new Date(b.maj).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + ' ·';
   }
 
-  // ----- Ma liste (reste dans le navigateur du visiteur ; il l'envoie lui-même par WhatsApp) -----
+  // ----- Ma commande (reste dans le navigateur du visiteur ; il l'envoie lui-même par WhatsApp) -----
   const garderListe = () => { try { sessionStorage.setItem(CLE_LISTE, JSON.stringify(liste)); } catch (_) {} };
+  const CLE_ENVOI = 'envoi-' + lien, CLE_ZONE = 'quartier-' + lien;
+  const memoire = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (_) {} return ''; };
+  quartier = memoire(CLE_ZONE);
   const zoneChoisie = () => zones.find((z) => z.n === quartier) || null;
   const articlesListe = () => produits.filter((p) => liste[p.id] > 0 && p.dispo);
   function changer(p, delta) {
@@ -239,65 +276,148 @@ footer a{color:inherit}
   function majPlus(z, p) {
     const q = liste[p.id] || 0; z.replaceChildren();
     if (!q) {
-      z.className = ''; const a = el('button', 'ajout', '+ Ajouter'); a.type = 'button'; a.setAttribute('aria-label', `Ajouter ${p.nom} à ma liste`);
-      a.addEventListener('click', () => { changer(p, 1); toast('Ajouté à ma liste'); }); z.append(a);
+      z.className = ''; const a = el('button', 'ajout', '+ Ajouter'); a.type = 'button'; a.setAttribute('aria-label', `Ajouter ${p.nom} à ma commande`);
+      a.addEventListener('click', () => { changer(p, 1); toast('Ajouté à ma commande'); }); z.append(a);
     } else {
       z.className = 'pas'; const m = el('button', null, '−'), pl = el('button', null, '+'); m.type = pl.type = 'button';
       m.setAttribute('aria-label', 'Un de moins'); pl.setAttribute('aria-label', 'Un de plus');
       m.addEventListener('click', () => changer(p, -1)); pl.addEventListener('click', () => changer(p, 1));
-      const n = el('b', null, String(q)); n.setAttribute('aria-label', `${p.nom} : ${q} dans ma liste`); z.append(m, n, pl);
+      const n = el('b', null, String(q)); n.setAttribute('aria-label', `${p.nom} : ${q} dans ma commande`); z.append(m, n, pl);
     }
   }
-  function messageListe() {
-    const a = articlesListe(); let total = 0;
-    const lignes = a.map((p) => { const q = liste[p.id]; total += q * p.prix; return `• ${q} × ${p.nom} — ${prix(q * p.prix)}`; });
-    const z = zoneChoisie(); if (z) { total += z.p; lignes.push(`Livraison : ${z.n} — ${z.p ? prix(z.p) : 'offerte'}`); }
-    return `Bonjour ${boutique.nom || ''}, je voudrais :\n${lignes.join('\n')}\nTotal : ${prix(total)}\n\n(Vu dans votre catalogue : ${location.origin + location.pathname}?c=${lien})`;
+  const uneLigne = (t, max) => (t || '').replace(/\s+/g, ' ').trim().slice(0, max);
+  function totalListe() { return articlesListe().reduce((s, p) => s + liste[p.id] * p.prix, 0) + (cli.mode !== 'retrait' && zoneChoisie() ? zoneChoisie().p : 0); }
+  // Ce format est lu par l'appli (« Coller une commande WhatsApp ») : ne pas changer les mots avant « : »
+  // Les signes de mise en forme de WhatsApp (* _ ~ `) écrits par quelqu'un casseraient le gras : on les enlève
+  const net = (t, max) => uneLigne(String(t || '').replace(/[*_~`]/g, ' '), max);
+  const bonjour = () => net(boutique.nom, 60) ? `Bonjour ${net(boutique.nom, 60)},` : 'Bonjour,';
+  function messageListe(sms) {
+    const gras = (t) => sms ? t : `*${t}*`, z = zoneChoisie(), livre = cli.mode !== 'retrait', total = totalListe();
+    const produitsLignes = articlesListe().map((p) => `• ${liste[p.id]} × ${net(p.nom, 200)} — ${prix(liste[p.id] * p.prix)}`);
+    const compte = [];
+    if (livre && z && z.p && !sms) compte.push(`Sous-total : ${prix(total - z.p)}`);
+    compte.push(!livre ? 'Retrait : à la boutique' : z ? `Livraison : ${net(z.n, 60)} — ${z.p ? prix(z.p) : 'offerte'}` : 'Frais de livraison : à confirmer');
+    compte.push(gras(`${livre && !z ? 'Total hors livraison' : 'Total'} : ${prix(total)}`));
+    const moi = [`Nom : ${net(cli.nom, 60)}`, `Téléphone : ${net(cli.tel, 20)}`];
+    if (livre && net(cli.adresse, 120)) moi.push(`Adresse : ${net(cli.adresse, 120)}`);
+    const plus = [];
+    if (/^\d{4}-\d\d-\d\d$/.test(cli.jour || '')) plus.push('Date souhaitée : ' + cli.jour.split('-').reverse().join('/'));
+    if (net(cli.note, 200)) plus.push(`Note : ${net(cli.note, 200)}`);
+    const fin = 'Merci de me confirmer cette commande.';
+    // SMS : court, sans étoiles ni titres (chaque segment se paie)
+    if (sms) return [`${bonjour()} je souhaite commander :`, ...produitsLignes, ...compte, ...moi, ...plus, fin].join('\n');
+    return [
+      `${bonjour()}\nJe souhaite passer la commande suivante :`,
+      ['*MA COMMANDE*', ...produitsLignes].join('\n'), compte.join('\n'), ['*MES COORDONNÉES*', ...moi].join('\n'),
+      ...(plus.length ? [['*PRÉCISIONS*', ...plus].join('\n')] : []), fin, `Catalogue : ${location.origin + location.pathname}?c=${lien}`,
+    ].join('\n\n');
   }
   function barre() {
     const z = $('barre'); z.replaceChildren();
     const a = articlesListe();
-    if (a.length && wa.length >= 8) {
+    if (a.length && commandable()) {
       const n = a.reduce((s, p) => s + liste[p.id], 0), total = a.reduce((s, p) => s + liste[p.id] * p.prix, 0);
       const b = el('button', 'sel'); b.type = 'button'; b.innerHTML = $('wa').querySelector('svg').outerHTML;
-      const tx = el('span', 'tx', 'Commander sur WhatsApp'); tx.append(el('small', null, n + (n > 1 ? ' articles · ' : ' article · ') + prix(total)));
+      const tx = el('span', 'tx', 'Commander'); tx.append(el('small', null, n + (n > 1 ? ' articles · ' : ' article · ') + prix(total)));
       b.append(tx, el('span', null, '›')); b.addEventListener('click', ouvrirListe); z.append(b);
     } else if (wa.length >= 8) {
       const f = el('a', 'flottant'); f.href = $('wa').href; f.target = '_blank'; f.rel = 'noopener'; f.setAttribute('aria-label', 'Écrire à la boutique sur WhatsApp');
       f.innerHTML = $('wa').querySelector('svg').outerHTML; f.querySelector('svg').style.color = '#fff'; z.append(f);
     }
   }
+  function champ(z, nom, cle, o = {}) {
+    const l = el('label', 'champ', nom), i = el(o.long ? 'textarea' : 'input'); i.id = 'c-' + cle;
+    if (!o.long) i.type = o.type || 'text';
+    if (o.max) i.maxLength = o.max; if (o.auto) i.autocomplete = o.auto; if (o.ex) i.placeholder = o.ex; if (o.min) i.min = o.min;
+    i.value = cli[cle] || ''; i.addEventListener('input', () => { cli[cle] = i.value; i.classList.remove('rate'); garderClient(); });
+    l.append(i); z.append(l); return i;
+  }
+  let avisListe = '';
+  $('liste').addEventListener('close', () => { avisListe = ''; });
   function ouvrirListe() {
-    const z = $('listeContenu'); z.replaceChildren(el('h2', null, 'Ma liste'));
+    const z = $('listeContenu'); z.replaceChildren(el('h2', null, 'Ma commande'));
     const a = articlesListe();
-    if (!a.length) { z.append(el('p', 'doux', 'Votre liste est vide. Touchez « + » sur un produit pour l\'ajouter.')); $('liste').showModal(); return; }
-    let total = 0;
+    // Un produit choisi puis épuisé : on le dit une seule fois, avec son nom, et on le retire vraiment de la commande
+    const partis = produits.length ? Object.keys(liste).filter((id) => !a.some((p) => p.id === id)) : [];
+    if (partis.length) {
+      const noms = partis.map((id) => (produits.find((p) => p.id === id) || {}).nom).filter(Boolean);
+      partis.forEach((id) => delete liste[id]); garderListe(); barre();
+      avisListe = noms.length ? 'Épuisé pour le moment, retiré de votre commande : ' + noms.join(', ') + '.' : 'Un produit n\'est plus en vente. Il a été retiré de votre commande.';
+    }
+    if (avisListe) z.append(el('p', 'alerte', avisListe));
+    if (!a.length) { z.append(el('p', 'doux', 'Votre commande est vide. Touchez « + Ajouter » sur un produit.')); if (!$('liste').open) $('liste').showModal(); return; }
     a.forEach((p) => {
-      const q = liste[p.id]; total += q * p.prix;
+      const q = liste[p.id];
       const l = el('div', 'ligne');
       if (p.photo) { const i = el('img', 'mini'); i.src = photo(p); i.alt = ''; l.append(i); } else l.append(el('div', 'mini', initiales(p.nom)));
-      const t = el('div'); t.append(el('b', null, p.nom), el('div', 'doux', prix(p.prix) + (p.unite ? ' / ' + p.unite : '')));
+      const t = el('div'); t.append(el('b', null, p.nom), el('div', 'doux', prix(p.prix).replace(/\s/g, '\u00a0') + (p.unite ? ' / ' + p.unite : '')));
       const qd = el('div', 'qte'); const m = el('button', null, '−'), pl = el('button', null, '+'); m.type = pl.type = 'button';
       m.setAttribute('aria-label', 'Un de moins'); pl.setAttribute('aria-label', 'Un de plus');
       m.addEventListener('click', () => { changer(p, -1); ouvrirListe(); }); pl.addEventListener('click', () => { changer(p, 1); ouvrirListe(); });
       qd.append(m, el('b', null, String(q)), pl); l.append(t, qd); z.append(l);
     });
-    // 0.75.1 : le client choisit son quartier ; le prix de livraison s'ajoute au total du message
-    if (zones.length) {
-      const lz = el('label', 'livraison', 'Livraison'), s = el('select'); s.setAttribute('aria-label', 'Quartier de livraison');
-      const o0 = el('option', null, 'Je viens chercher'); o0.value = ''; s.append(o0);
-      zones.forEach((zo) => { const o = el('option', null, `${zo.n} · ${zo.p ? prix(zo.p) : 'offerte'}`); o.value = zo.n; s.append(o); });
-      s.value = zoneChoisie() ? quartier : ''; s.addEventListener('change', () => { quartier = s.value; ouvrirListe(); });
-      lz.append(s); z.append(lz); total += (zoneChoisie() || { p: 0 }).p;
+    // 0.77 : qui commande, où, pour quand
+    z.append(el('div', 'st', 'Vos informations'));
+    champ(z, 'Votre nom', 'nom', { max: 60, auto: 'name', ex: 'ex. Awa' });
+    champ(z, 'Votre téléphone', 'tel', { max: 20, type: 'tel', auto: 'tel', ex: 'ex. 90 00 00 00' });
+    const livre = cli.mode !== 'retrait', deux = el('div', 'deux'); deux.setAttribute('role', 'group'); deux.setAttribute('aria-label', 'Livraison ou retrait');
+    [['livraison', 'Me livrer'], ['retrait', 'Je viens chercher']].forEach(([m, t]) => {
+      const b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', String((m === 'livraison') === livre));
+      b.addEventListener('click', () => { cli.mode = m; garderClient(); ouvrirListe(); }); deux.append(b);
+    });
+    z.append(deux);
+    if (livre) {
+      // Le client choisit son quartier ; le prix de livraison s'ajoute au total
+      if (zones.length) {
+        const lz = el('label', 'champ', 'Quartier'), s = el('select'); s.id = 'c-quartier';
+        const o0 = el('option', null, 'Autre quartier (prix à confirmer)'); o0.value = ''; s.append(o0);
+        zones.forEach((zo) => { const o = el('option', null, `${zo.n} · ${zo.p ? prix(zo.p) : 'offerte'}`); o.value = zo.n; s.append(o); });
+        s.value = zoneChoisie() ? quartier : ''; s.addEventListener('change', () => { quartier = s.value; memoire(CLE_ZONE, quartier); montrerTotal(); }); lz.append(s); z.append(lz);
+      }
+      champ(z, zones.length ? 'Adresse ou repère' : 'Quartier et repère', 'adresse', { max: 120, auto: 'street-address', ex: 'ex. près de la pharmacie' });
     }
-    const tt = el('div', 'total'); tt.append(el('span', null, 'Total'), el('span', null, prix(total))); z.append(tt);
-    const envoi = el('a', 'btn wa', 'Envoyer ma liste sur WhatsApp'); envoi.style.width = '100%'; envoi.target = '_blank'; envoi.rel = 'noopener';
-    envoi.href = `https://wa.me/${wa}?text=${encodeURIComponent(messageListe())}`; z.append(envoi);
-    z.append(el('p', 'doux', 'WhatsApp s\'ouvre avec votre message déjà écrit : vous le relisez et l\'envoyez vous-même. La boutique vous confirme le prix et la livraison.'));
-    const vider = el('button', 'btn ligne', 'Vider ma liste'); vider.type = 'button';
-    vider.addEventListener('click', () => { liste = {}; garderListe(); barre(); document.querySelectorAll('[data-plus]').forEach((b) => majPlus(b, produits.find((p) => p.id === b.dataset.plus))); $('liste').close(); });
-    z.append(vider);
+    const n = new Date(), jourMin = new Date(n - n.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    if (cli.jour && cli.jour < jourMin) cli.jour = '';
+    champ(z, 'Pour quel jour ? (facultatif)', 'jour', { type: 'date', min: jourMin });
+    champ(z, 'Une précision ? (facultatif)', 'note', { long: true, max: 200, ex: 'ex. taille, couleur, message sur le gâteau' });
+    const vider = el('button', 'lienq', 'Vider ma commande'); vider.type = 'button'; vider.style.cssText = 'border:0;background:none;width:100%;cursor:pointer';
+    vider.addEventListener('click', viderListe); z.append(vider);
+    const pied = el('div', 'pied'), alerte = el('div', 'alerte'); alerte.setAttribute('role', 'alert'); alerte.hidden = true;
+    const tt = el('div', 'total'), tl = el('span'), tm = el('span'); tt.append(tl, tm);
+    function montrerTotal() { tl.textContent = cli.mode !== 'retrait' && !zoneChoisie() ? 'Total sans livraison' : 'Total'; tm.textContent = prix(totalListe()); }
+    montrerTotal();
+    const envoi = el('button', 'btn wa', 'Envoyer ma commande'); envoi.type = 'button'; envoi.id = 'envoyer'; envoi.style.width = '100%';
+    envoi.addEventListener('click', () => {
+      const rate = !uneLigne(cli.nom, 60) ? ['nom', 'Votre nom, s\'il vous plaît.'] : chiffres(cli.tel).length < 8 ? ['tel', 'Votre numéro de téléphone complet, s\'il vous plaît.']
+        : cli.mode !== 'retrait' && !zoneChoisie() && !uneLigne(cli.adresse, 120) ? ['adresse', 'Où faut-il livrer ?'] : null;
+      if (rate) { alerte.textContent = rate[1]; alerte.hidden = false; const i = $('c-' + rate[0]); i.classList.add('rate'); i.focus(); i.scrollIntoView({ block: 'center' }); return; }
+      const m = messageListe(); ouvrirWa(m); etapeEnvoi(m);
+    });
+    pied.append(alerte, tt, envoi); z.append(pied);
     if (!$('liste').open) $('liste').showModal();
+  }
+  function viderListe() {
+    liste = {}; garderListe(); barre(); document.querySelectorAll('[data-plus]').forEach((b) => majPlus(b, produits.find((p) => p.id === b.dataset.plus))); $('liste').close();
+  }
+  // Dans TikTok ou Facebook, un nouvel onglet peut être bloqué : on ouvre alors WhatsApp dans la même page
+  function ouvrirWa(m) { const f = window.open(lienWa(m), '_blank'); if (!f) { memoire(CLE_ENVOI, m); location.href = lienWa(m); } else f.opener = null; }
+  // La commande n'arrive que si le client l'envoie : on le dit, et on donne d'autres moyens si WhatsApp ne s'ouvre pas
+  function etapeEnvoi(m) {
+    memoire(CLE_ENVOI, '');
+    const z = $('listeContenu'); z.replaceChildren(el('h2', null, 'Dernière étape'));
+    z.append(el('p', null, `Dans WhatsApp, touchez la flèche verte pour envoyer votre commande à ${boutique.nom || 'la boutique'}. Elle vous répondra pour confirmer.`));
+    const bt = (t, cls, f) => { const b = el('button', 'btn ' + cls, t); b.type = 'button'; b.style.cssText = 'width:100%;margin-top:10px'; b.addEventListener('click', f); z.append(b); return b; };
+    bt('C\'est envoyé', 'plein', () => { viderListe(); toast('Merci ! La boutique vous répond bientôt.'); });
+    bt('Rouvrir WhatsApp', 'wa', () => ouvrirWa(m));
+    z.append(el('div', 'st', 'WhatsApp ne s\'ouvre pas ?'));
+    const sms = el('a', 'btn ligne', 'Envoyer par SMS'); sms.id = 'sms'; sms.style.marginTop = '10px'; sms.href = `sms:+${tel.length >= 8 ? tel : numero()}?body=${encodeURIComponent(messageListe(true))}`; z.append(sms);
+    bt('Copier la commande', 'ligne', async () => { try { await navigator.clipboard.writeText(m); toast('Commande copiée'); } catch (_) {
+      // Vieux navigateur : on montre le texte, déjà sélectionné
+      let t = $('texteCommande'); if (!t) { t = el('textarea'); t.id = 'texteCommande'; t.readOnly = true; t.style.cssText = 'width:100%;height:160px;margin-top:10px'; z.append(t); }
+      t.value = m; t.focus(); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} toast(ok ? 'Commande copiée' : 'Gardez le doigt sur le texte pour le copier');
+    } });
+    bt('Modifier ma commande', 'ligne', ouvrirListe);
+    $('liste').scrollTop = 0;
   }
 
   // 0.75 : prix promo : le prix normal barré à côté. Après le dernier jour, la page revient seule au prix normal.
@@ -321,7 +441,7 @@ footer a{color:inherit}
     const t = el('div', 't'); t.append(el('div', 'n', p.gn)); if (memePrix) t.append(prixDe(min)); else t.append(el('div', 'prix', 'Dès ' + prix(min.prix)));
     ph.append(el('span', dispo ? 'badge' : 'badge non', dispo ? 'Disponible' : 'Épuisé'));
     b.append(ph, t); b.addEventListener('click', () => ouvrir(tous.find((x) => x.dispo) || p)); c.append(b);
-    if (dispo && wa.length >= 8) { const z = el('div'), a = el('button', 'ajout', `Choisir (${tous.length})`); a.type = 'button'; a.addEventListener('click', () => ouvrir(tous.find((x) => x.dispo) || p)); z.append(a); c.append(z); }
+    if (dispo && commandable()) { const z = el('div'), a = el('button', 'ajout', `Choisir (${tous.length})`); a.type = 'button'; a.addEventListener('click', () => ouvrir(tous.find((x) => x.dispo) || p)); z.append(a); c.append(z); }
     return c;
   }
   function carte(p) {
@@ -334,7 +454,7 @@ footer a{color:inherit}
     ph.append(el('span', p.sc ? 'badge sc' : p.dispo ? 'badge' : 'badge non', p.sc ? 'Sur commande' : p.dispo ? 'Disponible' : 'Épuisé'));
     if (p.photo && p.photos && p.photos.length) ph.append(el('span', 'nbph', (p.photos.length + 1) + ' photos'));
     b.append(ph, t); b.addEventListener('click', () => ouvrir(p)); c.append(b);
-    if (p.dispo && wa.length >= 8) { const z = el('div'); z.dataset.plus = p.id; majPlus(z, p); c.append(z); }
+    if (p.dispo && commandable()) { const z = el('div'); z.dataset.plus = p.id; majPlus(z, p); c.append(z); }
     return c;
   }
 
@@ -389,20 +509,22 @@ footer a{color:inherit}
       tous.forEach((x) => { const b = el('button', 'puce', x.ch + (x.dispo ? '' : ' · épuisé')); b.type = 'button'; b.setAttribute('aria-pressed', String(x === p)); b.addEventListener('click', () => ouvrir(x)); ch.append(b); });
       t.append(ch);
     }
-    if (p.dispo && wa.length >= 8) {
+    if (p.dispo && commandable()) {
       let q = Math.max(1, liste[p.id] || 1);
       const qd = el('div', 'qte'), m = el('button', null, '−'), n = el('b', null, String(q)), pl = el('button', null, '+'); m.type = pl.type = 'button';
       m.setAttribute('aria-label', 'Un de moins'); pl.setAttribute('aria-label', 'Un de plus');
       m.addEventListener('click', () => { q = Math.max(1, q - 1); n.textContent = q; }); pl.addEventListener('click', () => { q = Math.min(99, q + 1); n.textContent = q; });
       qd.append(m, n, pl, el('span', 'doux', 'quantité'));
-      const aj = el('button', 'btn plein', liste[p.id] ? 'Mettre à jour ma liste' : 'Ajouter à ma liste'); aj.type = 'button';
-      aj.addEventListener('click', () => { changer(p, q - (liste[p.id] || 0)); $('fiche').close(); toast('Dans ma liste : ' + q + ' × ' + p.nom); });
-      const a = el('a', 'btn wa', 'Demander sur WhatsApp'); a.target = '_blank'; a.rel = 'noopener'; a.style.width = '100%';
-      a.href = `https://wa.me/${wa}?text=${encodeURIComponent(`Bonjour, je suis intéressé(e) par « ${p.nom} » (${prix(p.prix)}).\n${lienProduit(p)}`)}`;
-      t.append(qd, aj, a);
-    } else if (!p.dispo && wa.length >= 8) {
+      const aj = el('button', 'btn plein', liste[p.id] ? 'Mettre à jour ma commande' : 'Ajouter à ma commande'); aj.type = 'button';
+      aj.addEventListener('click', () => { changer(p, q - (liste[p.id] || 0)); $('fiche').close(); toast('Dans ma commande : ' + q + ' × ' + p.nom); });
+      const co = el('button', 'btn wa', 'Commander maintenant'); co.type = 'button'; co.style.width = '100%';
+      co.addEventListener('click', () => { changer(p, q - (liste[p.id] || 0)); $('fiche').close(); ouvrirListe(); });
+      const a = el('a', 'lienq', 'Poser une question à la boutique'); a.target = '_blank'; a.rel = 'noopener';
+      a.href = lienWa(`${bonjour()}\nJ'ai une question sur ce produit :\n*${net(p.nom, 200)}* — ${prix(p.prix)}\n\nMa question : \n\nLien : ${lienProduit(p)}`);
+      t.append(qd, co, aj, a);
+    } else if (!p.dispo && commandable()) {
       const a = el('a', 'btn ligne', 'Demander quand il revient'); a.target = '_blank'; a.rel = 'noopener';
-      a.href = `https://wa.me/${wa}?text=${encodeURIComponent(`Bonjour, « ${p.nom} » sera-t-il bientôt disponible ?\n${lienProduit(p)}`)}`; t.append(a);
+      a.href = lienWa(`${bonjour()}\nCe produit m'intéresse, mais il est épuisé :\n*${net(p.nom, 200)}*\n\nPouvez-vous me dire s'il sera de nouveau disponible, et quand ?\nMerci.\n\nLien : ${lienProduit(p)}`); t.append(a);
     }
     const pa = el('button', 'btn ligne', 'Partager ce produit'); pa.type = 'button';
     pa.addEventListener('click', () => partager({ title: p.nom, text: `${p.nom} — ${prix(p.prix)}`, url: lienProduit(p) }));
@@ -474,6 +596,8 @@ footer a{color:inherit}
       produits = tous.filter((p) => p.nom && typeof p.prix === 'number').sort((a, b) => (a.dispo === b.dispo ? 0 : a.dispo ? -1 : 1) || (a.ordre ?? 0) - (b.ordre ?? 0));
       puces(); $('outils').hidden = $('puces').hidden;
       afficher(); barre();
+      // WhatsApp s'est ouvert à la place de la page (TikTok, Facebook) : au retour, on reprend à la dernière étape
+      const enCours = memoire(CLE_ENVOI); if (enCours && articlesListe().length) { etapeEnvoi(enCours); $('liste').showModal(); }
       const m = /^#p-(\w+)$/.exec(location.hash); const p = m && produits.find((x) => x.id === m[1]); if (p) ouvrir(p);
     } catch (_) { erreur('Pas de connexion internet. Vérifiez votre connexion, puis rechargez la page.'); }
   }
