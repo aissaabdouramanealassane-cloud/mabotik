@@ -1,0 +1,25 @@
+name: Assembler la 0.78
+on:
+  push:
+    branches: [envoi-078]
+permissions:
+  contents: write
+jobs:
+  assembler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          cat paquet.partie-* > paquet.bundle
+          echo '6ccbe97dbebcf7043aeaa1be5c13af75ad65a4455046c1ce237e5664e05913ad  paquet.bundle' | sha256sum -c
+          git fetch paquet.bundle site-078:site-078
+          test "$(git rev-parse site-078)" = a926a7acdeb350188f22bdc2bccd74c72f8f0f3a
+          git show site-078:MABOTIK.apk > /tmp/MABOTIK.apk
+          echo '2aaf818c209de967b632ff5f7c34fc9b61049316cfa8dc684389ee1395c2f396  /tmp/MABOTIK.apk' | sha256sum -c
+          git push origin site-078
+          gh release create v0.78.0 /tmp/MABOTIK.apk --target a926a7acdeb350188f22bdc2bccd74c72f8f0f3a --title 'MABOTIK 0.78.0' --notes 'Application Android MABOTIK 0.78.0.'
